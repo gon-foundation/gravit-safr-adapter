@@ -71,4 +71,4 @@ Licence: Apache-2.0 · Gravit Open Network Foundation, Zürich.
 
 ## Re-run with verifier v0.9.0
 
-7 Dec 2026: `make test` passes (3 of 3), and `make run` reproduce the committed result files byte for byte.
+7 Dec 2026: `make test` passes (3 of 3), and `make run` reproduces the committed result files byte for byte.
