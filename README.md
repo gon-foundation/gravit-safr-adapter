@@ -21,7 +21,7 @@ shows *one way* to make two of its hardest requirements independently verifiable
 ## Run
 
 ```bash
-make setup PYTHON=python3.12   # installs the Gravit Verifier at tag v0.7.0
+make setup PYTHON=python3.12   # installs the Gravit Verifier at tag v0.9.0
 make run                       # 10 scenarios + offline audit -> results/
 make test
 ```
@@ -68,3 +68,7 @@ or one entry deleted, fails. CI regenerates `results/` and fails on any byte cha
   management of a real deployment.
 
 Licence: Apache-2.0 · Gravit Open Network Foundation, Zürich.
+
+## Re-run with verifier v0.9.0
+
+7 Dec 2026: `make test` passes (3 of 3), and `make run` reproduce the committed result files byte for byte.
