@@ -2,27 +2,30 @@
 
 A working reference adapter between **SAFR** (*Safeguards for Agentic Finance at Runtime*,
 v1.1, 9 October 2026, developed by the financial industry under MAS's BuildFin.ai initiative)
-and the public **[Gravit Verifier](https://github.com/gravit-open-network-foundation/verifier)**.
+and the public **[Gravit Verifier](https://github.com/gon-foundation/verifier)**.
 
 SAFR defines *what* must hold at runtime: a Governance Envelope, Agent Identity, a Controls
 Repository, a Disposition Engine with four outcomes, and a tamper-evident Audit Log. This adapter
 shows *one way* to make two of its hardest requirements independently verifiable:
 
-1. **The envelope is not self-verifying.** SAFR (p. 9): action details and trace supplied by the
-   agent "should therefore be checked against records captured independently of the agent".
+1. **The envelope is not self-verifying.** SAFR (p. 9): "Where feasible", action details and
+   trace supplied by the agent "should therefore be checked against records captured independently
+   of the agent".
    Here every required step of the agent's action trace (e.g. KYC check, sanctions screening) is
    checked by the Gravit Verifier against **signed records from independent system operators**,
-   bound to the exact step content. A step counts as done only if it reaches *Verified Fact*:
-   at least two independent registered operators, fresh, with provenance.
+   bound to the exact step content. A step counts as done only if it reaches *Verified Fact*
+   (at least two registered operators, fresh, with provenance), names the counterparty that is
+   paid, and is confirmed by operators under separate control.
 2. **The log is the authoritative record.** SAFR (p. 13): "independent of any party with an
    interest". Audit Log entries are hash-chained and the export is signed with the
    institution's key, so an **auditor verifies it offline**, without access to the platform.
+   A checkpoint signed by an independent witness shows that no last entries were left out.
 
 ## Run
 
 ```bash
-make setup PYTHON=python3.12   # installs the Gravit Verifier at tag v0.9.0
-make run                       # 10 scenarios + offline audit -> results/
+make setup PYTHON=python3.12   # installs the Gravit Verifier at tag v0.11.0
+make run                       # 18 scenarios + offline audit -> results/
 make test
 ```
 
@@ -38,26 +41,39 @@ make test
 | 8 | Above the autonomous threshold, checks corroborated | **Escalate** |
 | 9 | KYC provider signs a failed check (`result=false`) | **Escalate** (check failed) |
 | 10 | Checks signed without a verdict (`result=null`) | **Escalate** |
+| 11 | Checks were done on another supplier than the one paid | **Escalate** |
+| 12 | Same envelope submitted a second time | **Deny** (replay) |
+| 13 | Currency differs from the mandate | **Deny** |
+| 14 | Negative amount | **Deny** |
+| 15 | Registered agent uses another agent's mandate | **Deny** |
+| 16 | The two confirming operators belong to one owner | **Escalate** |
+| 17 | Split payment, part 1: total within the aggregate limit | **Auto-Execute** |
+| 18 | Split payment, part 2: total above the aggregate limit | **Escalate** |
 
 Scenarios 9 and 10 were added after Iman Schrock (EMILIA Protocol) showed that with verifier v0.5.0 a
 signed `false` or `null` still led to Auto-Execute: the verifier ignored the signed result.
 Fixed in verifier v0.6.0 (`CANON-RES-012`, `docs/signed-result.md` there). Escalating a failed
 check rather than denying it is a configurable policy choice.
 
-Then: the exported log verifies offline; a copy in which one decision was rewritten afterwards,
-or one entry deleted, fails. CI regenerates `results/` and fails on any byte change.
+Scenarios 11 to 16 and 18 were added on 24 Dec 2026 after an internal review: each of these cases
+led to Auto-Execute before. `tests/test_hardening.py` covers them and their variants (ten split
+payments, NaN and infinite amounts, an operator with undeclared control).
+
+Then: the exported log verifies offline; a copy in which one decision was rewritten afterwards
+fails, and so does a copy without its last entry that the bank signed again. The second check needs
+the witness checkpoint: without one, `verify_export` returns `complete_to: null`. CI regenerates `results/` and fails on any byte change.
 
 ## Mapping to SAFR v1.1
 
 | SAFR element (page) | Requirement | In this adapter |
 |---|---|---|
 | Governance Envelope (p. 9) | action, action trace, context metadata; bound to agent, session, mandate; protected against alteration | `Envelope`, signed by the registered agent key; any change after signing → Deny |
-| Envelope not self-verifying (p. 9) | check against records captured independently of the agent | Gravit Verifier over signed system records; ≥ 2 independent operators per required step |
+| Envelope not self-verifying (p. 9) | check against records captured independently of the agent | Gravit Verifier over signed system records; ≥ 2 operators under separate control per required step, each step about the paid counterparty |
 | Agent Identity (p. 10) | verify against the registry before any other evaluation; failure rejected and logged | registry lookup + signature check first; Deny with reason, logged |
-| Controls Repository (pp. 10–11) | configurable rulebook; mandates in machine-readable form | `Mandate` (machine-readable), logged with its SHA3-256 |
+| Controls Repository (pp. 10–11) | configurable rulebook; mandates in machine-readable form | `Mandate` (machine-readable): agents, actions, currency, counterparties, limit per action and aggregate limit per time window; logged with its SHA3-256 |
 | Disposition Engine (pp. 11–12) | Deny / Escalate / Auto-Execute / Observe, specific reason recorded | all four, deterministic, rules applied and basis recorded |
-| Audit Log (pp. 12–13) | tamper-evident, append-only; envelope, mandate, outcome, rules, basis, time per stage | hash-chained entries with all of these; signed export; offline verification |
-| Multi-step workflows (p. 13) | no authority carried into the next step | each envelope evaluated independently |
+| Audit Log (pp. 12–13) | tamper-evident, append-only; envelope, mandate, outcome, rules, basis, time per stage | hash-chained entries; signed export; witness checkpoint; offline verification. Elapsed time per stage is **not** measured: stages carry the evaluation time given by the caller |
+| Multi-step workflows (p. 13) | no authority carried into the next step | each envelope evaluated independently and accepted once |
 
 ## Status — what this is and is not
 
@@ -65,10 +81,29 @@ or one entry deleted, fails. CI regenerates `results/` and fails on any byte cha
   contributor. Keys are **test keys**; institutions, agents and operators are fictitious.
 - Escalating (rather than denying) an uncorroborated trace is a configurable policy choice.
 - Not covered: human-review workflow after Escalate, data minimisation and retention, key
-  management of a real deployment.
+  management of a real deployment, validity period, revocation and principal of a mandate, rate
+  limits, currency conversion.
+
+## Known limits
+
+- **Subject of a check.** The adapter compares the counterparty named in the trace step. That the
+  check was really done on that counterparty is what the operators confirm with their signatures;
+  an operator must compare the named subject with its own record before signing.
+- **Common ownership.** Control groups are configured by the institution. An operator that is not
+  listed does not count, but a wrong or concealed ownership entry is not detected.
+- **State in memory.** Processed envelope ids and executed totals are lost on restart and not shared
+  between instances. A deployment needs a durable, shared store.
+- **Aggregate limit.** Counts only what was executed without a human. The same payment in a new
+  envelope with new checks is a new payment.
+- **Log completeness.** Holds up to the witness checkpoint, and only if the witness is independent
+  of the institution. Here it is a test key in the same process.
 
 Licence: Apache-2.0 · Gravit Open Network Foundation, Zürich.
 
-## Re-run with verifier v0.9.0
+## Verifier v0.11.0
 
-7 Dec 2026: `make test` passes (3 of 3), and `make run` reproduces the committed result files byte for byte.
+24 Dec 2026: the adapter moved from verifier v0.9.0 to v0.11.0. The outcomes of scenarios 1 to 10 did
+not change. v0.9.0 has a vulnerability (GHSA-8m5r-qjj5-7697, fixed in v0.9.1) that also affected this
+adapter: with `verifier_id` removed from a signed refusal, the payment was executed.
+`test_refusal_without_verifier_id_still_counts` covers it. The result files changed because the
+mandate, the trace steps and the log format have new fields.

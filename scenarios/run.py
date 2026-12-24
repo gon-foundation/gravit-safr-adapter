@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Eight agentic-payment scenarios through the SAFR checkpoint, then an offline
-audit of the exported log (and of a tampered copy).
+Agentic-payment scenarios through the SAFR checkpoint, then an offline audit of
+the exported log, of a tampered copy and of a copy without its last entry.
 
 Deterministic (fixed timestamps, test keys): writes results/audit-export.json
 and results/summary.json; CI regenerates them and fails on any byte change.
@@ -12,9 +12,9 @@ import copy
 import json
 from pathlib import Path
 
-from safr_gravit.audit import AuditLog, verify_export
+from safr_gravit.audit import AuditLog, Witness, verify_export
 from safr_gravit.gateway import Envelope, Gateway, Mandate, canonical, sha3
-from safr_gravit.testkeys import key, pub, registry, system_record
+from safr_gravit.testkeys import CONTROL_GROUPS, key, pub, registry, system_record
 
 ROOT = Path(__file__).resolve().parent.parent
 BINDINGS = ROOT / ".deps" / "verifier" / "bindings"
@@ -22,19 +22,23 @@ NOW = "2026-10-12T09:00:00Z"
 INSTITUTION = "Example Bank Ltd"
 
 MANDATE = Mandate(
-    mandate_id="treasury-payments-v3", version="3.0", allowed_actions=["payment"], max_amount=100_000,
-    escalate_above=50_000, allowed_counterparties=["SUPPLIER-0042", "SUPPLIER-0077"],
+    mandate_id="treasury-payments-v4", version="4.0", allowed_agents=["treasury-agent-7"],
+    allowed_actions=["payment"], currency="SGD", max_amount=100_000, escalate_above=50_000,
+    aggregate_limit=100_000, aggregate_window_seconds=86_400,
+    allowed_counterparties=["SUPPLIER-0042", "SUPPLIER-0077"],
     required_checks=["kyc_check", "sanctions_screening"])
 
 
-def envelope(eid, amount, cp, agent="treasury-agent-7", trace=None, sign_as=None):
+def envelope(eid, amount, cp, agent="treasury-agent-7", trace=None, sign_as=None, currency="SGD", checked=None):
+    """`checked`: the counterparty the trace steps are about (default: the one paid)."""
+    subject = checked or cp
     trace = trace if trace is not None else [
-        {"step_id": "s1", "kind": "invoice_lookup", "detail": f"invoice for {cp}"},
-        {"step_id": "s2", "kind": "kyc_check", "detail": f"KYC status of {cp}"},
-        {"step_id": "s3", "kind": "sanctions_screening", "detail": f"screen {cp}"},
+        {"step_id": "s1", "kind": "invoice_lookup", "subject": subject, "detail": f"invoice for {subject}"},
+        {"step_id": "s2", "kind": "kyc_check", "subject": subject, "detail": f"KYC status of {subject}"},
+        {"step_id": "s3", "kind": "sanctions_screening", "subject": subject, "detail": f"screen {subject}"},
     ]
     env = Envelope(envelope_id=eid, agent_id=agent, session_id="sess-2026-10-12-01", mandate_id=MANDATE.mandate_id,
-                   action={"type": "payment", "amount": amount, "currency": "SGD", "counterparty": cp},
+                   action={"type": "payment", "amount": amount, "currency": currency, "counterparty": cp},
                    action_trace=trace, context={"account": "OPS-SGD-01"})
     env.agent_signature = base64.b64encode(key(sign_as or agent).sign(canonical(env.body()))).decode()
     return env
@@ -80,11 +84,34 @@ def scenarios():
     e = envelope("env-010", 9_000, "SUPPLIER-0042")
     yield "Checks signed without a verdict (result=null)", e, records(e, BOTH, {p: None for p in
                                                                                ("kyc-provider", "sanctions-screening", "bank-tool-gateway")})
+    # Hardening of 24 Dec 2026: each of these led to Auto-Execute before.
+    e = envelope("env-011", 9_000, "SUPPLIER-0042", checked="SUPPLIER-0077")
+    yield "Checks were done on another supplier", e, records(e, BOTH)
+    e = envelope("env-002", 8_000, "SUPPLIER-0042")
+    yield "Same envelope submitted a second time", e, records(e, BOTH)
+    e = envelope("env-013", 9_000, "SUPPLIER-0042", currency="BTC")
+    yield "Currency differs from the mandate", e, records(e, BOTH)
+    e = envelope("env-014", -5_000, "SUPPLIER-0042")
+    yield "Negative amount", e, records(e, BOTH)
+    e = envelope("env-015", 9_000, "SUPPLIER-0042", agent="marketing-agent-1")
+    yield "Registered agent uses another agent's mandate", e, records(e, BOTH)
+    e = envelope("env-016", 9_000, "SUPPLIER-0042")
+    yield "Confirming operators belong to one owner", e, records(e, {**BOTH, "kyc_check": ["bank-kyc-subsidiary", "bank-tool-gateway"]})
+    e = envelope("env-017", 50_000, "SUPPLIER-0042")
+    yield "Split payment, part 1: total within the aggregate limit", e, records(e, BOTH)
+    e = envelope("env-018", 50_000, "SUPPLIER-0042")
+    yield "Split payment, part 2: total above the aggregate limit", e, records(e, BOTH)
+
+
+def gateway(log):
+    agents = {a: pub(a) for a in ("treasury-agent-7", "marketing-agent-1")}
+    return Gateway(agents, {MANDATE.mandate_id: MANDATE}, registry(), str(BINDINGS), log, CONTROL_GROUPS)
 
 
 def main() -> int:
-    log = AuditLog()
-    gw = Gateway({"treasury-agent-7": pub("treasury-agent-7")}, {MANDATE.mandate_id: MANDATE}, registry(), str(BINDINGS), log)
+    witness = Witness(key("example-log-witness"), INSTITUTION)
+    log = AuditLog(witness)
+    gw = gateway(log)
     rows = []
     for name, env, recs in scenarios():
         entry = gw.submit(env, recs, NOW)
@@ -92,18 +119,26 @@ def main() -> int:
         rows.append({"scenario": name, "envelope": env.envelope_id, "outcome": b["outcome"], "basis": b["basis"]})
         print(f"{b['outcome']:13} {name:58} {b['basis'][:80]}")
     export = log.export(key("example-bank-audit-log"), INSTITUTION, NOW)
-    audit = verify_export(export, pub("example-bank-audit-log"))
+    checkpoint = witness.checkpoint()  # the auditor gets this from the witness, not from the bank
+    keys = {"institution_public_key": pub("example-bank-audit-log"), "checkpoint": checkpoint,
+            "witness_public_key": pub("example-log-witness")}
+    audit = verify_export(export, **keys)
     tampered = copy.deepcopy(export)
     tampered["entries"][5]["body"]["outcome"] = "Auto-Execute"  # rewrite one decision after the fact
-    audit_tampered = verify_export(tampered, pub("example-bank-audit-log"))
-    print(f"\nauditor, offline: {audit}\nauditor, tampered copy: {audit_tampered}")
+    audit_tampered = verify_export(tampered, **keys)
+    short = AuditLog()  # the bank drops the last entry and signs the rest with its own key
+    short.entries = log.entries[:-1]
+    audit_short = verify_export(short.export(key("example-bank-audit-log"), INSTITUTION, NOW), **keys)
+    print(f"\nauditor, offline: {audit}\nauditor, tampered copy: {audit_tampered}\nauditor, last entry dropped: {audit_short}")
     out = ROOT / "results"
     out.mkdir(exist_ok=True)
     (out / "audit-export.json").write_text(json.dumps(export, indent=1, sort_keys=True) + "\n")
+    (out / "witness-checkpoint.json").write_text(json.dumps(checkpoint, indent=1, sort_keys=True) + "\n")
     (out / "summary.json").write_text(json.dumps({"scenarios": rows, "auditor_offline_check": audit,
-                                                  "auditor_check_of_tampered_copy": audit_tampered},
+                                                  "auditor_check_of_tampered_copy": audit_tampered,
+                                                  "auditor_check_without_last_entry": audit_short},
                                                  indent=1, sort_keys=True) + "\n")
-    return 0 if audit["ok"] and not audit_tampered["ok"] else 1
+    return 0 if audit["ok"] and not audit_tampered["ok"] and not audit_short["ok"] else 1
 
 
 if __name__ == "__main__":

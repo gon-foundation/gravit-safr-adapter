@@ -1,0 +1,9 @@
+{
+ "signature": "Mx12ZpgrTTqRLjDDoIUa0xYpuxZhOZ6uZoDa7IumZmD5RSNsbmT+x6N1jof99z3yj4Z0L3hXd+iRJ5i8JpHdBQ==",
+ "statement": {
+  "entries": 18,
+  "head": "2d39153fadfc6736d807d72147538b801f0ab01fb3f1fa41c1de26d03d6c2874",
+  "log_id": "Example Bank Ltd",
+  "type": "safr-log-checkpoint"
+ }
+}

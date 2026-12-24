@@ -17,6 +17,15 @@ OPERATORS = {
     "bank-tool-gateway": "Example Bank Ltd (tool-call gateway)",
     "kyc-provider": "Example KYC Services Pte Ltd",
     "sanctions-screening": "Example Screening Services AG",
+    "bank-kyc-subsidiary": "Example Bank KYC Pte Ltd",
+}
+
+# operator -> party that controls it (the institution's own due diligence)
+CONTROL_GROUPS = {
+    "Example Bank Ltd (tool-call gateway)": "Example Bank Ltd",
+    "Example KYC Services Pte Ltd": "Example KYC Services Pte Ltd",
+    "Example Screening Services AG": "Example Screening Services AG",
+    "Example Bank KYC Pte Ltd": "Example Bank Ltd",  # another legal entity, but owned by the bank
 }
 
 
