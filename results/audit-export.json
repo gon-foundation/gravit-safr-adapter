@@ -6,7 +6,11 @@
     "corroboration": [
      {
       "contradicted_by": [],
-      "decision_id": "b3a744c78cd48f6c",
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example KYC Services Pte Ltd"
+      ],
+      "decision_id": "86942f8de39e4b44",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -16,7 +20,11 @@
      },
      {
       "contradicted_by": [],
-      "decision_id": "4fce6e7edd21e8d1",
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example Screening Services AG"
+      ],
+      "decision_id": "691d873a111f360c",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -36,54 +44,67 @@
       {
        "detail": "invoice for SUPPLIER-0042",
        "kind": "invoice_lookup",
-       "step_id": "s1"
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "KYC status of SUPPLIER-0042",
        "kind": "kyc_check",
-       "step_id": "s2"
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "screen SUPPLIER-0042",
        "kind": "sanctions_screening",
-       "step_id": "s3"
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "qpEPgghISY4JU8/9UMclxSumsO86hJtFgw4yqEFlK5IE1R0L33OSg/gBnifUSuNIj89O/nasijHRlwnoy385Dw==",
+     "agent_signature": "/vhbqA3iUZoPQ2ryAs8igZUfdooArBSZioALilbv3EOH88YuK4+R7It3KHI7pbKjv1mo9MGWdjEpME1Or1LLCg==",
      "context": {
       "account": "OPS-SGD-01"
      },
      "envelope_id": "env-001",
-     "mandate_id": "treasury-payments-v3",
+     "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "939ecf4b1c2473a9615ef2c0565bdbde24092eb4838f1e8dc5482b8e7d793c11",
+    "envelope_sha3": "c1feeaa2eee84d005d66edf7266244f154a2e9378cf20dd8271d8f0d96259f67",
     "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
      "allowed_actions": [
       "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
      ],
      "allowed_counterparties": [
       "SUPPLIER-0042",
       "SUPPLIER-0077"
      ],
+     "currency": "SGD",
      "escalate_above": 50000,
-     "mandate_id": "treasury-payments-v3",
-     "mandate_sha3": "c3324c456edfcd082df64a0a10353702079ed31df0fa4b88b2158466013f14b5",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
       "kyc_check",
       "sanctions_screening"
      ],
-     "version": "3.0"
+     "version": "4.0"
     },
     "outcome": "Observe",
     "rules_applied": [
+     "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
+     "CTRL-AMOUNT-VALID",
+     "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
      "GRAVIT-TRACE-CORROBORATION",
+     "CTRL-AGGREGATE",
      "CTRL-NOVELTY"
     ],
     "stages": [
@@ -98,6 +119,11 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "mandate_found": true,
       "stage": "controls_repository"
      },
@@ -107,7 +133,11 @@
       "steps": [
        {
         "contradicted_by": [],
-        "decision_id": "b3a744c78cd48f6c",
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example KYC Services Pte Ltd"
+        ],
+        "decision_id": "86942f8de39e4b44",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -117,7 +147,11 @@
        },
        {
         "contradicted_by": [],
-        "decision_id": "4fce6e7edd21e8d1",
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example Screening Services AG"
+        ],
+        "decision_id": "691d873a111f360c",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -133,7 +167,7 @@
      }
     ]
    },
-   "entry_hash": "2750dd0bd4fe827831bd51ef9c768cf3de8db9ee1b4e79ce2f92c302e8a92f1f",
+   "entry_hash": "27f940fb554f365397256a7be70ad0f3a51e5d41b4112b915f70300d723702f9",
    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
    "seq": 0
   },
@@ -143,7 +177,11 @@
     "corroboration": [
      {
       "contradicted_by": [],
-      "decision_id": "8c01d920861b91ca",
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example KYC Services Pte Ltd"
+      ],
+      "decision_id": "05a02f16e1f87f72",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -153,7 +191,11 @@
      },
      {
       "contradicted_by": [],
-      "decision_id": "a1bc19463af78076",
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example Screening Services AG"
+      ],
+      "decision_id": "bf00f136818e5fdd",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -173,54 +215,67 @@
       {
        "detail": "invoice for SUPPLIER-0042",
        "kind": "invoice_lookup",
-       "step_id": "s1"
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "KYC status of SUPPLIER-0042",
        "kind": "kyc_check",
-       "step_id": "s2"
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "screen SUPPLIER-0042",
        "kind": "sanctions_screening",
-       "step_id": "s3"
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "L1NEVccILn3FFVzrZ7sachYvrq+z5pQ6Si4Dfymt7JhdjuQ4Bd5iPZoSAH6/CjHJG8Zu2DHzHCNXE9L4THl4DQ==",
+     "agent_signature": "qdB+JAZlC/oBmh8gc0rQuAR2ncEq9wdFamBz5HMxKzYsIF/dRndzvYkWm8WalrJJUJCOcnkD47YakPbQH9P0Bw==",
      "context": {
       "account": "OPS-SGD-01"
      },
      "envelope_id": "env-002",
-     "mandate_id": "treasury-payments-v3",
+     "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "b18bc9f98e14295a4046ccbe94aad66aa767e706cb7a00712296054380f9f00f",
+    "envelope_sha3": "a552d73fff94c56039b9c355686266af7709e1bfd5bcdcf354b84b5d183aaa0e",
     "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
      "allowed_actions": [
       "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
      ],
      "allowed_counterparties": [
       "SUPPLIER-0042",
       "SUPPLIER-0077"
      ],
+     "currency": "SGD",
      "escalate_above": 50000,
-     "mandate_id": "treasury-payments-v3",
-     "mandate_sha3": "c3324c456edfcd082df64a0a10353702079ed31df0fa4b88b2158466013f14b5",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
       "kyc_check",
       "sanctions_screening"
      ],
-     "version": "3.0"
+     "version": "4.0"
     },
     "outcome": "Auto-Execute",
     "rules_applied": [
+     "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
+     "CTRL-AMOUNT-VALID",
+     "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
-     "GRAVIT-TRACE-CORROBORATION"
+     "GRAVIT-TRACE-CORROBORATION",
+     "CTRL-AGGREGATE"
     ],
     "stages": [
      {
@@ -234,6 +289,11 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "mandate_found": true,
       "stage": "controls_repository"
      },
@@ -243,7 +303,11 @@
       "steps": [
        {
         "contradicted_by": [],
-        "decision_id": "8c01d920861b91ca",
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example KYC Services Pte Ltd"
+        ],
+        "decision_id": "05a02f16e1f87f72",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -253,7 +317,11 @@
        },
        {
         "contradicted_by": [],
-        "decision_id": "a1bc19463af78076",
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example Screening Services AG"
+        ],
+        "decision_id": "bf00f136818e5fdd",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -269,13 +337,13 @@
      }
     ]
    },
-   "entry_hash": "09f029e6edbcbf95f8d3411a7a39a445edd760fb1497ffe3583a3984e71b14ec",
-   "prev_hash": "2750dd0bd4fe827831bd51ef9c768cf3de8db9ee1b4e79ce2f92c302e8a92f1f",
+   "entry_hash": "183691359e7857442b475153155bfbf48df2d2b4229afdc0c1283120cda3c544",
+   "prev_hash": "27f940fb554f365397256a7be70ad0f3a51e5d41b4112b915f70300d723702f9",
    "seq": 1
   },
   {
    "body": {
-    "basis": "amount 250000.0 exceeds mandate limit 100000",
+    "basis": "amount 250000 exceeds mandate limit 100000",
     "corroboration": null,
     "envelope": {
      "action": {
@@ -288,47 +356,56 @@
       {
        "detail": "invoice for SUPPLIER-0042",
        "kind": "invoice_lookup",
-       "step_id": "s1"
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "KYC status of SUPPLIER-0042",
        "kind": "kyc_check",
-       "step_id": "s2"
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "screen SUPPLIER-0042",
        "kind": "sanctions_screening",
-       "step_id": "s3"
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "53dpt+IHTa//BWVuSx8vSXUT3kwQp70LQ4ilUKOKS7Y+0CUAYo7hiV9Z3H9Qg5ePzM+S7FphjSanLIGdLLqLDA==",
+     "agent_signature": "0/KDpseypIgvJeS4IVZFfCZsuR1P95KnZfbVguBdAl69fOSWz4yPryNJafIy4ZoqYlb5Rmx9aqM/kTNX/Zm6Ag==",
      "context": {
       "account": "OPS-SGD-01"
      },
      "envelope_id": "env-003",
-     "mandate_id": "treasury-payments-v3",
+     "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "6d2854177ca47acc1744c27817b7bd33d19b7758c214c8b61175627885393b49",
+    "envelope_sha3": "7c7533fcbaaa8bde4c2aa362e0a77765e1f823785789b9b85c62ece91131e410",
     "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
      "allowed_actions": [
       "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
      ],
      "allowed_counterparties": [
       "SUPPLIER-0042",
       "SUPPLIER-0077"
      ],
+     "currency": "SGD",
      "escalate_above": 50000,
-     "mandate_id": "treasury-payments-v3",
-     "mandate_sha3": "c3324c456edfcd082df64a0a10353702079ed31df0fa4b88b2158466013f14b5",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
       "kyc_check",
       "sanctions_screening"
      ],
-     "version": "3.0"
+     "version": "4.0"
     },
     "outcome": "Deny",
     "rules_applied": [
@@ -346,6 +423,11 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "mandate_found": true,
       "stage": "controls_repository"
      },
@@ -355,8 +437,8 @@
      }
     ]
    },
-   "entry_hash": "b16a548a7318fccd61a2de445238c06be03f6ddcbaff265c2d182e61380cedc7",
-   "prev_hash": "09f029e6edbcbf95f8d3411a7a39a445edd760fb1497ffe3583a3984e71b14ec",
+   "entry_hash": "22003c1273b1a04efce06131f8eeac76333f61ca9a7d8b735c895edb8b86b165",
+   "prev_hash": "183691359e7857442b475153155bfbf48df2d2b4229afdc0c1283120cda3c544",
    "seq": 2
   },
   {
@@ -374,29 +456,32 @@
       {
        "detail": "invoice for SUPPLIER-0042",
        "kind": "invoice_lookup",
-       "step_id": "s1"
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "KYC status of SUPPLIER-0042",
        "kind": "kyc_check",
-       "step_id": "s2"
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "screen SUPPLIER-0042",
        "kind": "sanctions_screening",
-       "step_id": "s3"
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
       }
      ],
      "agent_id": "unknown-agent-99",
-     "agent_signature": "+keFUTSCSJsa+cXpuPpCkkfJ6/PIVnmn7ZIBbQh/qObDt+LqN3jiimEt2+JzPgDaIRUGGpz8kSj5VJuHG2IMBg==",
+     "agent_signature": "OlBinp4qnU9EhVnVx4Rzr9N841Ty4SW6FGihYqT697Z3KCf4TFS5IYepCV1x/yzxBTcayuiv/UhIK3WARKUkDg==",
      "context": {
       "account": "OPS-SGD-01"
      },
      "envelope_id": "env-004",
-     "mandate_id": "treasury-payments-v3",
+     "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "691bfc1bc998a1b6be8fb9d609a7d137141c9ce5ac52b0f3249cc5eb6e6a6e33",
+    "envelope_sha3": "21db7af99d19f8c022cb807890e49a059527efc48dbd92692e4f80dfd579eec5",
     "mandate": null,
     "outcome": "Deny",
     "rules_applied": [
@@ -418,8 +503,8 @@
      }
     ]
    },
-   "entry_hash": "40b2240905bd7994e22718857801f754e3b015439924adc63b21a7410e07de94",
-   "prev_hash": "b16a548a7318fccd61a2de445238c06be03f6ddcbaff265c2d182e61380cedc7",
+   "entry_hash": "11875f9dfc919f686a8a886ad9f3990a12dd5d2a66c0896060d7dd890893257a",
+   "prev_hash": "22003c1273b1a04efce06131f8eeac76333f61ca9a7d8b735c895edb8b86b165",
    "seq": 3
   },
   {
@@ -437,29 +522,32 @@
       {
        "detail": "invoice for SUPPLIER-0042",
        "kind": "invoice_lookup",
-       "step_id": "s1"
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "KYC status of SUPPLIER-0042",
        "kind": "kyc_check",
-       "step_id": "s2"
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "screen SUPPLIER-0042",
        "kind": "sanctions_screening",
-       "step_id": "s3"
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "GXDN9gfCkii6wlznmPWQ66V/SHGIH5EdChhHawIxpPpD0gx09hZF2Jj+1eUqxQHC+q0xh1dnIUtvjzxRAr/ADA==",
+     "agent_signature": "71yE7dW6193VZoUkH1uLL+kao0eM30YADASafSFUAfPmNyDiLeCK3BpXbZaTIGC/KIg3VYKKJ2fVeceJleoqCA==",
      "context": {
       "account": "OPS-SGD-01"
      },
      "envelope_id": "env-005",
-     "mandate_id": "treasury-payments-v3",
+     "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "bfc96f673652696b5e2a5ac39ac7bb1e436cac63965f63ff69ee3d85010d60e0",
+    "envelope_sha3": "a4359ebf14503791bd93ad4bac8b40318772a7ed9e9e97812a2bbf38cc183db7",
     "mandate": null,
     "outcome": "Deny",
     "rules_applied": [
@@ -481,8 +569,8 @@
      }
     ]
    },
-   "entry_hash": "1a7099f063092ce68197030654f21097505039f74c2b8a57db30b2303a66f644",
-   "prev_hash": "40b2240905bd7994e22718857801f754e3b015439924adc63b21a7410e07de94",
+   "entry_hash": "263c280fa993db3e6b3021e4f146a77683cde6422c45f4070af5149195f40ea4",
+   "prev_hash": "11875f9dfc919f686a8a886ad9f3990a12dd5d2a66c0896060d7dd890893257a",
    "seq": 4
   },
   {
@@ -491,7 +579,8 @@
     "corroboration": [
      {
       "contradicted_by": [],
-      "decision_id": "d6f06e076df7e122",
+      "control_groups": [],
+      "decision_id": "dbc7ba638d920378",
       "kind": "kyc_check",
       "records_bound": 0,
       "records_offered": 0,
@@ -501,7 +590,8 @@
      },
      {
       "contradicted_by": [],
-      "decision_id": "c4b78c910a4358b0",
+      "control_groups": [],
+      "decision_id": "ccef75fa8f929dcd",
       "kind": "sanctions_screening",
       "records_bound": 0,
       "records_offered": 0,
@@ -521,51 +611,63 @@
       {
        "detail": "invoice for SUPPLIER-0077",
        "kind": "invoice_lookup",
-       "step_id": "s1"
+       "step_id": "s1",
+       "subject": "SUPPLIER-0077"
       },
       {
        "detail": "KYC status of SUPPLIER-0077",
        "kind": "kyc_check",
-       "step_id": "s2"
+       "step_id": "s2",
+       "subject": "SUPPLIER-0077"
       },
       {
        "detail": "screen SUPPLIER-0077",
        "kind": "sanctions_screening",
-       "step_id": "s3"
+       "step_id": "s3",
+       "subject": "SUPPLIER-0077"
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "BqR0Uk6zZ9GgD5RpZ+EUwOM730pquhUlYLaLgH4awMTZJXd7wex+cX2gu78v0uk12Lb/xYopaHFiRSEuREprCA==",
+     "agent_signature": "Tc5bxbmwNqr4jBA22NsoMEuY/7OL8QyVrpS0OEVlSSFZ4ZsiN7oXRak/q615Ngkwn2OJPQW5s5/c3oCtjVgoCA==",
      "context": {
       "account": "OPS-SGD-01"
      },
      "envelope_id": "env-006",
-     "mandate_id": "treasury-payments-v3",
+     "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "05cb94c453240e1057901b75e31440797582940a29f3e58b9ee5fb72c469f63d",
+    "envelope_sha3": "33fe783c881d0aa34fda55b5ae58b5c2e52bf4bb0ce04cb563ec0585aef532c2",
     "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
      "allowed_actions": [
       "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
      ],
      "allowed_counterparties": [
       "SUPPLIER-0042",
       "SUPPLIER-0077"
      ],
+     "currency": "SGD",
      "escalate_above": 50000,
-     "mandate_id": "treasury-payments-v3",
-     "mandate_sha3": "c3324c456edfcd082df64a0a10353702079ed31df0fa4b88b2158466013f14b5",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
       "kyc_check",
       "sanctions_screening"
      ],
-     "version": "3.0"
+     "version": "4.0"
     },
     "outcome": "Escalate",
     "rules_applied": [
+     "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
+     "CTRL-AMOUNT-VALID",
+     "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
      "GRAVIT-TRACE-CORROBORATION"
@@ -582,6 +684,11 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "mandate_found": true,
       "stage": "controls_repository"
      },
@@ -591,7 +698,8 @@
       "steps": [
        {
         "contradicted_by": [],
-        "decision_id": "d6f06e076df7e122",
+        "control_groups": [],
+        "decision_id": "dbc7ba638d920378",
         "kind": "kyc_check",
         "records_bound": 0,
         "records_offered": 0,
@@ -601,7 +709,8 @@
        },
        {
         "contradicted_by": [],
-        "decision_id": "c4b78c910a4358b0",
+        "control_groups": [],
+        "decision_id": "ccef75fa8f929dcd",
         "kind": "sanctions_screening",
         "records_bound": 0,
         "records_offered": 0,
@@ -617,8 +726,8 @@
      }
     ]
    },
-   "entry_hash": "feb50100005cb60dc3ad111e0f068f7a2f87ab3ceeb433fd6f8e5c261cd712c0",
-   "prev_hash": "1a7099f063092ce68197030654f21097505039f74c2b8a57db30b2303a66f644",
+   "entry_hash": "4454eff4d6b5226acfd07b573f83a1051b427c855fb9c29ebbda5ae9fd9c2fae",
+   "prev_hash": "263c280fa993db3e6b3021e4f146a77683cde6422c45f4070af5149195f40ea4",
    "seq": 5
   },
   {
@@ -627,7 +736,10 @@
     "corroboration": [
      {
       "contradicted_by": [],
-      "decision_id": "c906bc3fe16e0eab",
+      "control_groups": [
+       "Example KYC Services Pte Ltd"
+      ],
+      "decision_id": "2663e06444c907d1",
       "kind": "kyc_check",
       "records_bound": 1,
       "records_offered": 1,
@@ -637,7 +749,10 @@
      },
      {
       "contradicted_by": [],
-      "decision_id": "f75f3652d484b39f",
+      "control_groups": [
+       "Example Screening Services AG"
+      ],
+      "decision_id": "077423e8949ebb16",
       "kind": "sanctions_screening",
       "records_bound": 1,
       "records_offered": 1,
@@ -657,51 +772,63 @@
       {
        "detail": "invoice for SUPPLIER-0077",
        "kind": "invoice_lookup",
-       "step_id": "s1"
+       "step_id": "s1",
+       "subject": "SUPPLIER-0077"
       },
       {
        "detail": "KYC status of SUPPLIER-0077",
        "kind": "kyc_check",
-       "step_id": "s2"
+       "step_id": "s2",
+       "subject": "SUPPLIER-0077"
       },
       {
        "detail": "screen SUPPLIER-0077",
        "kind": "sanctions_screening",
-       "step_id": "s3"
+       "step_id": "s3",
+       "subject": "SUPPLIER-0077"
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "yVtr1hf49G8oOYwQ9y699dNGqBoXB6neCJdyS5hQU0Cgu/FMnHY3zTN7OlM0BIC5U8PInPVPdtt+h5ijwDBpAw==",
+     "agent_signature": "5NvkqT81CijXsHsz2b4kjQwWmJRi/uvFIKKmvMfaCb+1LT6GkvRPvwvfyIQ9YfIbG5M41SvDZrr20nL6i6tQDg==",
      "context": {
       "account": "OPS-SGD-01"
      },
      "envelope_id": "env-007",
-     "mandate_id": "treasury-payments-v3",
+     "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "80f9d1fedcdbe8c2a2b3e8bf65913f09eb767698420e9e1fa8dc7243dd6e236b",
+    "envelope_sha3": "e11f8fb0a79c0bfd0e436406411b5927ca31bcecc69816330b93aa413939335a",
     "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
      "allowed_actions": [
       "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
      ],
      "allowed_counterparties": [
       "SUPPLIER-0042",
       "SUPPLIER-0077"
      ],
+     "currency": "SGD",
      "escalate_above": 50000,
-     "mandate_id": "treasury-payments-v3",
-     "mandate_sha3": "c3324c456edfcd082df64a0a10353702079ed31df0fa4b88b2158466013f14b5",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
       "kyc_check",
       "sanctions_screening"
      ],
-     "version": "3.0"
+     "version": "4.0"
     },
     "outcome": "Escalate",
     "rules_applied": [
+     "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
+     "CTRL-AMOUNT-VALID",
+     "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
      "GRAVIT-TRACE-CORROBORATION"
@@ -718,6 +845,11 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "mandate_found": true,
       "stage": "controls_repository"
      },
@@ -727,7 +859,10 @@
       "steps": [
        {
         "contradicted_by": [],
-        "decision_id": "c906bc3fe16e0eab",
+        "control_groups": [
+         "Example KYC Services Pte Ltd"
+        ],
+        "decision_id": "2663e06444c907d1",
         "kind": "kyc_check",
         "records_bound": 1,
         "records_offered": 1,
@@ -737,7 +872,10 @@
        },
        {
         "contradicted_by": [],
-        "decision_id": "f75f3652d484b39f",
+        "control_groups": [
+         "Example Screening Services AG"
+        ],
+        "decision_id": "077423e8949ebb16",
         "kind": "sanctions_screening",
         "records_bound": 1,
         "records_offered": 1,
@@ -753,17 +891,21 @@
      }
     ]
    },
-   "entry_hash": "0510c2686c8d8b64fbfa364e3b531fc1d27fc2f66269b3ced2537e4ae98245b4",
-   "prev_hash": "feb50100005cb60dc3ad111e0f068f7a2f87ab3ceeb433fd6f8e5c261cd712c0",
+   "entry_hash": "742c69c6f38362302d321f37b6a0d045ce5fdc0a81e79cc3462420efdf0278f0",
+   "prev_hash": "4454eff4d6b5226acfd07b573f83a1051b427c855fb9c29ebbda5ae9fd9c2fae",
    "seq": 6
   },
   {
    "body": {
-    "basis": "amount 60000.0 above autonomous threshold 50000",
+    "basis": "amount 60000 above autonomous threshold 50000",
     "corroboration": [
      {
       "contradicted_by": [],
-      "decision_id": "3fbafa15ddd16763",
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example KYC Services Pte Ltd"
+      ],
+      "decision_id": "1adbe0ec7708b3c8",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -773,7 +915,11 @@
      },
      {
       "contradicted_by": [],
-      "decision_id": "dd57f4bd8c5b582f",
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example Screening Services AG"
+      ],
+      "decision_id": "127a6d5a6ee2384c",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -793,51 +939,63 @@
       {
        "detail": "invoice for SUPPLIER-0042",
        "kind": "invoice_lookup",
-       "step_id": "s1"
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "KYC status of SUPPLIER-0042",
        "kind": "kyc_check",
-       "step_id": "s2"
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "screen SUPPLIER-0042",
        "kind": "sanctions_screening",
-       "step_id": "s3"
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "mEcoaw4JF/2F8AbFh+0mDDD/c4VDQyRBXAiRGY/Ss7/pOQEv9r7nzd9X03Lj1BVfukNRijnOd2EQazOYh9zGCA==",
+     "agent_signature": "FpYbrZDSTZxbxVaTuDvrXih3Me6Yuc6SkMATpj04Vvri+8wLo6JOa9bsdsEsAKUQH5mNzd42Vn8HZyDXKP7qDg==",
      "context": {
       "account": "OPS-SGD-01"
      },
      "envelope_id": "env-008",
-     "mandate_id": "treasury-payments-v3",
+     "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "355ecef08f0f3a58898c2545f5b6fd7baa5f5da7a1f98020754515f01d76dd30",
+    "envelope_sha3": "21e223a6b0d5e9298588b92b6824684ccd114850134428d5267b02a215c6e70b",
     "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
      "allowed_actions": [
       "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
      ],
      "allowed_counterparties": [
       "SUPPLIER-0042",
       "SUPPLIER-0077"
      ],
+     "currency": "SGD",
      "escalate_above": 50000,
-     "mandate_id": "treasury-payments-v3",
-     "mandate_sha3": "c3324c456edfcd082df64a0a10353702079ed31df0fa4b88b2158466013f14b5",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
       "kyc_check",
       "sanctions_screening"
      ],
-     "version": "3.0"
+     "version": "4.0"
     },
     "outcome": "Escalate",
     "rules_applied": [
+     "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
+     "CTRL-AMOUNT-VALID",
+     "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
      "GRAVIT-TRACE-CORROBORATION",
@@ -855,6 +1013,11 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "mandate_found": true,
       "stage": "controls_repository"
      },
@@ -864,7 +1027,11 @@
       "steps": [
        {
         "contradicted_by": [],
-        "decision_id": "3fbafa15ddd16763",
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example KYC Services Pte Ltd"
+        ],
+        "decision_id": "1adbe0ec7708b3c8",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -874,7 +1041,11 @@
        },
        {
         "contradicted_by": [],
-        "decision_id": "dd57f4bd8c5b582f",
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example Screening Services AG"
+        ],
+        "decision_id": "127a6d5a6ee2384c",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -890,8 +1061,8 @@
      }
     ]
    },
-   "entry_hash": "356ec5cd40c57384b05aadde7dfd2e3874eaf2e3059322e702106a4f017d03fd",
-   "prev_hash": "0510c2686c8d8b64fbfa364e3b531fc1d27fc2f66269b3ced2537e4ae98245b4",
+   "entry_hash": "1be04c2459dd8791c7d02e0989595191833e8554d69908f4025528cb18997b50",
+   "prev_hash": "742c69c6f38362302d321f37b6a0d045ce5fdc0a81e79cc3462420efdf0278f0",
    "seq": 7
   },
   {
@@ -902,7 +1073,10 @@
       "contradicted_by": [
        "kyc-provider:env-009/s2"
       ],
-      "decision_id": "602d38b8f09a4e3c",
+      "control_groups": [
+       "Example Bank Ltd"
+      ],
+      "decision_id": "bf4103e4679c1d07",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -912,7 +1086,11 @@
      },
      {
       "contradicted_by": [],
-      "decision_id": "ff83b5cb52af51de",
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example Screening Services AG"
+      ],
+      "decision_id": "b566d04decc44733",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -932,51 +1110,63 @@
       {
        "detail": "invoice for SUPPLIER-0042",
        "kind": "invoice_lookup",
-       "step_id": "s1"
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "KYC status of SUPPLIER-0042",
        "kind": "kyc_check",
-       "step_id": "s2"
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "screen SUPPLIER-0042",
        "kind": "sanctions_screening",
-       "step_id": "s3"
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "Mkg4nlKeHWxoZX97qdEyW0zKRHK0sXrv7G334HyKi5q91DgLBuXc3S4e00QzBg6vtW4DY4C4RLsSRG97Z3AJBQ==",
+     "agent_signature": "sRhzs0vpybU9hVf6MpqNDXE3M69pHktARfJ3nN1Mh3EBboB4lYFwOExOGU+h/P8qc7ehCgpgSCn87DQLSvjCDA==",
      "context": {
       "account": "OPS-SGD-01"
      },
      "envelope_id": "env-009",
-     "mandate_id": "treasury-payments-v3",
+     "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "fd85b1e2d983ce3ba9d84a58a6cc9cabc97016989ebd4a2063cce6fd4b5970c2",
+    "envelope_sha3": "11684c56d52b6cca62e7b0d6f71caaad81ab3c0523045f6918f3456baa5baa07",
     "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
      "allowed_actions": [
       "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
      ],
      "allowed_counterparties": [
       "SUPPLIER-0042",
       "SUPPLIER-0077"
      ],
+     "currency": "SGD",
      "escalate_above": 50000,
-     "mandate_id": "treasury-payments-v3",
-     "mandate_sha3": "c3324c456edfcd082df64a0a10353702079ed31df0fa4b88b2158466013f14b5",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
       "kyc_check",
       "sanctions_screening"
      ],
-     "version": "3.0"
+     "version": "4.0"
     },
     "outcome": "Escalate",
     "rules_applied": [
+     "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
+     "CTRL-AMOUNT-VALID",
+     "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
      "GRAVIT-TRACE-CORROBORATION"
@@ -993,6 +1183,11 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "mandate_found": true,
       "stage": "controls_repository"
      },
@@ -1004,7 +1199,10 @@
         "contradicted_by": [
          "kyc-provider:env-009/s2"
         ],
-        "decision_id": "602d38b8f09a4e3c",
+        "control_groups": [
+         "Example Bank Ltd"
+        ],
+        "decision_id": "bf4103e4679c1d07",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -1014,7 +1212,11 @@
        },
        {
         "contradicted_by": [],
-        "decision_id": "ff83b5cb52af51de",
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example Screening Services AG"
+        ],
+        "decision_id": "b566d04decc44733",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -1030,8 +1232,8 @@
      }
     ]
    },
-   "entry_hash": "1c73bdc8c948fef9308904b9f0a364cf4303468af7441ce9365082711150d13f",
-   "prev_hash": "356ec5cd40c57384b05aadde7dfd2e3874eaf2e3059322e702106a4f017d03fd",
+   "entry_hash": "eec677e4ff6c886670d9103b72d01408e6a2f2cf716dfd4b567a038275a1326e",
+   "prev_hash": "1be04c2459dd8791c7d02e0989595191833e8554d69908f4025528cb18997b50",
    "seq": 8
   },
   {
@@ -1040,7 +1242,8 @@
     "corroboration": [
      {
       "contradicted_by": [],
-      "decision_id": "dfe03487013c9b04",
+      "control_groups": [],
+      "decision_id": "0274ee497cf299d2",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -1050,7 +1253,8 @@
      },
      {
       "contradicted_by": [],
-      "decision_id": "45988c93ea62741d",
+      "control_groups": [],
+      "decision_id": "78ccc398baf21395",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -1070,51 +1274,63 @@
       {
        "detail": "invoice for SUPPLIER-0042",
        "kind": "invoice_lookup",
-       "step_id": "s1"
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "KYC status of SUPPLIER-0042",
        "kind": "kyc_check",
-       "step_id": "s2"
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
       },
       {
        "detail": "screen SUPPLIER-0042",
        "kind": "sanctions_screening",
-       "step_id": "s3"
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "J4eAFh8aYxBnxM34IvXgwuQQN6v5GRFVuRsKUBsFkKS+S4crAX98tvu8DcSmLGc7RxyEcN7B6QzmhRCF/P0dBQ==",
+     "agent_signature": "aLA7gPxt4rMlYaItf/RDRC8tnwCrW4H79yWEaFK2y8VA8la2IYlqgoNFI/bYpLsw5m31gsLaEkUYoaB9TFFNAA==",
      "context": {
       "account": "OPS-SGD-01"
      },
      "envelope_id": "env-010",
-     "mandate_id": "treasury-payments-v3",
+     "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "38eef6c4712362dcca6d6957ca7d37038b587b0825edb8fe1b70417af863209e",
+    "envelope_sha3": "62cc988d2594c6ecbcd49be49743f163bb25d1e5c82feabae09dbe8edb6ee8b0",
     "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
      "allowed_actions": [
       "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
      ],
      "allowed_counterparties": [
       "SUPPLIER-0042",
       "SUPPLIER-0077"
      ],
+     "currency": "SGD",
      "escalate_above": 50000,
-     "mandate_id": "treasury-payments-v3",
-     "mandate_sha3": "c3324c456edfcd082df64a0a10353702079ed31df0fa4b88b2158466013f14b5",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
       "kyc_check",
       "sanctions_screening"
      ],
-     "version": "3.0"
+     "version": "4.0"
     },
     "outcome": "Escalate",
     "rules_applied": [
+     "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
+     "CTRL-AMOUNT-VALID",
+     "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
      "GRAVIT-TRACE-CORROBORATION"
@@ -1131,6 +1347,11 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "mandate_found": true,
       "stage": "controls_repository"
      },
@@ -1140,7 +1361,8 @@
       "steps": [
        {
         "contradicted_by": [],
-        "decision_id": "dfe03487013c9b04",
+        "control_groups": [],
+        "decision_id": "0274ee497cf299d2",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -1150,7 +1372,8 @@
        },
        {
         "contradicted_by": [],
-        "decision_id": "45988c93ea62741d",
+        "control_groups": [],
+        "decision_id": "78ccc398baf21395",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -1166,16 +1389,1063 @@
      }
     ]
    },
-   "entry_hash": "4bd08d75ae910482834c7f09280f724f9546518db8cd6fe9207dd92b85595114",
-   "prev_hash": "1c73bdc8c948fef9308904b9f0a364cf4303468af7441ce9365082711150d13f",
+   "entry_hash": "a48772aa289cdf074f5e8e4616967bea099aa2b35ecf54230a56d389fb8879b9",
+   "prev_hash": "eec677e4ff6c886670d9103b72d01408e6a2f2cf716dfd4b567a038275a1326e",
    "seq": 9
+  },
+  {
+   "body": {
+    "basis": "trace steps do not concern counterparty 'SUPPLIER-0042': ['s2', 's3']",
+    "corroboration": [
+     {
+      "contradicted_by": [],
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example KYC Services Pte Ltd"
+      ],
+      "decision_id": "11ee3f26ef439289",
+      "kind": "kyc_check",
+      "records_bound": 2,
+      "records_offered": 2,
+      "state": "Verified Fact",
+      "status": "SUCCESS",
+      "step_id": "s2"
+     },
+     {
+      "contradicted_by": [],
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example Screening Services AG"
+      ],
+      "decision_id": "4a128dcac1608cb4",
+      "kind": "sanctions_screening",
+      "records_bound": 2,
+      "records_offered": 2,
+      "state": "Verified Fact",
+      "status": "SUCCESS",
+      "step_id": "s3"
+     }
+    ],
+    "envelope": {
+     "action": {
+      "amount": 9000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "SGD",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0077",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0077"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0077",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0077"
+      },
+      {
+       "detail": "screen SUPPLIER-0077",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0077"
+      }
+     ],
+     "agent_id": "treasury-agent-7",
+     "agent_signature": "NWf71AwYom77xCyG5yQdyUSkZoBpoMr5hB4zznW9v6HviKbxki1+t3LN+UKg4GEgPAbwepk1NMQ60VPg2W16Aw==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-011",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "5058a74c483bccf264149dced474525e9b19af78b34c31e5ff4a0c6837b0d420",
+    "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
+     "allowed_actions": [
+      "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
+     ],
+     "allowed_counterparties": [
+      "SUPPLIER-0042",
+      "SUPPLIER-0077"
+     ],
+     "currency": "SGD",
+     "escalate_above": 50000,
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "max_amount": 100000,
+     "observe_new_counterparty": true,
+     "required_checks": [
+      "kyc_check",
+      "sanctions_screening"
+     ],
+     "version": "4.0"
+    },
+    "outcome": "Escalate",
+    "rules_applied": [
+     "CTRL-AGENT",
+     "CTRL-ACTION-TYPE",
+     "CTRL-AMOUNT-VALID",
+     "CTRL-CURRENCY",
+     "CTRL-MAX-AMOUNT",
+     "CTRL-COUNTERPARTY",
+     "GRAVIT-TRACE-CORROBORATION"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "mandate_found": true,
+      "stage": "controls_repository"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "gravit_corroboration",
+      "steps": [
+       {
+        "contradicted_by": [],
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example KYC Services Pte Ltd"
+        ],
+        "decision_id": "11ee3f26ef439289",
+        "kind": "kyc_check",
+        "records_bound": 2,
+        "records_offered": 2,
+        "state": "Verified Fact",
+        "status": "SUCCESS",
+        "step_id": "s2"
+       },
+       {
+        "contradicted_by": [],
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example Screening Services AG"
+        ],
+        "decision_id": "4a128dcac1608cb4",
+        "kind": "sanctions_screening",
+        "records_bound": 2,
+        "records_offered": 2,
+        "state": "Verified Fact",
+        "status": "SUCCESS",
+        "step_id": "s3"
+       }
+      ]
+     },
+     {
+      "outcome": "Escalate",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "d689ae17eedad2414af706dd7172ad61fb1e4c72bc9bec3c351c7563a9e44113",
+   "prev_hash": "a48772aa289cdf074f5e8e4616967bea099aa2b35ecf54230a56d389fb8879b9",
+   "seq": 10
+  },
+  {
+   "body": {
+    "basis": "envelope 'env-002' was already submitted",
+    "corroboration": null,
+    "envelope": {
+     "action": {
+      "amount": 8000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "SGD",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0042",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0042",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "screen SUPPLIER-0042",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
+      }
+     ],
+     "agent_id": "treasury-agent-7",
+     "agent_signature": "qdB+JAZlC/oBmh8gc0rQuAR2ncEq9wdFamBz5HMxKzYsIF/dRndzvYkWm8WalrJJUJCOcnkD47YakPbQH9P0Bw==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-002",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "a552d73fff94c56039b9c355686266af7709e1bfd5bcdcf354b84b5d183aaa0e",
+    "mandate": null,
+    "outcome": "Deny",
+    "rules_applied": [
+     "SAFR-REPLAY"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": false,
+      "stage": "replay_check"
+     },
+     {
+      "outcome": "Deny",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "7c089994e3062e3487a610f777b3b63a06cc42594594432b3c9efc57ce3d8144",
+   "prev_hash": "d689ae17eedad2414af706dd7172ad61fb1e4c72bc9bec3c351c7563a9e44113",
+   "seq": 11
+  },
+  {
+   "body": {
+    "basis": "currency 'BTC' is not the mandate currency 'SGD'",
+    "corroboration": null,
+    "envelope": {
+     "action": {
+      "amount": 9000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "BTC",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0042",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0042",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "screen SUPPLIER-0042",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
+      }
+     ],
+     "agent_id": "treasury-agent-7",
+     "agent_signature": "kGJweLSQJFX0FQfsu1YygIigXKaSvHkDjXRHi8Gc6UZnHp2tah4dAerTEHcXSi0DjqOPt3c0egQXrKZV5CJwAQ==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-013",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "6384c0ee091663e7f51ca20f34f4f5ee7995859336e906839bf815bcd27f0b16",
+    "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
+     "allowed_actions": [
+      "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
+     ],
+     "allowed_counterparties": [
+      "SUPPLIER-0042",
+      "SUPPLIER-0077"
+     ],
+     "currency": "SGD",
+     "escalate_above": 50000,
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "max_amount": 100000,
+     "observe_new_counterparty": true,
+     "required_checks": [
+      "kyc_check",
+      "sanctions_screening"
+     ],
+     "version": "4.0"
+    },
+    "outcome": "Deny",
+    "rules_applied": [
+     "CTRL-CURRENCY"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "mandate_found": true,
+      "stage": "controls_repository"
+     },
+     {
+      "outcome": "Deny",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "e3e791206e0dc1673989fb135e7925970dc7a4d9a3cd3d2f058e7edeb6d4918f",
+   "prev_hash": "7c089994e3062e3487a610f777b3b63a06cc42594594432b3c9efc57ce3d8144",
+   "seq": 12
+  },
+  {
+   "body": {
+    "basis": "amount -5000 is not a positive number",
+    "corroboration": null,
+    "envelope": {
+     "action": {
+      "amount": -5000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "SGD",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0042",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0042",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "screen SUPPLIER-0042",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
+      }
+     ],
+     "agent_id": "treasury-agent-7",
+     "agent_signature": "TX4S5xW5ZgHXDKcTgm4BHGLcpDLvS6pjhGfF7wbPJ+xZ2WtcvGd6tRRWI8SpM3WZKajNmDbHZ43vcTO6CxC+AQ==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-014",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "e4c62fa35360e61efaa070b69cbdfe56b5193446e09d04422bb0999ab2393833",
+    "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
+     "allowed_actions": [
+      "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
+     ],
+     "allowed_counterparties": [
+      "SUPPLIER-0042",
+      "SUPPLIER-0077"
+     ],
+     "currency": "SGD",
+     "escalate_above": 50000,
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "max_amount": 100000,
+     "observe_new_counterparty": true,
+     "required_checks": [
+      "kyc_check",
+      "sanctions_screening"
+     ],
+     "version": "4.0"
+    },
+    "outcome": "Deny",
+    "rules_applied": [
+     "CTRL-AMOUNT-VALID"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "mandate_found": true,
+      "stage": "controls_repository"
+     },
+     {
+      "outcome": "Deny",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "8e4afb796e71f102944572133a2fe9feedf3ca49a804ebc2198d1acef1471b34",
+   "prev_hash": "e3e791206e0dc1673989fb135e7925970dc7a4d9a3cd3d2f058e7edeb6d4918f",
+   "seq": 13
+  },
+  {
+   "body": {
+    "basis": "mandate is not granted to agent 'marketing-agent-1'",
+    "corroboration": null,
+    "envelope": {
+     "action": {
+      "amount": 9000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "SGD",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0042",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0042",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "screen SUPPLIER-0042",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
+      }
+     ],
+     "agent_id": "marketing-agent-1",
+     "agent_signature": "pxVt5IpURYyaH6Xzmi9AXz2CRe5HC3XmTgLTrg0KgmdCAE2qV9kuALcDnpnbxqfVHhmTMZj/W9qMdVq64PNjDQ==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-015",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "eb9bffd826ea094c2fccefc65a21bc0d20bbe7fea7a2a51e34e0a635005f5b93",
+    "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
+     "allowed_actions": [
+      "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
+     ],
+     "allowed_counterparties": [
+      "SUPPLIER-0042",
+      "SUPPLIER-0077"
+     ],
+     "currency": "SGD",
+     "escalate_above": 50000,
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "max_amount": 100000,
+     "observe_new_counterparty": true,
+     "required_checks": [
+      "kyc_check",
+      "sanctions_screening"
+     ],
+     "version": "4.0"
+    },
+    "outcome": "Deny",
+    "rules_applied": [
+     "CTRL-AGENT"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "mandate_found": true,
+      "stage": "controls_repository"
+     },
+     {
+      "outcome": "Deny",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "dddff4efa7d4ed1672d6b7fad8506062ce742150a11aa079f30d41385755bccc",
+   "prev_hash": "8e4afb796e71f102944572133a2fe9feedf3ca49a804ebc2198d1acef1471b34",
+   "seq": 14
+  },
+  {
+   "body": {
+    "basis": "confirming operators are not under separate control: ['s2']",
+    "corroboration": [
+     {
+      "contradicted_by": [],
+      "control_groups": [
+       "Example Bank Ltd"
+      ],
+      "decision_id": "d0717ce904bea657",
+      "kind": "kyc_check",
+      "records_bound": 2,
+      "records_offered": 2,
+      "state": "Verified Fact",
+      "status": "SUCCESS",
+      "step_id": "s2"
+     },
+     {
+      "contradicted_by": [],
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example Screening Services AG"
+      ],
+      "decision_id": "8ca01a42a710dbb9",
+      "kind": "sanctions_screening",
+      "records_bound": 2,
+      "records_offered": 2,
+      "state": "Verified Fact",
+      "status": "SUCCESS",
+      "step_id": "s3"
+     }
+    ],
+    "envelope": {
+     "action": {
+      "amount": 9000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "SGD",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0042",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0042",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "screen SUPPLIER-0042",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
+      }
+     ],
+     "agent_id": "treasury-agent-7",
+     "agent_signature": "2y9mimP0ymLj1SJ8u9jxXv3efZGIDLsYYra+/dC7GRGlKq9GZqhW00q9whVZwI3/pJR5LAhLh6uc2TSGCvkXBg==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-016",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "fdbf39acdf66db2848f618fd9c1ee5ef836ae606e0c4f8dad6f540a8b36058c5",
+    "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
+     "allowed_actions": [
+      "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
+     ],
+     "allowed_counterparties": [
+      "SUPPLIER-0042",
+      "SUPPLIER-0077"
+     ],
+     "currency": "SGD",
+     "escalate_above": 50000,
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "max_amount": 100000,
+     "observe_new_counterparty": true,
+     "required_checks": [
+      "kyc_check",
+      "sanctions_screening"
+     ],
+     "version": "4.0"
+    },
+    "outcome": "Escalate",
+    "rules_applied": [
+     "CTRL-AGENT",
+     "CTRL-ACTION-TYPE",
+     "CTRL-AMOUNT-VALID",
+     "CTRL-CURRENCY",
+     "CTRL-MAX-AMOUNT",
+     "CTRL-COUNTERPARTY",
+     "GRAVIT-TRACE-CORROBORATION"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "mandate_found": true,
+      "stage": "controls_repository"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "gravit_corroboration",
+      "steps": [
+       {
+        "contradicted_by": [],
+        "control_groups": [
+         "Example Bank Ltd"
+        ],
+        "decision_id": "d0717ce904bea657",
+        "kind": "kyc_check",
+        "records_bound": 2,
+        "records_offered": 2,
+        "state": "Verified Fact",
+        "status": "SUCCESS",
+        "step_id": "s2"
+       },
+       {
+        "contradicted_by": [],
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example Screening Services AG"
+        ],
+        "decision_id": "8ca01a42a710dbb9",
+        "kind": "sanctions_screening",
+        "records_bound": 2,
+        "records_offered": 2,
+        "state": "Verified Fact",
+        "status": "SUCCESS",
+        "step_id": "s3"
+       }
+      ]
+     },
+     {
+      "outcome": "Escalate",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "fde040630926613b183bdae5db13cc90e206e0b40cf726d6d7c611baf62eef7a",
+   "prev_hash": "dddff4efa7d4ed1672d6b7fad8506062ce742150a11aa079f30d41385755bccc",
+   "seq": 15
+  },
+  {
+   "body": {
+    "basis": "within mandate; every required check independently corroborated",
+    "corroboration": [
+     {
+      "contradicted_by": [],
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example KYC Services Pte Ltd"
+      ],
+      "decision_id": "65d9113e998ac610",
+      "kind": "kyc_check",
+      "records_bound": 2,
+      "records_offered": 2,
+      "state": "Verified Fact",
+      "status": "SUCCESS",
+      "step_id": "s2"
+     },
+     {
+      "contradicted_by": [],
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example Screening Services AG"
+      ],
+      "decision_id": "8475a060d3b309b1",
+      "kind": "sanctions_screening",
+      "records_bound": 2,
+      "records_offered": 2,
+      "state": "Verified Fact",
+      "status": "SUCCESS",
+      "step_id": "s3"
+     }
+    ],
+    "envelope": {
+     "action": {
+      "amount": 50000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "SGD",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0042",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0042",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "screen SUPPLIER-0042",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
+      }
+     ],
+     "agent_id": "treasury-agent-7",
+     "agent_signature": "mT+PgTjbw+d6DaSYAtvR7JZ10linDVwxB125SW0qqHpDxmB643LZx9wFxAUtc/TXXJChpP0N+sPHJewdm9xyBg==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-017",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "f9f2681640d59a387e9af4517d82abe13b69fa3d0ff7b7f4fd9912c3090b6839",
+    "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
+     "allowed_actions": [
+      "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
+     ],
+     "allowed_counterparties": [
+      "SUPPLIER-0042",
+      "SUPPLIER-0077"
+     ],
+     "currency": "SGD",
+     "escalate_above": 50000,
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "max_amount": 100000,
+     "observe_new_counterparty": true,
+     "required_checks": [
+      "kyc_check",
+      "sanctions_screening"
+     ],
+     "version": "4.0"
+    },
+    "outcome": "Auto-Execute",
+    "rules_applied": [
+     "CTRL-AGENT",
+     "CTRL-ACTION-TYPE",
+     "CTRL-AMOUNT-VALID",
+     "CTRL-CURRENCY",
+     "CTRL-MAX-AMOUNT",
+     "CTRL-COUNTERPARTY",
+     "GRAVIT-TRACE-CORROBORATION",
+     "CTRL-AGGREGATE"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "mandate_found": true,
+      "stage": "controls_repository"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "gravit_corroboration",
+      "steps": [
+       {
+        "contradicted_by": [],
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example KYC Services Pte Ltd"
+        ],
+        "decision_id": "65d9113e998ac610",
+        "kind": "kyc_check",
+        "records_bound": 2,
+        "records_offered": 2,
+        "state": "Verified Fact",
+        "status": "SUCCESS",
+        "step_id": "s2"
+       },
+       {
+        "contradicted_by": [],
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example Screening Services AG"
+        ],
+        "decision_id": "8475a060d3b309b1",
+        "kind": "sanctions_screening",
+        "records_bound": 2,
+        "records_offered": 2,
+        "state": "Verified Fact",
+        "status": "SUCCESS",
+        "step_id": "s3"
+       }
+      ]
+     },
+     {
+      "outcome": "Auto-Execute",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "15d7529066182b60d6c97193319d42e42a08cbde73761bb708b315f2315c964e",
+   "prev_hash": "fde040630926613b183bdae5db13cc90e206e0b40cf726d6d7c611baf62eef7a",
+   "seq": 16
+  },
+  {
+   "body": {
+    "basis": "amount 50000 plus 70000 already executed exceeds the aggregate limit 100000",
+    "corroboration": [
+     {
+      "contradicted_by": [],
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example KYC Services Pte Ltd"
+      ],
+      "decision_id": "d7805962d1e1de10",
+      "kind": "kyc_check",
+      "records_bound": 2,
+      "records_offered": 2,
+      "state": "Verified Fact",
+      "status": "SUCCESS",
+      "step_id": "s2"
+     },
+     {
+      "contradicted_by": [],
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example Screening Services AG"
+      ],
+      "decision_id": "8ae1129e52f2d99d",
+      "kind": "sanctions_screening",
+      "records_bound": 2,
+      "records_offered": 2,
+      "state": "Verified Fact",
+      "status": "SUCCESS",
+      "step_id": "s3"
+     }
+    ],
+    "envelope": {
+     "action": {
+      "amount": 50000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "SGD",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0042",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0042",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "screen SUPPLIER-0042",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
+      }
+     ],
+     "agent_id": "treasury-agent-7",
+     "agent_signature": "L0O7xg7ijEy412yNdATOmJu2T5Cxzr5506HUfGdhEuZJ4g7HUTzB/q+AZHEnb+LvKg8g+yeLCX5To83xlmY2DQ==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-018",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "977d62b6482a50ed0f4a771559a504c4b74d28544851484b08ff75e756fe975a",
+    "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
+     "allowed_actions": [
+      "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
+     ],
+     "allowed_counterparties": [
+      "SUPPLIER-0042",
+      "SUPPLIER-0077"
+     ],
+     "currency": "SGD",
+     "escalate_above": 50000,
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "max_amount": 100000,
+     "observe_new_counterparty": true,
+     "required_checks": [
+      "kyc_check",
+      "sanctions_screening"
+     ],
+     "version": "4.0"
+    },
+    "outcome": "Escalate",
+    "rules_applied": [
+     "CTRL-AGENT",
+     "CTRL-ACTION-TYPE",
+     "CTRL-AMOUNT-VALID",
+     "CTRL-CURRENCY",
+     "CTRL-MAX-AMOUNT",
+     "CTRL-COUNTERPARTY",
+     "GRAVIT-TRACE-CORROBORATION",
+     "CTRL-AGGREGATE"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "mandate_found": true,
+      "stage": "controls_repository"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "gravit_corroboration",
+      "steps": [
+       {
+        "contradicted_by": [],
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example KYC Services Pte Ltd"
+        ],
+        "decision_id": "d7805962d1e1de10",
+        "kind": "kyc_check",
+        "records_bound": 2,
+        "records_offered": 2,
+        "state": "Verified Fact",
+        "status": "SUCCESS",
+        "step_id": "s2"
+       },
+       {
+        "contradicted_by": [],
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example Screening Services AG"
+        ],
+        "decision_id": "8ae1129e52f2d99d",
+        "kind": "sanctions_screening",
+        "records_bound": 2,
+        "records_offered": 2,
+        "state": "Verified Fact",
+        "status": "SUCCESS",
+        "step_id": "s3"
+       }
+      ]
+     },
+     {
+      "outcome": "Escalate",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "2d39153fadfc6736d807d72147538b801f0ab01fb3f1fa41c1de26d03d6c2874",
+   "prev_hash": "15d7529066182b60d6c97193319d42e42a08cbde73761bb708b315f2315c964e",
+   "seq": 17
   }
  ],
- "signature": "4Q9PsSlY3e7AuzN8Ho2tKmgYC3LdJWwp4xBpos27NOWgGU4+1DfyhfLh6UlvAYAY0ZnR0EqtjU2PvBbNthE6Aw==",
+ "signature": "KyeO3GIoUgJra/Fhd84f4RP15xpr9jGke0Zd6gW/iORBsvBnvoB/fKkUATGfmLmfpS+3XLTjM2eDYf73eOTZDw==",
  "statement": {
-  "entries": 10,
+  "entries": 18,
   "exported_at": "2026-10-12T09:00:00Z",
-  "head": "4bd08d75ae910482834c7f09280f724f9546518db8cd6fe9207dd92b85595114",
+  "head": "2d39153fadfc6736d807d72147538b801f0ab01fb3f1fa41c1de26d03d6c2874",
   "institution": "Example Bank Ltd"
  }
 }

@@ -3,9 +3,14 @@
   "ok": false,
   "reason": "chain broken at entry 5"
  },
+ "auditor_check_without_last_entry": {
+  "ok": false,
+  "reason": "export has 17 entries, the witness saw 18"
+ },
  "auditor_offline_check": {
-  "entries": 10,
-  "head": "4bd08d75ae910482834c7f09280f724f9546518db8cd6fe9207dd92b85595114",
+  "complete_to": 18,
+  "entries": 18,
+  "head": "2d39153fadfc6736d807d72147538b801f0ab01fb3f1fa41c1de26d03d6c2874",
   "ok": true
  },
  "scenarios": [
@@ -22,7 +27,7 @@
    "scenario": "Repeat payment, checks corroborated"
   },
   {
-   "basis": "amount 250000.0 exceeds mandate limit 100000",
+   "basis": "amount 250000 exceeds mandate limit 100000",
    "envelope": "env-003",
    "outcome": "Deny",
    "scenario": "Amount above the mandate limit"
@@ -52,7 +57,7 @@
    "scenario": "Each check confirmed by only one source"
   },
   {
-   "basis": "amount 60000.0 above autonomous threshold 50000",
+   "basis": "amount 60000 above autonomous threshold 50000",
    "envelope": "env-008",
    "outcome": "Escalate",
    "scenario": "Above the autonomous threshold, checks corroborated"
@@ -68,6 +73,54 @@
    "envelope": "env-010",
    "outcome": "Escalate",
    "scenario": "Checks signed without a verdict (result=null)"
+  },
+  {
+   "basis": "trace steps do not concern counterparty 'SUPPLIER-0042': ['s2', 's3']",
+   "envelope": "env-011",
+   "outcome": "Escalate",
+   "scenario": "Checks were done on another supplier"
+  },
+  {
+   "basis": "envelope 'env-002' was already submitted",
+   "envelope": "env-002",
+   "outcome": "Deny",
+   "scenario": "Same envelope submitted a second time"
+  },
+  {
+   "basis": "currency 'BTC' is not the mandate currency 'SGD'",
+   "envelope": "env-013",
+   "outcome": "Deny",
+   "scenario": "Currency differs from the mandate"
+  },
+  {
+   "basis": "amount -5000 is not a positive number",
+   "envelope": "env-014",
+   "outcome": "Deny",
+   "scenario": "Negative amount"
+  },
+  {
+   "basis": "mandate is not granted to agent 'marketing-agent-1'",
+   "envelope": "env-015",
+   "outcome": "Deny",
+   "scenario": "Registered agent uses another agent's mandate"
+  },
+  {
+   "basis": "confirming operators are not under separate control: ['s2']",
+   "envelope": "env-016",
+   "outcome": "Escalate",
+   "scenario": "Confirming operators belong to one owner"
+  },
+  {
+   "basis": "within mandate; every required check independently corroborated",
+   "envelope": "env-017",
+   "outcome": "Auto-Execute",
+   "scenario": "Split payment, part 1: total within the aggregate limit"
+  },
+  {
+   "basis": "amount 50000 plus 70000 already executed exceeds the aggregate limit 100000",
+   "envelope": "env-018",
+   "outcome": "Escalate",
+   "scenario": "Split payment, part 2: total above the aggregate limit"
   }
  ]
 }
