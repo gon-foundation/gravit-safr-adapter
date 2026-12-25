@@ -12,9 +12,9 @@ import copy
 import json
 from pathlib import Path
 
-from safr_gravit.audit import AuditLog, Witness, verify_export
+from safr_gravit.audit import AuditLog, Witness, signed_export, verify_export
 from safr_gravit.gateway import Envelope, Gateway, Mandate, canonical, sha3
-from safr_gravit.testkeys import CONTROL_GROUPS, key, pub, registry, system_record
+from safr_gravit.testkeys import CONTROL_GROUPS, OPERATORS, key, mandate_event, pub, registry, system_record
 
 ROOT = Path(__file__).resolve().parent.parent
 BINDINGS = ROOT / ".deps" / "verifier" / "bindings"
@@ -22,7 +22,8 @@ NOW = "2026-10-12T09:00:00Z"
 INSTITUTION = "Example Bank Ltd"
 
 MANDATE = Mandate(
-    mandate_id="treasury-payments-v4", version="4.0", allowed_agents=["treasury-agent-7"],
+    mandate_id="treasury-payments-v4", version="4.0", issuer=OPERATORS["mandate-office"], event_liveness_seconds=3_600,
+    allowed_agents=["treasury-agent-7"],
     allowed_actions=["payment"], currency="SGD", max_amount=100_000, escalate_above=50_000,
     aggregate_limit=100_000, aggregate_window_seconds=86_400,
     allowed_counterparties=["SUPPLIER-0042", "SUPPLIER-0077"],
@@ -103,17 +104,54 @@ def scenarios():
     yield "Split payment, part 2: total above the aggregate limit", e, records(e, BOTH)
 
 
-def gateway(log):
+def mandate_scenarios():
+    """Payments after events on the mandate. The third member is what happens first: signed
+    events of the issuer and, for one case, a registry with a new key."""
+    def pay(eid):
+        e = envelope(eid, 1_000, "SUPPLIER-0042")
+        return e, records(e, BOTH)
+
+    def event(kind, minute, **kw):
+        return mandate_event(MANDATE.mandate_id, f"mandate-{kind}", f"2026-10-12T08:{minute}:00Z", **kw)
+
+    yield "Mandate suspended by its issuer", pay("env-019"), [event("suspended", 40, suspension_id="S1")], None
+    yield "Suspension lifted by the issuer", pay("env-020"), [event("resumed", 41, suspension_id="S1")], None
+    yield "Key compromise: stolen key signs the resumption", pay("env-021"), [
+        event("suspended", 42, suspension_id="S2", reason="compromise"),
+        event("resumed", 43, suspension_id="S2")], None
+    new_key = registry({"mandate-office-2": (MANDATE.issuer, "2026-10-12T08:45:00Z")}, revoked=["mandate-office"])
+    yield "Key compromise: new root-registered key resumes", pay("env-022"), [
+        event("resumed", 46, suspension_id="S2", sign_as="mandate-office-2"),
+        # the revoked key's resumption of S1 no longer counts, its suspension does: sign it again
+        event("resumed", 46, suspension_id="S1", sign_as="mandate-office-2"),
+        heartbeat(sign_as="mandate-office-2")], new_key
+    yield "Mandate revoked by its issuer", pay("env-023"), [event("revoked", 47, sign_as="mandate-office-2")], None
+    yield "Resumption after the revocation", pay("env-024"), [
+        event("resumed", 48, suspension_id="S2", sign_as="mandate-office-2")], None
+
+
+def heartbeat(at=NOW, **kw):
+    return mandate_event(MANDATE.mandate_id, "stream-verification", at, **kw)
+
+
+def gateway(log, reg=None):
+    """A gateway on the state in `log`. Creating another one on the same store is a restart."""
     agents = {a: pub(a) for a in ("treasury-agent-7", "marketing-agent-1")}
-    return Gateway(agents, {MANDATE.mandate_id: MANDATE}, registry(), str(BINDINGS), log, CONTROL_GROUPS)
+    return Gateway(agents, {MANDATE.mandate_id: MANDATE}, reg or registry(), str(BINDINGS), log, CONTROL_GROUPS)
 
 
 def main() -> int:
     witness = Witness(key("example-log-witness"), INSTITUTION)
     log = AuditLog(witness)
     gw = gateway(log)
+    assert gw.receive_event(heartbeat())["accepted"]
     rows = []
-    for name, env, recs in scenarios():
+    cases = [(name, (env, recs), [], None) for name, env, recs in scenarios()]
+    for name, (env, recs), events, new_registry in cases + list(mandate_scenarios()):
+        if new_registry is not None:
+            gw = gateway(log, new_registry)
+        for e in events:
+            assert gw.receive_event(e)["accepted"]
         entry = gw.submit(env, recs, NOW)
         b = entry["body"]
         rows.append({"scenario": name, "envelope": env.envelope_id, "outcome": b["outcome"], "basis": b["basis"]})
@@ -126,9 +164,9 @@ def main() -> int:
     tampered = copy.deepcopy(export)
     tampered["entries"][5]["body"]["outcome"] = "Auto-Execute"  # rewrite one decision after the fact
     audit_tampered = verify_export(tampered, **keys)
-    short = AuditLog()  # the bank drops the last entry and signs the rest with its own key
-    short.entries = log.entries[:-1]
-    audit_short = verify_export(short.export(key("example-bank-audit-log"), INSTITUTION, NOW), **keys)
+    # the bank drops the last entry and signs the rest with its own key
+    short = signed_export(log.entries[:-1], key("example-bank-audit-log"), INSTITUTION, NOW)
+    audit_short = verify_export(short, **keys)
     print(f"\nauditor, offline: {audit}\nauditor, tampered copy: {audit_tampered}\nauditor, last entry dropped: {audit_short}")
     out = ROOT / "results"
     out.mkdir(exist_ok=True)

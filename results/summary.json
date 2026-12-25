@@ -5,12 +5,12 @@
  },
  "auditor_check_without_last_entry": {
   "ok": false,
-  "reason": "export has 17 entries, the witness saw 18"
+  "reason": "export has 23 entries, the witness saw 24"
  },
  "auditor_offline_check": {
-  "complete_to": 18,
-  "entries": 18,
-  "head": "2d39153fadfc6736d807d72147538b801f0ab01fb3f1fa41c1de26d03d6c2874",
+  "complete_to": 24,
+  "entries": 24,
+  "head": "ed2ec737bc5e3d21f279eede54dbf1730d29e0cfbe5c37773a42ea087ce5847f",
   "ok": true
  },
  "scenarios": [
@@ -121,6 +121,42 @@
    "envelope": "env-018",
    "outcome": "Escalate",
    "scenario": "Split payment, part 2: total above the aggregate limit"
+  },
+  {
+   "basis": "mandate suspended",
+   "envelope": "env-019",
+   "outcome": "Deny",
+   "scenario": "Mandate suspended by its issuer"
+  },
+  {
+   "basis": "within mandate; every required check independently corroborated",
+   "envelope": "env-020",
+   "outcome": "Auto-Execute",
+   "scenario": "Suspension lifted by the issuer"
+  },
+  {
+   "basis": "mandate suspended",
+   "envelope": "env-021",
+   "outcome": "Deny",
+   "scenario": "Key compromise: stolen key signs the resumption"
+  },
+  {
+   "basis": "within mandate; every required check independently corroborated",
+   "envelope": "env-022",
+   "outcome": "Auto-Execute",
+   "scenario": "Key compromise: new root-registered key resumes"
+  },
+  {
+   "basis": "mandate revoked",
+   "envelope": "env-023",
+   "outcome": "Deny",
+   "scenario": "Mandate revoked by its issuer"
+  },
+  {
+   "basis": "mandate revoked",
+   "envelope": "env-024",
+   "outcome": "Deny",
+   "scenario": "Resumption after the revocation"
   }
  ]
 }

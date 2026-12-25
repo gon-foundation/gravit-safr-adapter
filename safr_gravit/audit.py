@@ -13,10 +13,13 @@ import base64
 import copy
 import hashlib
 import json
-from typing import Any, Dict, List, Optional
+import threading
+from typing import Any, Dict, List, Optional, Tuple
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
+
+from .store import Store
 
 GENESIS = "0" * 64
 
@@ -46,47 +49,92 @@ def _signature_ok(signed: Dict[str, Any], public_key: bytes) -> bool:
 class Witness:
     """A party independent of the institution that follows one log. It accepts
     an entry only if it extends the log it has already seen, so it never signs
-    two different histories."""
+    two different histories. Sending it a known entry again is harmless."""
 
     def __init__(self, key: Ed25519PrivateKey, log_id: str) -> None:
         self._key = key
         self._log_id = log_id
-        self._entries = 0
-        self._head = GENESIS
+        self._hashes: List[str] = []
+        self._lock = threading.Lock()
+
+    def position(self) -> Tuple[int, str]:
+        """How many entries were seen, and the hash of the last one."""
+        with self._lock:
+            return len(self._hashes), self._head()
+
+    def _head(self) -> str:
+        return self._hashes[-1] if self._hashes else GENESIS
 
     def observe(self, entry: Dict[str, Any]) -> None:
-        if (entry["seq"] != self._entries or entry["prev_hash"] != self._head
-                or _entry_hash(entry) != entry["entry_hash"]):
-            raise ValueError(f"entry {entry['seq']} does not extend the witnessed log")
-        self._entries += 1
-        self._head = entry["entry_hash"]
+        with self._lock:
+            seq, h = entry["seq"], entry["entry_hash"]
+            if 0 <= seq < len(self._hashes) and self._hashes[seq] == h:
+                return
+            if seq != len(self._hashes) or entry["prev_hash"] != self._head() or _entry_hash(entry) != h:
+                raise ValueError(f"entry {seq} does not extend the witnessed log")
+            self._hashes.append(h)
 
     def checkpoint(self) -> Dict[str, Any]:
-        return _signed({"type": "safr-log-checkpoint", "log_id": self._log_id, "entries": self._entries,
-                        "head": self._head}, self._key)
+        with self._lock:
+            return _signed({"type": "safr-log-checkpoint", "log_id": self._log_id, "entries": len(self._hashes),
+                            "head": self._head()}, self._key)
+
+
+def signed_export(entries: List[Dict[str, Any]], log_key: Ed25519PrivateKey, institution: str,
+                  exported_at: str) -> Dict[str, Any]:
+    head = entries[-1]["entry_hash"] if entries else GENESIS
+    statement = {"institution": institution, "exported_at": exported_at, "entries": len(entries), "head": head}
+    return {**_signed(statement, log_key), "entries": entries}
 
 
 class AuditLog:
-    def __init__(self, witness: Optional[Witness] = None) -> None:
-        self.entries: List[Dict[str, Any]] = []
-        self.witness = witness
+    """Kept in `store`, together with the rest of the gateway's state."""
 
-    def append(self, body: Dict[str, Any]) -> Dict[str, Any]:
-        """Stores a copy and returns another, so no caller can change an entry
-        afterwards. If the witness refuses or fails, nothing is written and the
-        exception reaches the caller: no decision without a witnessed entry."""
-        e = {"seq": len(self.entries), "prev_hash": self.entries[-1]["entry_hash"] if self.entries else GENESIS,
+    def __init__(self, witness: Optional[Witness] = None, store: Optional[Store] = None) -> None:
+        self.witness = witness
+        self.store = store if store is not None else Store()
+
+    @property
+    def entries(self) -> List[Dict[str, Any]]:
+        """A copy: changing it does not change the log."""
+        return self.store.entries()
+
+    def write(self, body: Dict[str, Any]) -> Dict[str, Any]:
+        """Adds an entry inside the caller's transaction. The caller sends it to
+        the witness after the commit (send_to_witness)."""
+        last = self.store.last_entry()
+        e = {"seq": last[0]["seq"] + 1 if last else 0, "prev_hash": last[0]["entry_hash"] if last else GENESIS,
              "body": copy.deepcopy(body)}
         e["entry_hash"] = _entry_hash(e)
+        self.store.add_entry(e)
+        return e
+
+    def check_against_witness(self) -> None:
+        """Raises if the witness has seen entries that this log does not have:
+        entries were removed or an old copy of the database was restored."""
+        seen, head = self.witness.position() if self.witness is not None else (0, GENESIS)
+        if seen == 0:
+            return
+        known = self.store.entries(seen - 1)
+        if not known or known[0]["entry_hash"] != head:
+            raise ValueError("the log does not contain every entry the witness has seen")
+
+    def send_to_witness(self) -> None:
+        """Sends every entry the witness does not have yet, so a witness that was
+        unreachable catches up. An error reaches the caller."""
         if self.witness is not None:
-            self.witness.observe(e)
-        self.entries.append(e)
-        return copy.deepcopy(e)
+            for e in self.store.entries(self.witness.position()[0]):
+                self.witness.observe(e)
+
+    def append(self, body: Dict[str, Any]) -> Dict[str, Any]:
+        with self.store.transaction():
+            self.check_against_witness()
+            e = self.write(body)
+        self.send_to_witness()
+        return e
 
     def export(self, log_key: Ed25519PrivateKey, institution: str, exported_at: str) -> Dict[str, Any]:
-        head = self.entries[-1]["entry_hash"] if self.entries else GENESIS
-        statement = {"institution": institution, "exported_at": exported_at, "entries": len(self.entries), "head": head}
-        return {**_signed(statement, log_key), "entries": copy.deepcopy(self.entries)}
+        return signed_export(self.entries, log_key, institution, exported_at)
 
 
 def verify_export(export: Dict[str, Any], institution_public_key: bytes,
