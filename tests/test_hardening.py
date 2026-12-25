@@ -11,7 +11,7 @@ import pytest
 from safr_gravit.audit import AuditLog, Witness, verify_export
 from safr_gravit.gateway import canonical
 from safr_gravit.testkeys import key, pub, system_record
-from scenarios.run import BOTH, INSTITUTION, MANDATE, NOW, envelope, gateway, records
+from scenarios.run import BOTH, INSTITUTION, MANDATE, NOW, envelope, gateway, heartbeat, records
 
 BANK, WITNESS = "example-bank-audit-log", "example-log-witness"
 CP = "SUPPLIER-0042"
@@ -20,6 +20,7 @@ CP = "SUPPLIER-0042"
 @pytest.fixture
 def gw():
     g = gateway(AuditLog(Witness(key(WITNESS), INSTITUTION)))
+    assert g.receive_event(heartbeat())["accepted"]
     assert submit(g, envelope("warm-up", 10, CP)) == "Observe"
     return g
 
@@ -71,6 +72,7 @@ def test_aggregate_window_expires(gw):
     assert submit(gw, envelope("a", 50_000, CP)) == "Auto-Execute"
     assert submit(gw, envelope("b", 50_000, CP)) == "Escalate"
     later, e = "2026-10-13T09:00:01Z", envelope("c", 50_000, CP)
+    gw.receive_event(heartbeat(later))
     recs = {s["step_id"]: [system_record(p, f"c/{s['step_id']}", records(e, BOTH)[s["step_id"]][0].integrity_hash, later)
                            for p in BOTH.get(s["kind"], [])] for s in e.action_trace}
     assert submit(gw, e, recs, later) == "Auto-Execute"
@@ -141,11 +143,15 @@ def audit(log, checkpoint):
     return verify_export(export(log), pub(BANK), checkpoint, pub(WITNESS))
 
 
+def drop_last_entry(log):
+    log.store.db.execute("DELETE FROM log WHERE seq = (SELECT MAX(seq) FROM log)")
+
+
 def test_last_entry_removed_before_export(gw):
     submit(gw, envelope("e", 9_000, CP))
     checkpoint = gw.log.witness.checkpoint()
     assert audit(gw.log, checkpoint)["complete_to"] == 2
-    gw.log.entries.pop()
+    drop_last_entry(gw.log)
     assert not audit(gw.log, checkpoint)["ok"]
     without = verify_export(export(gw.log), pub(BANK))  # not detectable without the witness, and it says so
     assert without["ok"] and without["complete_to"] is None
@@ -164,11 +170,18 @@ def test_checkpoint_must_be_signed_by_the_witness(gw):
     assert not audit(gw.log, forged)["ok"]
 
 
-def test_witness_refuses_a_second_history(gw):
-    gw.log.entries.pop()
+def test_no_decision_on_a_log_that_lost_entries(gw):
+    drop_last_entry(gw.log)
     with pytest.raises(ValueError):
         submit(gw, envelope("e", 9_000, CP))
     assert gw.log.entries == []
+
+
+def test_witness_refuses_a_second_history(gw):
+    other = AuditLog()
+    other.append({"outcome": "Deny"})
+    with pytest.raises(ValueError):
+        gw.log.witness.observe(other.entries[0])
 
 
 def test_caller_cannot_change_a_logged_entry(gw):

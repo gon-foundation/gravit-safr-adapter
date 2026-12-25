@@ -10,7 +10,7 @@
        "Example Bank Ltd",
        "Example KYC Services Pte Ltd"
       ],
-      "decision_id": "86942f8de39e4b44",
+      "decision_id": "23d340f9abd4599b",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -24,7 +24,7 @@
        "Example Bank Ltd",
        "Example Screening Services AG"
       ],
-      "decision_id": "691d873a111f360c",
+      "decision_id": "9172b7c16a865a74",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -85,8 +85,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -97,6 +99,7 @@
     },
     "outcome": "Observe",
     "rules_applied": [
+     "CANON-MND-013",
      "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
      "CTRL-AMOUNT-VALID",
@@ -129,6 +132,27 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "stage": "gravit_corroboration",
       "steps": [
        {
@@ -137,7 +161,7 @@
          "Example Bank Ltd",
          "Example KYC Services Pte Ltd"
         ],
-        "decision_id": "86942f8de39e4b44",
+        "decision_id": "23d340f9abd4599b",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -151,7 +175,7 @@
          "Example Bank Ltd",
          "Example Screening Services AG"
         ],
-        "decision_id": "691d873a111f360c",
+        "decision_id": "9172b7c16a865a74",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -167,7 +191,7 @@
      }
     ]
    },
-   "entry_hash": "27f940fb554f365397256a7be70ad0f3a51e5d41b4112b915f70300d723702f9",
+   "entry_hash": "e1956d0c2030e29d6781517bac9635bf101624a2f1c9271e449ef1f82cbee835",
    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
    "seq": 0
   },
@@ -181,7 +205,7 @@
        "Example Bank Ltd",
        "Example KYC Services Pte Ltd"
       ],
-      "decision_id": "05a02f16e1f87f72",
+      "decision_id": "0a90f4d9ff56d6e6",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -195,7 +219,7 @@
        "Example Bank Ltd",
        "Example Screening Services AG"
       ],
-      "decision_id": "bf00f136818e5fdd",
+      "decision_id": "d514cc7000fde8c4",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -256,8 +280,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -268,6 +294,7 @@
     },
     "outcome": "Auto-Execute",
     "rules_applied": [
+     "CANON-MND-013",
      "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
      "CTRL-AMOUNT-VALID",
@@ -299,6 +326,27 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "stage": "gravit_corroboration",
       "steps": [
        {
@@ -307,7 +355,7 @@
          "Example Bank Ltd",
          "Example KYC Services Pte Ltd"
         ],
-        "decision_id": "05a02f16e1f87f72",
+        "decision_id": "0a90f4d9ff56d6e6",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -321,7 +369,7 @@
          "Example Bank Ltd",
          "Example Screening Services AG"
         ],
-        "decision_id": "bf00f136818e5fdd",
+        "decision_id": "d514cc7000fde8c4",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -337,8 +385,8 @@
      }
     ]
    },
-   "entry_hash": "183691359e7857442b475153155bfbf48df2d2b4229afdc0c1283120cda3c544",
-   "prev_hash": "27f940fb554f365397256a7be70ad0f3a51e5d41b4112b915f70300d723702f9",
+   "entry_hash": "7b2e35d4d0e322bcf3f05a177c287bd9f9986a0e712e841a68eb0430453fc983",
+   "prev_hash": "e1956d0c2030e29d6781517bac9635bf101624a2f1c9271e449ef1f82cbee835",
    "seq": 1
   },
   {
@@ -397,8 +445,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -432,13 +482,34 @@
       "stage": "controls_repository"
      },
      {
+      "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
       "outcome": "Deny",
       "stage": "disposition"
      }
     ]
    },
-   "entry_hash": "22003c1273b1a04efce06131f8eeac76333f61ca9a7d8b735c895edb8b86b165",
-   "prev_hash": "183691359e7857442b475153155bfbf48df2d2b4229afdc0c1283120cda3c544",
+   "entry_hash": "8185a63542b433fb4efdeeb7fb1b990d26167eb9c4feab323d3bbce40edd3910",
+   "prev_hash": "7b2e35d4d0e322bcf3f05a177c287bd9f9986a0e712e841a68eb0430453fc983",
    "seq": 2
   },
   {
@@ -503,8 +574,8 @@
      }
     ]
    },
-   "entry_hash": "11875f9dfc919f686a8a886ad9f3990a12dd5d2a66c0896060d7dd890893257a",
-   "prev_hash": "22003c1273b1a04efce06131f8eeac76333f61ca9a7d8b735c895edb8b86b165",
+   "entry_hash": "901f18a023d1cac416dc4fb6f343c91d110255c4133ea4a75eae873469505f29",
+   "prev_hash": "8185a63542b433fb4efdeeb7fb1b990d26167eb9c4feab323d3bbce40edd3910",
    "seq": 3
   },
   {
@@ -569,8 +640,8 @@
      }
     ]
    },
-   "entry_hash": "263c280fa993db3e6b3021e4f146a77683cde6422c45f4070af5149195f40ea4",
-   "prev_hash": "11875f9dfc919f686a8a886ad9f3990a12dd5d2a66c0896060d7dd890893257a",
+   "entry_hash": "2ee43c660df59f7ae415590554b61766cb1dbd84aced3124f203eef2ac29ff30",
+   "prev_hash": "901f18a023d1cac416dc4fb6f343c91d110255c4133ea4a75eae873469505f29",
    "seq": 4
   },
   {
@@ -580,7 +651,7 @@
      {
       "contradicted_by": [],
       "control_groups": [],
-      "decision_id": "dbc7ba638d920378",
+      "decision_id": "39f07cad79202a07",
       "kind": "kyc_check",
       "records_bound": 0,
       "records_offered": 0,
@@ -591,7 +662,7 @@
      {
       "contradicted_by": [],
       "control_groups": [],
-      "decision_id": "ccef75fa8f929dcd",
+      "decision_id": "af3ed07f1f1aa5db",
       "kind": "sanctions_screening",
       "records_bound": 0,
       "records_offered": 0,
@@ -652,8 +723,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -664,6 +737,7 @@
     },
     "outcome": "Escalate",
     "rules_applied": [
+     "CANON-MND-013",
      "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
      "CTRL-AMOUNT-VALID",
@@ -694,12 +768,33 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "stage": "gravit_corroboration",
       "steps": [
        {
         "contradicted_by": [],
         "control_groups": [],
-        "decision_id": "dbc7ba638d920378",
+        "decision_id": "39f07cad79202a07",
         "kind": "kyc_check",
         "records_bound": 0,
         "records_offered": 0,
@@ -710,7 +805,7 @@
        {
         "contradicted_by": [],
         "control_groups": [],
-        "decision_id": "ccef75fa8f929dcd",
+        "decision_id": "af3ed07f1f1aa5db",
         "kind": "sanctions_screening",
         "records_bound": 0,
         "records_offered": 0,
@@ -726,8 +821,8 @@
      }
     ]
    },
-   "entry_hash": "4454eff4d6b5226acfd07b573f83a1051b427c855fb9c29ebbda5ae9fd9c2fae",
-   "prev_hash": "263c280fa993db3e6b3021e4f146a77683cde6422c45f4070af5149195f40ea4",
+   "entry_hash": "bad1a79d42c270bb37f78ced22903df03d60720dc562f3f6d327be784dbf7e6b",
+   "prev_hash": "2ee43c660df59f7ae415590554b61766cb1dbd84aced3124f203eef2ac29ff30",
    "seq": 5
   },
   {
@@ -739,7 +834,7 @@
       "control_groups": [
        "Example KYC Services Pte Ltd"
       ],
-      "decision_id": "2663e06444c907d1",
+      "decision_id": "af860204935c389b",
       "kind": "kyc_check",
       "records_bound": 1,
       "records_offered": 1,
@@ -752,7 +847,7 @@
       "control_groups": [
        "Example Screening Services AG"
       ],
-      "decision_id": "077423e8949ebb16",
+      "decision_id": "07612e0fedd09650",
       "kind": "sanctions_screening",
       "records_bound": 1,
       "records_offered": 1,
@@ -813,8 +908,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -825,6 +922,7 @@
     },
     "outcome": "Escalate",
     "rules_applied": [
+     "CANON-MND-013",
      "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
      "CTRL-AMOUNT-VALID",
@@ -855,6 +953,27 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "stage": "gravit_corroboration",
       "steps": [
        {
@@ -862,7 +981,7 @@
         "control_groups": [
          "Example KYC Services Pte Ltd"
         ],
-        "decision_id": "2663e06444c907d1",
+        "decision_id": "af860204935c389b",
         "kind": "kyc_check",
         "records_bound": 1,
         "records_offered": 1,
@@ -875,7 +994,7 @@
         "control_groups": [
          "Example Screening Services AG"
         ],
-        "decision_id": "077423e8949ebb16",
+        "decision_id": "07612e0fedd09650",
         "kind": "sanctions_screening",
         "records_bound": 1,
         "records_offered": 1,
@@ -891,8 +1010,8 @@
      }
     ]
    },
-   "entry_hash": "742c69c6f38362302d321f37b6a0d045ce5fdc0a81e79cc3462420efdf0278f0",
-   "prev_hash": "4454eff4d6b5226acfd07b573f83a1051b427c855fb9c29ebbda5ae9fd9c2fae",
+   "entry_hash": "f42d0a74139644e81078e135a22addba0333af1d73e5ff7f645702351fd63c13",
+   "prev_hash": "bad1a79d42c270bb37f78ced22903df03d60720dc562f3f6d327be784dbf7e6b",
    "seq": 6
   },
   {
@@ -905,7 +1024,7 @@
        "Example Bank Ltd",
        "Example KYC Services Pte Ltd"
       ],
-      "decision_id": "1adbe0ec7708b3c8",
+      "decision_id": "b1eb0b06593c0cca",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -919,7 +1038,7 @@
        "Example Bank Ltd",
        "Example Screening Services AG"
       ],
-      "decision_id": "127a6d5a6ee2384c",
+      "decision_id": "e7174a5b1b0445a4",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -980,8 +1099,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -992,6 +1113,7 @@
     },
     "outcome": "Escalate",
     "rules_applied": [
+     "CANON-MND-013",
      "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
      "CTRL-AMOUNT-VALID",
@@ -1023,6 +1145,27 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "stage": "gravit_corroboration",
       "steps": [
        {
@@ -1031,7 +1174,7 @@
          "Example Bank Ltd",
          "Example KYC Services Pte Ltd"
         ],
-        "decision_id": "1adbe0ec7708b3c8",
+        "decision_id": "b1eb0b06593c0cca",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -1045,7 +1188,7 @@
          "Example Bank Ltd",
          "Example Screening Services AG"
         ],
-        "decision_id": "127a6d5a6ee2384c",
+        "decision_id": "e7174a5b1b0445a4",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -1061,8 +1204,8 @@
      }
     ]
    },
-   "entry_hash": "1be04c2459dd8791c7d02e0989595191833e8554d69908f4025528cb18997b50",
-   "prev_hash": "742c69c6f38362302d321f37b6a0d045ce5fdc0a81e79cc3462420efdf0278f0",
+   "entry_hash": "fee403dcca8ce92a3df0ebc4d153a91baa19f42978fa9f29e38455a41a315764",
+   "prev_hash": "f42d0a74139644e81078e135a22addba0333af1d73e5ff7f645702351fd63c13",
    "seq": 7
   },
   {
@@ -1076,7 +1219,7 @@
       "control_groups": [
        "Example Bank Ltd"
       ],
-      "decision_id": "bf4103e4679c1d07",
+      "decision_id": "5e4632117332aa7d",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -1090,7 +1233,7 @@
        "Example Bank Ltd",
        "Example Screening Services AG"
       ],
-      "decision_id": "b566d04decc44733",
+      "decision_id": "370f12a5159c6b25",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -1151,8 +1294,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -1163,6 +1308,7 @@
     },
     "outcome": "Escalate",
     "rules_applied": [
+     "CANON-MND-013",
      "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
      "CTRL-AMOUNT-VALID",
@@ -1193,6 +1339,27 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "stage": "gravit_corroboration",
       "steps": [
        {
@@ -1202,7 +1369,7 @@
         "control_groups": [
          "Example Bank Ltd"
         ],
-        "decision_id": "bf4103e4679c1d07",
+        "decision_id": "5e4632117332aa7d",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -1216,7 +1383,7 @@
          "Example Bank Ltd",
          "Example Screening Services AG"
         ],
-        "decision_id": "b566d04decc44733",
+        "decision_id": "370f12a5159c6b25",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -1232,8 +1399,8 @@
      }
     ]
    },
-   "entry_hash": "eec677e4ff6c886670d9103b72d01408e6a2f2cf716dfd4b567a038275a1326e",
-   "prev_hash": "1be04c2459dd8791c7d02e0989595191833e8554d69908f4025528cb18997b50",
+   "entry_hash": "923f96c95db0733d97625ad6fc911a0860fcbc29291f370a7a84122d5dca3a0d",
+   "prev_hash": "fee403dcca8ce92a3df0ebc4d153a91baa19f42978fa9f29e38455a41a315764",
    "seq": 8
   },
   {
@@ -1243,7 +1410,7 @@
      {
       "contradicted_by": [],
       "control_groups": [],
-      "decision_id": "0274ee497cf299d2",
+      "decision_id": "703cd90118cb60ee",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -1254,7 +1421,7 @@
      {
       "contradicted_by": [],
       "control_groups": [],
-      "decision_id": "78ccc398baf21395",
+      "decision_id": "3abf596cfa124ee8",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -1315,8 +1482,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -1327,6 +1496,7 @@
     },
     "outcome": "Escalate",
     "rules_applied": [
+     "CANON-MND-013",
      "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
      "CTRL-AMOUNT-VALID",
@@ -1357,12 +1527,33 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "stage": "gravit_corroboration",
       "steps": [
        {
         "contradicted_by": [],
         "control_groups": [],
-        "decision_id": "0274ee497cf299d2",
+        "decision_id": "703cd90118cb60ee",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -1373,7 +1564,7 @@
        {
         "contradicted_by": [],
         "control_groups": [],
-        "decision_id": "78ccc398baf21395",
+        "decision_id": "3abf596cfa124ee8",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -1389,8 +1580,8 @@
      }
     ]
    },
-   "entry_hash": "a48772aa289cdf074f5e8e4616967bea099aa2b35ecf54230a56d389fb8879b9",
-   "prev_hash": "eec677e4ff6c886670d9103b72d01408e6a2f2cf716dfd4b567a038275a1326e",
+   "entry_hash": "f3ad9b63482029c75ff1e792a29384dd5f6983b711b63a81bfab68d6c99c391f",
+   "prev_hash": "923f96c95db0733d97625ad6fc911a0860fcbc29291f370a7a84122d5dca3a0d",
    "seq": 9
   },
   {
@@ -1403,7 +1594,7 @@
        "Example Bank Ltd",
        "Example KYC Services Pte Ltd"
       ],
-      "decision_id": "11ee3f26ef439289",
+      "decision_id": "0466f3c87818533b",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -1417,7 +1608,7 @@
        "Example Bank Ltd",
        "Example Screening Services AG"
       ],
-      "decision_id": "4a128dcac1608cb4",
+      "decision_id": "b394cf8af8d156d0",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -1478,8 +1669,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -1490,6 +1683,7 @@
     },
     "outcome": "Escalate",
     "rules_applied": [
+     "CANON-MND-013",
      "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
      "CTRL-AMOUNT-VALID",
@@ -1520,6 +1714,27 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "stage": "gravit_corroboration",
       "steps": [
        {
@@ -1528,7 +1743,7 @@
          "Example Bank Ltd",
          "Example KYC Services Pte Ltd"
         ],
-        "decision_id": "11ee3f26ef439289",
+        "decision_id": "0466f3c87818533b",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -1542,7 +1757,7 @@
          "Example Bank Ltd",
          "Example Screening Services AG"
         ],
-        "decision_id": "4a128dcac1608cb4",
+        "decision_id": "b394cf8af8d156d0",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -1558,8 +1773,8 @@
      }
     ]
    },
-   "entry_hash": "d689ae17eedad2414af706dd7172ad61fb1e4c72bc9bec3c351c7563a9e44113",
-   "prev_hash": "a48772aa289cdf074f5e8e4616967bea099aa2b35ecf54230a56d389fb8879b9",
+   "entry_hash": "fd8d70dc35e962750852288250924656090f125e84d9d13f7642e2171e1ac559",
+   "prev_hash": "f3ad9b63482029c75ff1e792a29384dd5f6983b711b63a81bfab68d6c99c391f",
    "seq": 10
   },
   {
@@ -1629,8 +1844,8 @@
      }
     ]
    },
-   "entry_hash": "7c089994e3062e3487a610f777b3b63a06cc42594594432b3c9efc57ce3d8144",
-   "prev_hash": "d689ae17eedad2414af706dd7172ad61fb1e4c72bc9bec3c351c7563a9e44113",
+   "entry_hash": "6df233152eacf386592bda2295285da679c115a18ed76403768264460f34fa0b",
+   "prev_hash": "fd8d70dc35e962750852288250924656090f125e84d9d13f7642e2171e1ac559",
    "seq": 11
   },
   {
@@ -1689,8 +1904,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -1724,13 +1941,34 @@
       "stage": "controls_repository"
      },
      {
+      "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
       "outcome": "Deny",
       "stage": "disposition"
      }
     ]
    },
-   "entry_hash": "e3e791206e0dc1673989fb135e7925970dc7a4d9a3cd3d2f058e7edeb6d4918f",
-   "prev_hash": "7c089994e3062e3487a610f777b3b63a06cc42594594432b3c9efc57ce3d8144",
+   "entry_hash": "69171edeee85a9087011539a31ea335dba9ff2c39b2d4789dbe67ff837af6eb3",
+   "prev_hash": "6df233152eacf386592bda2295285da679c115a18ed76403768264460f34fa0b",
    "seq": 12
   },
   {
@@ -1789,8 +2027,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -1824,13 +2064,34 @@
       "stage": "controls_repository"
      },
      {
+      "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
       "outcome": "Deny",
       "stage": "disposition"
      }
     ]
    },
-   "entry_hash": "8e4afb796e71f102944572133a2fe9feedf3ca49a804ebc2198d1acef1471b34",
-   "prev_hash": "e3e791206e0dc1673989fb135e7925970dc7a4d9a3cd3d2f058e7edeb6d4918f",
+   "entry_hash": "2190232f6e6b3f9f8504e7d44276f7080458c89744447445707ff85f61277e86",
+   "prev_hash": "69171edeee85a9087011539a31ea335dba9ff2c39b2d4789dbe67ff837af6eb3",
    "seq": 13
   },
   {
@@ -1889,8 +2150,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -1924,13 +2187,34 @@
       "stage": "controls_repository"
      },
      {
+      "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
       "outcome": "Deny",
       "stage": "disposition"
      }
     ]
    },
-   "entry_hash": "dddff4efa7d4ed1672d6b7fad8506062ce742150a11aa079f30d41385755bccc",
-   "prev_hash": "8e4afb796e71f102944572133a2fe9feedf3ca49a804ebc2198d1acef1471b34",
+   "entry_hash": "8e1e0666142b32ccff62afba66845f41a47dc20655487c40d12c9d63529b4ab6",
+   "prev_hash": "2190232f6e6b3f9f8504e7d44276f7080458c89744447445707ff85f61277e86",
    "seq": 14
   },
   {
@@ -1942,7 +2226,7 @@
       "control_groups": [
        "Example Bank Ltd"
       ],
-      "decision_id": "d0717ce904bea657",
+      "decision_id": "7e156053e1f2e88f",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -1956,7 +2240,7 @@
        "Example Bank Ltd",
        "Example Screening Services AG"
       ],
-      "decision_id": "8ca01a42a710dbb9",
+      "decision_id": "9bcada66c5d5ef2a",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -2017,8 +2301,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -2029,6 +2315,7 @@
     },
     "outcome": "Escalate",
     "rules_applied": [
+     "CANON-MND-013",
      "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
      "CTRL-AMOUNT-VALID",
@@ -2059,6 +2346,27 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "stage": "gravit_corroboration",
       "steps": [
        {
@@ -2066,7 +2374,7 @@
         "control_groups": [
          "Example Bank Ltd"
         ],
-        "decision_id": "d0717ce904bea657",
+        "decision_id": "7e156053e1f2e88f",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -2080,7 +2388,7 @@
          "Example Bank Ltd",
          "Example Screening Services AG"
         ],
-        "decision_id": "8ca01a42a710dbb9",
+        "decision_id": "9bcada66c5d5ef2a",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -2096,8 +2404,8 @@
      }
     ]
    },
-   "entry_hash": "fde040630926613b183bdae5db13cc90e206e0b40cf726d6d7c611baf62eef7a",
-   "prev_hash": "dddff4efa7d4ed1672d6b7fad8506062ce742150a11aa079f30d41385755bccc",
+   "entry_hash": "40cc7127959ee4c97c61ecf61eea510587a3bfc713da90b14042652404fc64cd",
+   "prev_hash": "8e1e0666142b32ccff62afba66845f41a47dc20655487c40d12c9d63529b4ab6",
    "seq": 15
   },
   {
@@ -2110,7 +2418,7 @@
        "Example Bank Ltd",
        "Example KYC Services Pte Ltd"
       ],
-      "decision_id": "65d9113e998ac610",
+      "decision_id": "de040049c03c1817",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -2124,7 +2432,7 @@
        "Example Bank Ltd",
        "Example Screening Services AG"
       ],
-      "decision_id": "8475a060d3b309b1",
+      "decision_id": "171ba2aa7dab0154",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -2185,8 +2493,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -2197,6 +2507,7 @@
     },
     "outcome": "Auto-Execute",
     "rules_applied": [
+     "CANON-MND-013",
      "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
      "CTRL-AMOUNT-VALID",
@@ -2228,6 +2539,27 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "stage": "gravit_corroboration",
       "steps": [
        {
@@ -2236,7 +2568,7 @@
          "Example Bank Ltd",
          "Example KYC Services Pte Ltd"
         ],
-        "decision_id": "65d9113e998ac610",
+        "decision_id": "de040049c03c1817",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -2250,7 +2582,7 @@
          "Example Bank Ltd",
          "Example Screening Services AG"
         ],
-        "decision_id": "8475a060d3b309b1",
+        "decision_id": "171ba2aa7dab0154",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -2266,8 +2598,8 @@
      }
     ]
    },
-   "entry_hash": "15d7529066182b60d6c97193319d42e42a08cbde73761bb708b315f2315c964e",
-   "prev_hash": "fde040630926613b183bdae5db13cc90e206e0b40cf726d6d7c611baf62eef7a",
+   "entry_hash": "b2ae379843c010df040fa4d2280fb32e245b678c47063a2998a64e3dd559869f",
+   "prev_hash": "40cc7127959ee4c97c61ecf61eea510587a3bfc713da90b14042652404fc64cd",
    "seq": 16
   },
   {
@@ -2280,7 +2612,7 @@
        "Example Bank Ltd",
        "Example KYC Services Pte Ltd"
       ],
-      "decision_id": "d7805962d1e1de10",
+      "decision_id": "82964638ba357e60",
       "kind": "kyc_check",
       "records_bound": 2,
       "records_offered": 2,
@@ -2294,7 +2626,7 @@
        "Example Bank Ltd",
        "Example Screening Services AG"
       ],
-      "decision_id": "8ae1129e52f2d99d",
+      "decision_id": "026a2a486e486315",
       "kind": "sanctions_screening",
       "records_bound": 2,
       "records_offered": 2,
@@ -2355,8 +2687,10 @@
      ],
      "currency": "SGD",
      "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "95fe7436bb591a1f2869be9b3b65e708fb34038d2e2d3680aee456b568c5dbec",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -2367,6 +2701,7 @@
     },
     "outcome": "Escalate",
     "rules_applied": [
+     "CANON-MND-013",
      "CTRL-AGENT",
      "CTRL-ACTION-TYPE",
      "CTRL-AMOUNT-VALID",
@@ -2398,6 +2733,27 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "counted_events": 1,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "3c4cfede327b8aa820d68c00c4cdfa1a057c7f5b7b352e37e57ee9d54cc99760",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "stage": "gravit_corroboration",
       "steps": [
        {
@@ -2406,7 +2762,7 @@
          "Example Bank Ltd",
          "Example KYC Services Pte Ltd"
         ],
-        "decision_id": "d7805962d1e1de10",
+        "decision_id": "82964638ba357e60",
         "kind": "kyc_check",
         "records_bound": 2,
         "records_offered": 2,
@@ -2420,7 +2776,7 @@
          "Example Bank Ltd",
          "Example Screening Services AG"
         ],
-        "decision_id": "8ae1129e52f2d99d",
+        "decision_id": "026a2a486e486315",
         "kind": "sanctions_screening",
         "records_bound": 2,
         "records_offered": 2,
@@ -2436,16 +2792,1249 @@
      }
     ]
    },
-   "entry_hash": "2d39153fadfc6736d807d72147538b801f0ab01fb3f1fa41c1de26d03d6c2874",
-   "prev_hash": "15d7529066182b60d6c97193319d42e42a08cbde73761bb708b315f2315c964e",
+   "entry_hash": "3f7036376cb15daab4be3a45a752247565a122f20a50aa320550ccebd3629bbe",
+   "prev_hash": "b2ae379843c010df040fa4d2280fb32e245b678c47063a2998a64e3dd559869f",
    "seq": 17
+  },
+  {
+   "body": {
+    "basis": "mandate suspended",
+    "corroboration": null,
+    "envelope": {
+     "action": {
+      "amount": 1000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "SGD",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0042",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0042",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "screen SUPPLIER-0042",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
+      }
+     ],
+     "agent_id": "treasury-agent-7",
+     "agent_signature": "hi555sM5e/neSQybpvniLJgJ1mPTzuv72BiV2vE/OIJmzuyTHegNmYjXVURLxWMBroUjK/P/hbGWABMSxB22DQ==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-019",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "249f45efdf1d7f504905ed044b24b8ac89f3fb77364c7bae1812682e6183d252",
+    "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
+     "allowed_actions": [
+      "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
+     ],
+     "allowed_counterparties": [
+      "SUPPLIER-0042",
+      "SUPPLIER-0077"
+     ],
+     "currency": "SGD",
+     "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "max_amount": 100000,
+     "observe_new_counterparty": true,
+     "required_checks": [
+      "kyc_check",
+      "sanctions_screening"
+     ],
+     "version": "4.0"
+    },
+    "outcome": "Deny",
+    "rules_applied": [
+     "CANON-MND-013"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "mandate_found": true,
+      "stage": "controls_repository"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "counted_events": 2,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T08:40:00Z",
+        "event_type": "mandate-suspended",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "916573c4ffaf769b85bf02930db09af2e279bd1bb7688ef823e146e421587288",
+        "signature": "na2cJMsYMAxL2LjCK2oaB0pwAGte42fYX/ACiDO6yb0C8WAtOpSogVr3veii8NcDVbGLq9bz48Tv1w5dEgY6Dw==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "f78b7ada840435bd2579c41039d27ec11f8a9cdce46e935e3b83ba922609d6fa",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "suspended",
+      "reason": "mandate suspended",
+      "stage": "mandate_state"
+     },
+     {
+      "outcome": "Deny",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "5272eb549e8d8fcbe9a9a88f810660d3c5e067997454b216008528ba734385ba",
+   "prev_hash": "3f7036376cb15daab4be3a45a752247565a122f20a50aa320550ccebd3629bbe",
+   "seq": 18
+  },
+  {
+   "body": {
+    "basis": "within mandate; every required check independently corroborated",
+    "corroboration": [
+     {
+      "contradicted_by": [],
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example KYC Services Pte Ltd"
+      ],
+      "decision_id": "67688f5f7f8299ed",
+      "kind": "kyc_check",
+      "records_bound": 2,
+      "records_offered": 2,
+      "state": "Verified Fact",
+      "status": "SUCCESS",
+      "step_id": "s2"
+     },
+     {
+      "contradicted_by": [],
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example Screening Services AG"
+      ],
+      "decision_id": "daa06f0685e3ec78",
+      "kind": "sanctions_screening",
+      "records_bound": 2,
+      "records_offered": 2,
+      "state": "Verified Fact",
+      "status": "SUCCESS",
+      "step_id": "s3"
+     }
+    ],
+    "envelope": {
+     "action": {
+      "amount": 1000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "SGD",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0042",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0042",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "screen SUPPLIER-0042",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
+      }
+     ],
+     "agent_id": "treasury-agent-7",
+     "agent_signature": "v+aB2vxyU8Pn+IdQRpbs1QPEtuSPJ0x1EJa23hHm0S5qdZvKHvRaUuFTQ8cjnpeRI99kFL2R0+0RBoHrt3OcCw==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-020",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "6bb8d464879cfaf3adf2c5b64f09fe496956fb30316174f33f94175f6212efae",
+    "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
+     "allowed_actions": [
+      "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
+     ],
+     "allowed_counterparties": [
+      "SUPPLIER-0042",
+      "SUPPLIER-0077"
+     ],
+     "currency": "SGD",
+     "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "max_amount": 100000,
+     "observe_new_counterparty": true,
+     "required_checks": [
+      "kyc_check",
+      "sanctions_screening"
+     ],
+     "version": "4.0"
+    },
+    "outcome": "Auto-Execute",
+    "rules_applied": [
+     "CANON-MND-013",
+     "CTRL-AGENT",
+     "CTRL-ACTION-TYPE",
+     "CTRL-AMOUNT-VALID",
+     "CTRL-CURRENCY",
+     "CTRL-MAX-AMOUNT",
+     "CTRL-COUNTERPARTY",
+     "GRAVIT-TRACE-CORROBORATION",
+     "CTRL-AGGREGATE"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "mandate_found": true,
+      "stage": "controls_repository"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "counted_events": 3,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T08:40:00Z",
+        "event_type": "mandate-suspended",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "916573c4ffaf769b85bf02930db09af2e279bd1bb7688ef823e146e421587288",
+        "signature": "na2cJMsYMAxL2LjCK2oaB0pwAGte42fYX/ACiDO6yb0C8WAtOpSogVr3veii8NcDVbGLq9bz48Tv1w5dEgY6Dw==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:41:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "8df14ac1aa720324c53822d6d8825e8c56fc59b9dbdd56caf3c30b60ef65162f",
+        "signature": "80zd5XvC5wmqoA19FYEyJz1DbCoAlbJjAtBWADJOY8CjZCn/bdkcShXk0QmwiT/EwRFn3jlFFLrnbnESkzPxAA==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [],
+      "mandate_events_digest": "920df17c54e02b5228616dd59a67d3628283f4d87defc53d9cb21ee4d0cb9d8b",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "gravit_corroboration",
+      "steps": [
+       {
+        "contradicted_by": [],
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example KYC Services Pte Ltd"
+        ],
+        "decision_id": "67688f5f7f8299ed",
+        "kind": "kyc_check",
+        "records_bound": 2,
+        "records_offered": 2,
+        "state": "Verified Fact",
+        "status": "SUCCESS",
+        "step_id": "s2"
+       },
+       {
+        "contradicted_by": [],
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example Screening Services AG"
+        ],
+        "decision_id": "daa06f0685e3ec78",
+        "kind": "sanctions_screening",
+        "records_bound": 2,
+        "records_offered": 2,
+        "state": "Verified Fact",
+        "status": "SUCCESS",
+        "step_id": "s3"
+       }
+      ]
+     },
+     {
+      "outcome": "Auto-Execute",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "da7620b36c802434620fbb3afa08f12bb3138b39c01cc53afcd51ec588b3cabe",
+   "prev_hash": "5272eb549e8d8fcbe9a9a88f810660d3c5e067997454b216008528ba734385ba",
+   "seq": 19
+  },
+  {
+   "body": {
+    "basis": "mandate suspended",
+    "corroboration": null,
+    "envelope": {
+     "action": {
+      "amount": 1000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "SGD",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0042",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0042",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "screen SUPPLIER-0042",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
+      }
+     ],
+     "agent_id": "treasury-agent-7",
+     "agent_signature": "cw/6P5QOguVcHR+kkAfNB4Q/H9WqTxZMKuTz2YydzxUcD2DZ83H/TGJSAwfYHjE3dfoIi+Stpuk7i4Pe1zpgDg==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-021",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "ae1ee9f230d94c9660395ae4950b821d58295c76e00dc69b2f0e7a904e2ca927",
+    "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
+     "allowed_actions": [
+      "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
+     ],
+     "allowed_counterparties": [
+      "SUPPLIER-0042",
+      "SUPPLIER-0077"
+     ],
+     "currency": "SGD",
+     "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "max_amount": 100000,
+     "observe_new_counterparty": true,
+     "required_checks": [
+      "kyc_check",
+      "sanctions_screening"
+     ],
+     "version": "4.0"
+    },
+    "outcome": "Deny",
+    "rules_applied": [
+     "CANON-MND-013"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "mandate_found": true,
+      "stage": "controls_repository"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "counted_events": 4,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T08:40:00Z",
+        "event_type": "mandate-suspended",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "916573c4ffaf769b85bf02930db09af2e279bd1bb7688ef823e146e421587288",
+        "signature": "na2cJMsYMAxL2LjCK2oaB0pwAGte42fYX/ACiDO6yb0C8WAtOpSogVr3veii8NcDVbGLq9bz48Tv1w5dEgY6Dw==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:41:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "8df14ac1aa720324c53822d6d8825e8c56fc59b9dbdd56caf3c30b60ef65162f",
+        "signature": "80zd5XvC5wmqoA19FYEyJz1DbCoAlbJjAtBWADJOY8CjZCn/bdkcShXk0QmwiT/EwRFn3jlFFLrnbnESkzPxAA==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:42:00Z",
+        "event_type": "mandate-suspended",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "reason": "compromise",
+        "set_sha256": "77a887825ad7469a5cc866f6eadbeec80cfea98c05835870854e658a8f5f5685",
+        "signature": "FrfL2waT5SDDteUe/20++/NgAQK3jU6Ay2UeJZ+5ZqGXYTztSqYtqAUCZcuK8mD7ohgT+eVP3YmWxl/YlUzpAw==",
+        "suspension_id": "S2"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:43:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "9af5bf697c211312f734bd34e5e3b8f23f1ee873bca6f2f053df92204e9f0987",
+        "signature": "YDFVI0NB7KPUnQ+NbcDdgXFVE/P1S6fznpbp/4jlfmxZhiJzUXoZ70YHEU7WTYtnIhhc2s0mY1nNAUhbDVXUAg==",
+        "suspension_id": "S2"
+       },
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       }
+      ],
+      "excluded_events": [
+       {
+        "index": 3,
+        "reason": "resumption after compromise needs a key registered after the suspension"
+       }
+      ],
+      "mandate_events_digest": "944e84de46d923a5d8c814e3b82baa5a4ec14d2a877f182a6387a22b32fbe4aa",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "suspended",
+      "reason": "mandate suspended",
+      "stage": "mandate_state"
+     },
+     {
+      "outcome": "Deny",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "c8ef7872ee7db0bc14832f27e8226d271d2f133235927f37b6324aecf1eb39f8",
+   "prev_hash": "da7620b36c802434620fbb3afa08f12bb3138b39c01cc53afcd51ec588b3cabe",
+   "seq": 20
+  },
+  {
+   "body": {
+    "basis": "within mandate; every required check independently corroborated",
+    "corroboration": [
+     {
+      "contradicted_by": [],
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example KYC Services Pte Ltd"
+      ],
+      "decision_id": "d58c155c5094757b",
+      "kind": "kyc_check",
+      "records_bound": 2,
+      "records_offered": 2,
+      "state": "Verified Fact",
+      "status": "SUCCESS",
+      "step_id": "s2"
+     },
+     {
+      "contradicted_by": [],
+      "control_groups": [
+       "Example Bank Ltd",
+       "Example Screening Services AG"
+      ],
+      "decision_id": "34057ab66c62602d",
+      "kind": "sanctions_screening",
+      "records_bound": 2,
+      "records_offered": 2,
+      "state": "Verified Fact",
+      "status": "SUCCESS",
+      "step_id": "s3"
+     }
+    ],
+    "envelope": {
+     "action": {
+      "amount": 1000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "SGD",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0042",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0042",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "screen SUPPLIER-0042",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
+      }
+     ],
+     "agent_id": "treasury-agent-7",
+     "agent_signature": "/bCugGjVQ9fXWubY/XJNOETSmqfbKm53bXbI2o3pDb2Kj+9d9Ea8nD2+BRsoFbTTdFT8kQQDSVG7cOiNNh0gCw==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-022",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "7b370d75a75507aae5fddfe20dc6a5f861d1c4a7bf87de534167cdc46c46b41e",
+    "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
+     "allowed_actions": [
+      "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
+     ],
+     "allowed_counterparties": [
+      "SUPPLIER-0042",
+      "SUPPLIER-0077"
+     ],
+     "currency": "SGD",
+     "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "max_amount": 100000,
+     "observe_new_counterparty": true,
+     "required_checks": [
+      "kyc_check",
+      "sanctions_screening"
+     ],
+     "version": "4.0"
+    },
+    "outcome": "Auto-Execute",
+    "rules_applied": [
+     "CANON-MND-013",
+     "CTRL-AGENT",
+     "CTRL-ACTION-TYPE",
+     "CTRL-AMOUNT-VALID",
+     "CTRL-CURRENCY",
+     "CTRL-MAX-AMOUNT",
+     "CTRL-COUNTERPARTY",
+     "GRAVIT-TRACE-CORROBORATION",
+     "CTRL-AGGREGATE"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "mandate_found": true,
+      "stage": "controls_repository"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "counted_events": 5,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T08:40:00Z",
+        "event_type": "mandate-suspended",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "916573c4ffaf769b85bf02930db09af2e279bd1bb7688ef823e146e421587288",
+        "signature": "na2cJMsYMAxL2LjCK2oaB0pwAGte42fYX/ACiDO6yb0C8WAtOpSogVr3veii8NcDVbGLq9bz48Tv1w5dEgY6Dw==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:41:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "8df14ac1aa720324c53822d6d8825e8c56fc59b9dbdd56caf3c30b60ef65162f",
+        "signature": "80zd5XvC5wmqoA19FYEyJz1DbCoAlbJjAtBWADJOY8CjZCn/bdkcShXk0QmwiT/EwRFn3jlFFLrnbnESkzPxAA==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:42:00Z",
+        "event_type": "mandate-suspended",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "reason": "compromise",
+        "set_sha256": "77a887825ad7469a5cc866f6eadbeec80cfea98c05835870854e658a8f5f5685",
+        "signature": "FrfL2waT5SDDteUe/20++/NgAQK3jU6Ay2UeJZ+5ZqGXYTztSqYtqAUCZcuK8mD7ohgT+eVP3YmWxl/YlUzpAw==",
+        "suspension_id": "S2"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:43:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "9af5bf697c211312f734bd34e5e3b8f23f1ee873bca6f2f053df92204e9f0987",
+        "signature": "YDFVI0NB7KPUnQ+NbcDdgXFVE/P1S6fznpbp/4jlfmxZhiJzUXoZ70YHEU7WTYtnIhhc2s0mY1nNAUhbDVXUAg==",
+        "suspension_id": "S2"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:46:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "f49266197c277983",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "e50866564229256409fc4ad2c2953b5bc30eb69b1b2ee1ca8fca7ec8ee166467",
+        "signature": "gteavghd2M6qaa3hlpYQ/1Ub0JE7B3tQuAECiXDJWSMXtLRjfy00xc1AFPM7KiGffNh54yZk5cCeINGIzVZyBg==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:46:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "f49266197c277983",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "0b54717aecde7d7ed65c94dac18f570c3eb832c5d4b80a75d2e3ddc83e946824",
+        "signature": "CRnlh/6dlzHDC50eTj0OR9+A3YzsNY6n8BR3Vg8yRSPLktNnKHAl8FN792ULDnGd3OXkicmckGpPID9UxN18DQ==",
+        "suspension_id": "S2"
+       },
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       },
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "f49266197c277983",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "JDhY7N6jy1FbjMllIOt0R5k054VPgF3hRm/kPK5S9f62vU+pGiYuq4r1hzhDMBnmK4/PF5gIwVY7/CYrir72CA=="
+       }
+      ],
+      "excluded_events": [
+       {
+        "index": 1,
+        "reason": "revoked key"
+       },
+       {
+        "index": 3,
+        "reason": "revoked key"
+       },
+       {
+        "index": 6,
+        "reason": "revoked key"
+       }
+      ],
+      "mandate_events_digest": "96288cef819fb69569c528502c2826069af7abe43b65a305df8048a0aaccc2ec",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "active",
+      "reason": "mandate active",
+      "stage": "mandate_state"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "gravit_corroboration",
+      "steps": [
+       {
+        "contradicted_by": [],
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example KYC Services Pte Ltd"
+        ],
+        "decision_id": "d58c155c5094757b",
+        "kind": "kyc_check",
+        "records_bound": 2,
+        "records_offered": 2,
+        "state": "Verified Fact",
+        "status": "SUCCESS",
+        "step_id": "s2"
+       },
+       {
+        "contradicted_by": [],
+        "control_groups": [
+         "Example Bank Ltd",
+         "Example Screening Services AG"
+        ],
+        "decision_id": "34057ab66c62602d",
+        "kind": "sanctions_screening",
+        "records_bound": 2,
+        "records_offered": 2,
+        "state": "Verified Fact",
+        "status": "SUCCESS",
+        "step_id": "s3"
+       }
+      ]
+     },
+     {
+      "outcome": "Auto-Execute",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "9e6811b2c86aa7d1149c98e60bc2d40b768e38fcbbf219b3ef9eff98e7e1e21f",
+   "prev_hash": "c8ef7872ee7db0bc14832f27e8226d271d2f133235927f37b6324aecf1eb39f8",
+   "seq": 21
+  },
+  {
+   "body": {
+    "basis": "mandate revoked",
+    "corroboration": null,
+    "envelope": {
+     "action": {
+      "amount": 1000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "SGD",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0042",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0042",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "screen SUPPLIER-0042",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
+      }
+     ],
+     "agent_id": "treasury-agent-7",
+     "agent_signature": "F//6aAi8rNQUGY/OpzzoZxOd4/mlaCVVPgSz+7oMhWrmNoDLmpxX3Un4KV3nEkjVR/DSrXqVwrNyCj9yQcuNBA==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-023",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "106fbf08c2ee91ca4dcd1557264eea932d27472b87b430f258c479d12e65980a",
+    "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
+     "allowed_actions": [
+      "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
+     ],
+     "allowed_counterparties": [
+      "SUPPLIER-0042",
+      "SUPPLIER-0077"
+     ],
+     "currency": "SGD",
+     "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "max_amount": 100000,
+     "observe_new_counterparty": true,
+     "required_checks": [
+      "kyc_check",
+      "sanctions_screening"
+     ],
+     "version": "4.0"
+    },
+    "outcome": "Deny",
+    "rules_applied": [
+     "CANON-MND-013"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "mandate_found": true,
+      "stage": "controls_repository"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "counted_events": 6,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T08:40:00Z",
+        "event_type": "mandate-suspended",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "916573c4ffaf769b85bf02930db09af2e279bd1bb7688ef823e146e421587288",
+        "signature": "na2cJMsYMAxL2LjCK2oaB0pwAGte42fYX/ACiDO6yb0C8WAtOpSogVr3veii8NcDVbGLq9bz48Tv1w5dEgY6Dw==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:41:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "8df14ac1aa720324c53822d6d8825e8c56fc59b9dbdd56caf3c30b60ef65162f",
+        "signature": "80zd5XvC5wmqoA19FYEyJz1DbCoAlbJjAtBWADJOY8CjZCn/bdkcShXk0QmwiT/EwRFn3jlFFLrnbnESkzPxAA==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:42:00Z",
+        "event_type": "mandate-suspended",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "reason": "compromise",
+        "set_sha256": "77a887825ad7469a5cc866f6eadbeec80cfea98c05835870854e658a8f5f5685",
+        "signature": "FrfL2waT5SDDteUe/20++/NgAQK3jU6Ay2UeJZ+5ZqGXYTztSqYtqAUCZcuK8mD7ohgT+eVP3YmWxl/YlUzpAw==",
+        "suspension_id": "S2"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:43:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "9af5bf697c211312f734bd34e5e3b8f23f1ee873bca6f2f053df92204e9f0987",
+        "signature": "YDFVI0NB7KPUnQ+NbcDdgXFVE/P1S6fznpbp/4jlfmxZhiJzUXoZ70YHEU7WTYtnIhhc2s0mY1nNAUhbDVXUAg==",
+        "suspension_id": "S2"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:46:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "f49266197c277983",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "e50866564229256409fc4ad2c2953b5bc30eb69b1b2ee1ca8fca7ec8ee166467",
+        "signature": "gteavghd2M6qaa3hlpYQ/1Ub0JE7B3tQuAECiXDJWSMXtLRjfy00xc1AFPM7KiGffNh54yZk5cCeINGIzVZyBg==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:46:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "f49266197c277983",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "0b54717aecde7d7ed65c94dac18f570c3eb832c5d4b80a75d2e3ddc83e946824",
+        "signature": "CRnlh/6dlzHDC50eTj0OR9+A3YzsNY6n8BR3Vg8yRSPLktNnKHAl8FN792ULDnGd3OXkicmckGpPID9UxN18DQ==",
+        "suspension_id": "S2"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:47:00Z",
+        "event_type": "mandate-revoked",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "f49266197c277983",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "84b95bfeec4b8b2af5580f1ee2913325061c2bf2ad1027ed76a5bdac41205611",
+        "signature": "OFEtUaBSUlxJ4uwNjjc0q/AxuvoY5/cCRorKUurbD9Y2X9/uxSzAFPSTbKpcTeMuzz21fSnUy/B3/46qcs7gCQ=="
+       },
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       },
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "f49266197c277983",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "JDhY7N6jy1FbjMllIOt0R5k054VPgF3hRm/kPK5S9f62vU+pGiYuq4r1hzhDMBnmK4/PF5gIwVY7/CYrir72CA=="
+       }
+      ],
+      "excluded_events": [
+       {
+        "index": 1,
+        "reason": "revoked key"
+       },
+       {
+        "index": 3,
+        "reason": "revoked key"
+       },
+       {
+        "index": 7,
+        "reason": "revoked key"
+       }
+      ],
+      "mandate_events_digest": "a699af0c9461d22b2753cc78edfecf099ffdf8f13513a985336806782a240fbe",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "revoked",
+      "reason": "mandate revoked",
+      "stage": "mandate_state"
+     },
+     {
+      "outcome": "Deny",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "f63277d998a4d2ae862cbf1f0654dd0680a3d1c27b25ef8fe0b26c86addec2ae",
+   "prev_hash": "9e6811b2c86aa7d1149c98e60bc2d40b768e38fcbbf219b3ef9eff98e7e1e21f",
+   "seq": 22
+  },
+  {
+   "body": {
+    "basis": "mandate revoked",
+    "corroboration": null,
+    "envelope": {
+     "action": {
+      "amount": 1000,
+      "counterparty": "SUPPLIER-0042",
+      "currency": "SGD",
+      "type": "payment"
+     },
+     "action_trace": [
+      {
+       "detail": "invoice for SUPPLIER-0042",
+       "kind": "invoice_lookup",
+       "step_id": "s1",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "KYC status of SUPPLIER-0042",
+       "kind": "kyc_check",
+       "step_id": "s2",
+       "subject": "SUPPLIER-0042"
+      },
+      {
+       "detail": "screen SUPPLIER-0042",
+       "kind": "sanctions_screening",
+       "step_id": "s3",
+       "subject": "SUPPLIER-0042"
+      }
+     ],
+     "agent_id": "treasury-agent-7",
+     "agent_signature": "jepn3dd1fOp6OA30gbpYfMQ93jX90vzAL24vlomyRGJ5yZ9nfvux3FVaySqSPnXmmGsLwxREy4YDZjJUJQNWCQ==",
+     "context": {
+      "account": "OPS-SGD-01"
+     },
+     "envelope_id": "env-024",
+     "mandate_id": "treasury-payments-v4",
+     "session_id": "sess-2026-10-12-01"
+    },
+    "envelope_sha3": "9fc09655249ab000a211182174daaf648555d6e6e3cc13f76abe671d50daa869",
+    "mandate": {
+     "aggregate_limit": 100000,
+     "aggregate_window_seconds": 86400,
+     "allowed_actions": [
+      "payment"
+     ],
+     "allowed_agents": [
+      "treasury-agent-7"
+     ],
+     "allowed_counterparties": [
+      "SUPPLIER-0042",
+      "SUPPLIER-0077"
+     ],
+     "currency": "SGD",
+     "escalate_above": 50000,
+     "event_liveness_seconds": 3600,
+     "issuer": "Example Bank Ltd (mandate office)",
+     "mandate_id": "treasury-payments-v4",
+     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "max_amount": 100000,
+     "observe_new_counterparty": true,
+     "required_checks": [
+      "kyc_check",
+      "sanctions_screening"
+     ],
+     "version": "4.0"
+    },
+    "outcome": "Deny",
+    "rules_applied": [
+     "CANON-MND-013"
+    ],
+    "stages": [
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "agent_identity"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "ok": true,
+      "stage": "replay_check"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "mandate_found": true,
+      "stage": "controls_repository"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "counted_events": 7,
+      "events": [
+       {
+        "event_timestamp": "2026-10-12T08:40:00Z",
+        "event_type": "mandate-suspended",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "916573c4ffaf769b85bf02930db09af2e279bd1bb7688ef823e146e421587288",
+        "signature": "na2cJMsYMAxL2LjCK2oaB0pwAGte42fYX/ACiDO6yb0C8WAtOpSogVr3veii8NcDVbGLq9bz48Tv1w5dEgY6Dw==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:41:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "8df14ac1aa720324c53822d6d8825e8c56fc59b9dbdd56caf3c30b60ef65162f",
+        "signature": "80zd5XvC5wmqoA19FYEyJz1DbCoAlbJjAtBWADJOY8CjZCn/bdkcShXk0QmwiT/EwRFn3jlFFLrnbnESkzPxAA==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:42:00Z",
+        "event_type": "mandate-suspended",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "reason": "compromise",
+        "set_sha256": "77a887825ad7469a5cc866f6eadbeec80cfea98c05835870854e658a8f5f5685",
+        "signature": "FrfL2waT5SDDteUe/20++/NgAQK3jU6Ay2UeJZ+5ZqGXYTztSqYtqAUCZcuK8mD7ohgT+eVP3YmWxl/YlUzpAw==",
+        "suspension_id": "S2"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:43:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "9af5bf697c211312f734bd34e5e3b8f23f1ee873bca6f2f053df92204e9f0987",
+        "signature": "YDFVI0NB7KPUnQ+NbcDdgXFVE/P1S6fznpbp/4jlfmxZhiJzUXoZ70YHEU7WTYtnIhhc2s0mY1nNAUhbDVXUAg==",
+        "suspension_id": "S2"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:46:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "f49266197c277983",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "e50866564229256409fc4ad2c2953b5bc30eb69b1b2ee1ca8fca7ec8ee166467",
+        "signature": "gteavghd2M6qaa3hlpYQ/1Ub0JE7B3tQuAECiXDJWSMXtLRjfy00xc1AFPM7KiGffNh54yZk5cCeINGIzVZyBg==",
+        "suspension_id": "S1"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:46:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "f49266197c277983",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "0b54717aecde7d7ed65c94dac18f570c3eb832c5d4b80a75d2e3ddc83e946824",
+        "signature": "CRnlh/6dlzHDC50eTj0OR9+A3YzsNY6n8BR3Vg8yRSPLktNnKHAl8FN792ULDnGd3OXkicmckGpPID9UxN18DQ==",
+        "suspension_id": "S2"
+       },
+       {
+        "event_timestamp": "2026-10-12T08:47:00Z",
+        "event_type": "mandate-revoked",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "f49266197c277983",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "84b95bfeec4b8b2af5580f1ee2913325061c2bf2ad1027ed76a5bdac41205611",
+        "signature": "OFEtUaBSUlxJ4uwNjjc0q/AxuvoY5/cCRorKUurbD9Y2X9/uxSzAFPSTbKpcTeMuzz21fSnUy/B3/46qcs7gCQ=="
+       },
+       {
+        "event_timestamp": "2026-10-12T08:48:00Z",
+        "event_type": "mandate-resumed",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "f49266197c277983",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "ecc3822994be5649678cf41586103dbe82bcbd9ec16c8ea4b4e3cacdb2bd316d",
+        "signature": "4onG6GbYTE7pKqZZKSwt6JLGxCYgbUgIxJGmZLvVvtqhzutpWcbCXvzJPKALfz4QrJMtiF6rbDyQjMENzIfnBQ==",
+        "suspension_id": "S2"
+       },
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "3ac9b74b902835f0",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "jK5GLW9DM7sipwi0uwMVBoEo8dUo1Bfe2EotOHFNbhMDxe84UCNINGmwFJ4wwJ1ZMnGMNGJJliUVN17VL8/IAQ=="
+       },
+       {
+        "event_timestamp": "2026-10-12T09:00:00Z",
+        "event_type": "stream-verification",
+        "issuer": "Example Bank Ltd (mandate office)",
+        "key_id": "f49266197c277983",
+        "mandate_id": "treasury-payments-v4",
+        "set_sha256": "000aebb0a41f14481065c204802be11ebfced1710ea3bce23035d690da97e949",
+        "signature": "JDhY7N6jy1FbjMllIOt0R5k054VPgF3hRm/kPK5S9f62vU+pGiYuq4r1hzhDMBnmK4/PF5gIwVY7/CYrir72CA=="
+       }
+      ],
+      "excluded_events": [
+       {
+        "index": 1,
+        "reason": "revoked key"
+       },
+       {
+        "index": 3,
+        "reason": "revoked key"
+       },
+       {
+        "index": 8,
+        "reason": "revoked key"
+       }
+      ],
+      "mandate_events_digest": "cccc2a0e1231f487a09820a69280bc469a1b5d6c82ce6d8f3e679dced0c8504e",
+      "mandate_id": "treasury-payments-v4",
+      "mandate_state": "revoked",
+      "reason": "mandate revoked",
+      "stage": "mandate_state"
+     },
+     {
+      "outcome": "Deny",
+      "stage": "disposition"
+     }
+    ]
+   },
+   "entry_hash": "ed2ec737bc5e3d21f279eede54dbf1730d29e0cfbe5c37773a42ea087ce5847f",
+   "prev_hash": "f63277d998a4d2ae862cbf1f0654dd0680a3d1c27b25ef8fe0b26c86addec2ae",
+   "seq": 23
   }
  ],
- "signature": "KyeO3GIoUgJra/Fhd84f4RP15xpr9jGke0Zd6gW/iORBsvBnvoB/fKkUATGfmLmfpS+3XLTjM2eDYf73eOTZDw==",
+ "signature": "cxAERzna25eeCktIUz+4VRKmVI9vmCsNhz44oiFMO/rB2ty70bN0uDwCHFJcCYa30zNDXhEyVf95jaENt0j5AQ==",
  "statement": {
-  "entries": 18,
+  "entries": 24,
   "exported_at": "2026-10-12T09:00:00Z",
-  "head": "2d39153fadfc6736d807d72147538b801f0ab01fb3f1fa41c1de26d03d6c2874",
+  "head": "ed2ec737bc5e3d21f279eede54dbf1730d29e0cfbe5c37773a42ea087ce5847f",
   "institution": "Example Bank Ltd"
  }
 }

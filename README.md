@@ -25,7 +25,7 @@ shows *one way* to make two of its hardest requirements independently verifiable
 
 ```bash
 make setup PYTHON=python3.12   # installs the Gravit Verifier at tag v0.11.0
-make run                       # 18 scenarios + offline audit -> results/
+make run                       # 24 scenarios + offline audit -> results/
 make test
 ```
 
@@ -49,6 +49,12 @@ make test
 | 16 | The two confirming operators belong to one owner | **Escalate** |
 | 17 | Split payment, part 1: total within the aggregate limit | **Auto-Execute** |
 | 18 | Split payment, part 2: total above the aggregate limit | **Escalate** |
+| 19 | Mandate suspended by its issuer | **Deny** |
+| 20 | Suspension lifted by the issuer | **Auto-Execute** |
+| 21 | Suspended for key compromise, the stolen key signs the resumption | **Deny** |
+| 22 | Resumption signed with a key the root key holders registered after the suspension | **Auto-Execute** |
+| 23 | Mandate revoked by its issuer | **Deny** |
+| 24 | Resumption after the revocation | **Deny** |
 
 Scenarios 9 and 10 were added after Iman Schrock (EMILIA Protocol) showed that with verifier v0.5.0 a
 signed `false` or `null` still led to Auto-Execute: the verifier ignored the signed result.
@@ -58,6 +64,8 @@ check rather than denying it is a configurable policy choice.
 Scenarios 11 to 16 and 18 were added on 24 Dec 2026 after an internal review: each of these cases
 led to Auto-Execute before. `tests/test_hardening.py` covers them and their variants (ten split
 payments, NaN and infinite amounts, an operator with undeclared control).
+
+Scenarios 19 to 24 show the mandate's own life cycle, described below.
 
 Then: the exported log verifies offline; a copy in which one decision was rewritten afterwards
 fails, and so does a copy without its last entry that the bank signed again. The second check needs
@@ -70,7 +78,7 @@ the witness checkpoint: without one, `verify_export` returns `complete_to: null`
 | Governance Envelope (p. 9) | action, action trace, context metadata; bound to agent, session, mandate; protected against alteration | `Envelope`, signed by the registered agent key; any change after signing → Deny |
 | Envelope not self-verifying (p. 9) | check against records captured independently of the agent | Gravit Verifier over signed system records; ≥ 2 operators under separate control per required step, each step about the paid counterparty |
 | Agent Identity (p. 10) | verify against the registry before any other evaluation; failure rejected and logged | registry lookup + signature check first; Deny with reason, logged |
-| Controls Repository (pp. 10–11) | configurable rulebook; mandates in machine-readable form | `Mandate` (machine-readable): agents, actions, currency, counterparties, limit per action and aggregate limit per time window; logged with its SHA3-256 |
+| Controls Repository (pp. 10–11) | configurable rulebook; mandates in machine-readable form | `Mandate` (machine-readable): agents, actions, currency, counterparties, limit per action and aggregate limit per time window; issuer whose signed events suspend, resume or revoke it; logged with its SHA3-256 |
 | Disposition Engine (pp. 11–12) | Deny / Escalate / Auto-Execute / Observe, specific reason recorded | all four, deterministic, rules applied and basis recorded |
 | Audit Log (pp. 12–13) | tamper-evident, append-only; envelope, mandate, outcome, rules, basis, time per stage | hash-chained entries; signed export; witness checkpoint; offline verification. Elapsed time per stage is **not** measured: stages carry the evaluation time given by the caller |
 | Multi-step workflows (p. 13) | no authority carried into the next step | each envelope evaluated independently and accepted once |
@@ -81,8 +89,32 @@ the witness checkpoint: without one, `verify_export` returns `complete_to: null`
   contributor. Keys are **test keys**; institutions, agents and operators are fictitious.
 - Escalating (rather than denying) an uncorroborated trace is a configurable policy choice.
 - Not covered: human-review workflow after Escalate, data minimisation and retention, key
-  management of a real deployment, validity period, revocation and principal of a mandate, rate
+  management of a real deployment, validity period of a mandate, rate
   limits, currency conversion.
+
+## Mandate events
+
+The mandate names its issuer, an operator of the verifier registry. The issuer signs events that
+suspend, resume or revoke the mandate. `Gateway.receive_event` stores an event if its signature is
+valid; at each payment the verifier rule `CANON-MND-013` decides the state from all stored events:
+
+- only an **active** mandate is used; suspended, revoked and unknown lead to Deny;
+- a revocation is final;
+- after a suspension for key compromise only a key registered later by the root key holders can resume;
+- with `event_liveness_seconds` set, the mandate is unknown when the issuer's last heartbeat is older.
+
+The events and the resulting state are in the log entry, so an auditor can repeat the decision.
+
+**When a key is revoked**, the suspensions it signed keep counting but its resumptions do not. The new
+key must sign every earlier resumption again, otherwise a suspension lifted long ago is open again.
+
+## Durable state
+
+`AuditLog(witness, Store("gateway.db"))` keeps envelope ids, executed amounts, known counterparties,
+mandate events and the log in one SQLite file (`Store()` alone is in memory, for tests). One decision
+is one transaction: after a crash either all of it is there or nothing. Gateways that open the same file
+share one limit. A gateway refuses to decide if the witness has seen entries that its log lacks, for
+example after an old copy of the database was restored.
 
 ## Known limits
 
@@ -91,8 +123,15 @@ the witness checkpoint: without one, `verify_export` returns `complete_to: null`
   an operator must compare the named subject with its own record before signing.
 - **Common ownership.** Control groups are configured by the institution. An operator that is not
   listed does not count, but a wrong or concealed ownership entry is not detected.
-- **State in memory.** Processed envelope ids and executed totals are lost on restart and not shared
-  between instances. A deployment needs a durable, shared store.
+- **One host.** SQLite serves gateways on one host. Several hosts need a database server with the same
+  transaction boundaries. Whoever can write to the database can change the totals and delete events;
+  removed log entries are noticed through the witness, changed totals are not.
+- **Delivery of events.** The gateway takes canonical events (verifier schema `mandate-event-0.1.0`).
+  Receiving Security Event Tokens over OpenID Shared Signals is not part of it. A revocation that was
+  not delivered is unknown to the gateway; the heartbeat limits how long a silent stream is trusted.
+  It does not reveal one withheld event while heartbeats continue.
+- **After the decision.** An event that arrives between a decision and the execution of the payment
+  does not stop that payment.
 - **Aggregate limit.** Counts only what was executed without a human. The same payment in a new
   envelope with new checks is a new payment.
 - **Log completeness.** Holds up to the witness checkpoint, and only if the witness is independent

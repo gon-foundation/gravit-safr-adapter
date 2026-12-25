@@ -18,37 +18,34 @@ What Gravit adds, at the point SAFR leaves open:
   signed by the institution's log key, so an auditor can verify integrity
   offline, without access to the platform (see audit.verify_export).
 
-The gateway keeps processed envelope ids, executed amounts and known
-counterparties in memory. A deployment needs a durable store shared by all
-gateway instances; after a restart this demonstration forgets them.
+A mandate can end before its limits are used up. The issuer signs suspension,
+resumption and revocation events; the Gravit Verifier rule CANON-MND-013 decides
+the state of the mandate from them, and only an active mandate is used.
+
+All state is in the database of the audit log (see store.py).
 """
 
 import base64
 import copy
 import hashlib
 import math
-import threading
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from gravit_verifier import EpistemicState, EvidenceRecord, VerificationRequest, VerifierKernel
+from gravit_verifier.kernel import canonical_json, parse_utc_timestamp
 from gravit_verifier.loader import load_bindings_from_dir
+from gravit_verifier.mandate import EVENT_TEXT_FIELDS, MANDATE_RULE, mandate_event_digest, mandate_state
 from gravit_verifier.registry import VerifierRegistry, screen_evidence
 
 from .audit import AuditLog, canonical
+from .store import parse_time
 
 
+EVENT_MEMBERS = {*EVENT_TEXT_FIELDS, "reason", "key_id", "signature"}
 HIGH_CONFIDENCE = 0.7  # the verifier's theta threshold for a converging record
-
-
-def parse_time(s: str) -> datetime:
-    t = datetime.fromisoformat(s.replace("Z", "+00:00"))
-    if t.tzinfo is None:
-        raise ValueError(f"time without a time zone: {s!r}")
-    return t
 
 
 def sha3(obj: Any) -> str:
@@ -78,6 +75,8 @@ class Mandate:
 
     mandate_id: str
     version: str
+    issuer: str                            # registry operator whose signed events can end this mandate
+    event_liveness_seconds: Optional[int]  # refuse if the issuer's last heartbeat is older; None: no heartbeat
     allowed_agents: List[str]
     allowed_actions: List[str]
     currency: str                          # all amounts below are in this currency
@@ -134,10 +133,7 @@ class Gateway:
         self.kernel = VerifierKernel(registry)
         for b in load_bindings_from_dir(bindings_dir):
             self.kernel.load_binding(b)
-        self.seen_counterparties: Dict[str, set] = {}
-        self.seen_envelopes: Set[str] = set()
-        self.executed: Dict[str, List[Tuple[datetime, float]]] = {}  # mandate_id -> (time, amount)
-        self._lock = threading.Lock()  # one decision at a time: checks and state updates belong together
+        self.store = log.store  # one database, so that state and log entry are written together
 
     # -- components -----------------------------------------------------------
 
@@ -158,14 +154,23 @@ class Gateway:
                   if r.result is True and r.theta >= HIGH_CONFIDENCE}
         return sorted(g for g in groups if g)
 
-    def corroborate(self, env: Envelope, step: Dict[str, Any], records: List[EvidenceRecord], now: str) -> Dict[str, Any]:
+    def mandate_context(self, m: Mandate, now: str) -> Dict[str, Any]:
+        """The members of a verifier request that name the mandate and its events."""
+        c = {"evaluation_time": now, "mandate": {"mandate_id": m.mandate_id, "issuer": m.issuer},
+             "mandate_events": self.store.events(m.mandate_id, m.issuer, now)}
+        if m.event_liveness_seconds is not None:
+            c["mandate_liveness_max_age_seconds"] = m.event_liveness_seconds
+        return c
+
+    def corroborate(self, env: Envelope, step: Dict[str, Any], records: List[EvidenceRecord], now: str,
+                    mandate_context: Dict[str, Any]) -> Dict[str, Any]:
         """Is this agent-declared step confirmed by independent, signed system records?"""
         artifact = f"{env.envelope_id}/{step['step_id']}"
         step_hash = sha3({"envelope": env.envelope_id, "step": step})
         bound = [r for r in records if r.integrity_hash == step_hash]
         d = self.kernel.verify(VerificationRequest(
             artifact_id=artifact, claimed_state=EpistemicState.VERIFIED_FACT, evidence=bound,
-            context={"evaluation_time": now, "freshness_max_age_seconds": 300, "high_impact": True}))
+            context={**mandate_context, "evaluation_time": now, "freshness_max_age_seconds": 300, "high_impact": True}))
         verdicts = d.convergence_metrics.get("CANON-RES-012", {})  # signed results (verifier >= v0.6.0)
         return {"step_id": step["step_id"], "kind": step["kind"],
                 "state": d.final_epistemic_state.value if d.final_epistemic_state else None,
@@ -176,14 +181,37 @@ class Gateway:
 
     def spent(self, mandate: Mandate, now: str) -> float:
         """Total executed without a human under this mandate within its window."""
-        start = parse_time(now) - timedelta(seconds=mandate.aggregate_window_seconds)
-        return sum(amount for at, amount in self.executed.get(mandate.mandate_id, []) if at > start)
+        return self.store.spent(mandate.mandate_id, mandate.aggregate_window_seconds, now)
+
+    # -- mandate events -------------------------------------------------------
+
+    def receive_event(self, event: Dict[str, Any]) -> Dict[str, Any]:
+        """Stores one canonical mandate event (verifier schema mandate-event-0.1.0).
+
+        Accepted only with a valid signature of a registry key of the issuer it
+        names. Whether it affects a mandate is decided at each payment. A refused
+        event is not stored and the sender must be told: it may be a real
+        suspension signed with a key this registry does not have yet."""
+        if not isinstance(event, dict) or not set(event) <= EVENT_MEMBERS:
+            return {"accepted": False, "reason": "malformed"}  # other members would not be signed
+        ref = {k: event.get(k) for k in ("mandate_id", "issuer")}
+        s = mandate_state({"mandate": ref, "mandate_events": [event]}, self.registry, canonical_json, parse_utc_timestamp)
+        if s["counted_events"] != 1:
+            why = s["excluded_events"][0]["reason"] if s["excluded_events"] else s["reason"]
+            return {"accepted": False, "reason": why}
+        with self.store.transaction():
+            new = self.store.add_event(mandate_event_digest(event, canonical_json), event)
+        return {"accepted": True, "reason": "stored" if new else "already known"}
 
     # -- the checkpoint -------------------------------------------------------
 
     def submit(self, env: Envelope, system_records: Dict[str, List[EvidenceRecord]], now: str) -> Dict[str, Any]:
-        with self._lock:
-            return self._submit(env, system_records, now)
+        """One decision. If this raises, nothing may be executed."""
+        with self.store.transaction():
+            self.log.check_against_witness()
+            entry = self._submit(env, system_records, now)
+        self.log.send_to_witness()
+        return entry
 
     def _submit(self, env: Envelope, system_records: Dict[str, List[EvidenceRecord]], now: str) -> Dict[str, Any]:
         parse_time(now)  # a caller error, not a decision
@@ -201,11 +229,10 @@ class Gateway:
             return self._record(entry, stages, "Deny", ["SAFR-IDENTITY"], f"identity: {problem}", None)
 
         # Only after the signature check: nobody else can use up an agent's envelope id.
-        replayed = env.envelope_id in self.seen_envelopes
+        replayed = not self.store.claim_envelope(env.envelope_id)
         stages.append({"stage": "replay_check", "at": now, "ok": not replayed})
         if replayed:
             return self._record(entry, stages, "Deny", ["SAFR-REPLAY"], f"envelope {env.envelope_id!r} was already submitted", None)
-        self.seen_envelopes.add(env.envelope_id)
 
         m = self.mandates.get(env.mandate_id)
         stages.append({"stage": "controls_repository", "at": now, "mandate_found": m is not None})
@@ -213,9 +240,16 @@ class Gateway:
             return self._record(entry, stages, "Deny", ["SAFR-MANDATE"], "no applicable mandate", None)
         mandate = {**m.__dict__, "mandate_sha3": sha3(m.__dict__)}
 
+        events = self.mandate_context(m, now)
+        state = mandate_state(events, self.registry, canonical_json, parse_utc_timestamp)
+        stages.append({"stage": "mandate_state", "at": now, **state, "events": events["mandate_events"]})
+        if state["mandate_state"] != "active":
+            basis = state["reason"] if state["mandate_state"] != "unknown" else f"mandate state unknown: {state['reason']}"
+            return self._record(entry, stages, "Deny", [MANDATE_RULE], basis, mandate)
+
         a = env.action
         amount, cp = a.get("amount"), a.get("counterparty")
-        rules: List[str] = []
+        rules: List[str] = [MANDATE_RULE]
         if env.agent_id not in m.allowed_agents:
             return self._record(entry, stages, "Deny", ["CTRL-AGENT"], f"mandate is not granted to agent {env.agent_id!r}", mandate)
         if a.get("type") not in m.allowed_actions:
@@ -233,7 +267,7 @@ class Gateway:
         checks = [s for s in env.action_trace if s["kind"] in m.required_checks]
         other_subject = [s["step_id"] for s in checks if s.get("subject") != cp]
         missing = sorted(set(m.required_checks) - {s["kind"] for s in checks})
-        corroboration = [self.corroborate(env, s, system_records.get(s["step_id"], []), now) for s in checks]
+        corroboration = [self.corroborate(env, s, system_records.get(s["step_id"], []), now, events) for s in checks]
         stages.append({"stage": "gravit_corroboration", "at": now, "steps": corroboration})
         rules.append("GRAVIT-TRACE-CORROBORATION")
         contradicted = [c["step_id"] for c in corroboration if c["contradicted_by"]]
@@ -257,11 +291,8 @@ class Gateway:
         if spent + amount > m.aggregate_limit:
             return self._record(entry, stages, "Escalate", rules, f"amount {amount} plus {spent} already executed exceeds the aggregate limit {m.aggregate_limit}", mandate, corroboration)
 
-        # Reserved before the log entry is written: if that fails, the total errs on the safe side.
-        self.executed.setdefault(m.mandate_id, []).append((parse_time(now), amount))
-        known = self.seen_counterparties.setdefault(env.agent_id, set())
-        first_time = cp not in known
-        known.add(cp)
+        self.store.add_executed(m.mandate_id, amount, now)
+        first_time = self.store.first_payment(env.agent_id, cp)
         if m.observe_new_counterparty and first_time:
             rules.append("CTRL-NOVELTY")
             return self._record(entry, stages, "Observe", rules, f"first payment by this agent to {cp!r}", mandate, corroboration)
@@ -271,4 +302,4 @@ class Gateway:
         stages.append({"stage": "disposition", "outcome": outcome})
         entry.update({"mandate": mandate, "outcome": outcome, "rules_applied": rules, "basis": basis,
                       "corroboration": corroboration, "stages": stages})
-        return self.log.append(entry)
+        return self.log.write(entry)

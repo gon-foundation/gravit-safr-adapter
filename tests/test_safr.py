@@ -15,7 +15,8 @@ def test_expected_outcomes():
     assert [r["outcome"] for r in s["scenarios"]] == [
         "Observe", "Auto-Execute", "Deny", "Deny", "Deny", "Escalate", "Escalate", "Escalate",
         "Escalate", "Escalate",
-        "Escalate", "Deny", "Deny", "Deny", "Deny", "Escalate", "Auto-Execute", "Escalate"]
+        "Escalate", "Deny", "Deny", "Deny", "Deny", "Escalate", "Auto-Execute", "Escalate",
+        "Deny", "Auto-Execute", "Deny", "Auto-Execute", "Deny", "Deny"]
     assert not s["auditor_check_without_last_entry"]["ok"]
     assert s["auditor_offline_check"]["ok"] and not s["auditor_check_of_tampered_copy"]["ok"]
 
