@@ -117,6 +117,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -191,7 +198,7 @@
      }
     ]
    },
-   "entry_hash": "e1956d0c2030e29d6781517bac9635bf101624a2f1c9271e449ef1f82cbee835",
+   "entry_hash": "778ccd4cdc1600262eb79e2d9183555bd4a50ec63b878f342c1731385ba691cc",
    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
    "seq": 0
   },
@@ -311,6 +318,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -385,8 +399,8 @@
      }
     ]
    },
-   "entry_hash": "7b2e35d4d0e322bcf3f05a177c287bd9f9986a0e712e841a68eb0430453fc983",
-   "prev_hash": "e1956d0c2030e29d6781517bac9635bf101624a2f1c9271e449ef1f82cbee835",
+   "entry_hash": "6a87c176ba8a0bded19fd1b88806ffc751cca73bd29a2b715401cbddb64a18f3",
+   "prev_hash": "778ccd4cdc1600262eb79e2d9183555bd4a50ec63b878f342c1731385ba691cc",
    "seq": 1
   },
   {
@@ -468,6 +482,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -508,8 +529,8 @@
      }
     ]
    },
-   "entry_hash": "8185a63542b433fb4efdeeb7fb1b990d26167eb9c4feab323d3bbce40edd3910",
-   "prev_hash": "7b2e35d4d0e322bcf3f05a177c287bd9f9986a0e712e841a68eb0430453fc983",
+   "entry_hash": "730365dd156752211bbdfa15479544b8a530b8c5b34f58a239cee5436f3b4242",
+   "prev_hash": "6a87c176ba8a0bded19fd1b88806ffc751cca73bd29a2b715401cbddb64a18f3",
    "seq": 2
   },
   {
@@ -565,6 +586,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": false,
       "stage": "agent_identity"
      },
@@ -574,8 +602,8 @@
      }
     ]
    },
-   "entry_hash": "901f18a023d1cac416dc4fb6f343c91d110255c4133ea4a75eae873469505f29",
-   "prev_hash": "8185a63542b433fb4efdeeb7fb1b990d26167eb9c4feab323d3bbce40edd3910",
+   "entry_hash": "460517e3291111288917aff2dba4f82acb4a4be09b7a9d19e88b04424cc17f16",
+   "prev_hash": "730365dd156752211bbdfa15479544b8a530b8c5b34f58a239cee5436f3b4242",
    "seq": 3
   },
   {
@@ -631,6 +659,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": false,
       "stage": "agent_identity"
      },
@@ -640,8 +675,8 @@
      }
     ]
    },
-   "entry_hash": "2ee43c660df59f7ae415590554b61766cb1dbd84aced3124f203eef2ac29ff30",
-   "prev_hash": "901f18a023d1cac416dc4fb6f343c91d110255c4133ea4a75eae873469505f29",
+   "entry_hash": "63e11112cdc31fb4c89f93a8c3a725ffb9372831b63dfdecd4e4b65776e9a0f9",
+   "prev_hash": "460517e3291111288917aff2dba4f82acb4a4be09b7a9d19e88b04424cc17f16",
    "seq": 4
   },
   {
@@ -753,6 +788,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -821,8 +863,8 @@
      }
     ]
    },
-   "entry_hash": "bad1a79d42c270bb37f78ced22903df03d60720dc562f3f6d327be784dbf7e6b",
-   "prev_hash": "2ee43c660df59f7ae415590554b61766cb1dbd84aced3124f203eef2ac29ff30",
+   "entry_hash": "ce1be23b41eaf31cc8c2b317e0e374302d6cdc555fae270be7cac6c4ebde7261",
+   "prev_hash": "63e11112cdc31fb4c89f93a8c3a725ffb9372831b63dfdecd4e4b65776e9a0f9",
    "seq": 5
   },
   {
@@ -938,6 +980,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -1010,8 +1059,8 @@
      }
     ]
    },
-   "entry_hash": "f42d0a74139644e81078e135a22addba0333af1d73e5ff7f645702351fd63c13",
-   "prev_hash": "bad1a79d42c270bb37f78ced22903df03d60720dc562f3f6d327be784dbf7e6b",
+   "entry_hash": "18fb92cbfdcc42cbd6657a5d7f8b77cb577c809b1653a1209c1623a41c5e5210",
+   "prev_hash": "ce1be23b41eaf31cc8c2b317e0e374302d6cdc555fae270be7cac6c4ebde7261",
    "seq": 6
   },
   {
@@ -1130,6 +1179,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -1204,8 +1260,8 @@
      }
     ]
    },
-   "entry_hash": "fee403dcca8ce92a3df0ebc4d153a91baa19f42978fa9f29e38455a41a315764",
-   "prev_hash": "f42d0a74139644e81078e135a22addba0333af1d73e5ff7f645702351fd63c13",
+   "entry_hash": "4f776651742fca0833baa9d8f539919316ce3acadad801deda8e6d90f0380cb3",
+   "prev_hash": "18fb92cbfdcc42cbd6657a5d7f8b77cb577c809b1653a1209c1623a41c5e5210",
    "seq": 7
   },
   {
@@ -1324,6 +1380,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -1399,8 +1462,8 @@
      }
     ]
    },
-   "entry_hash": "923f96c95db0733d97625ad6fc911a0860fcbc29291f370a7a84122d5dca3a0d",
-   "prev_hash": "fee403dcca8ce92a3df0ebc4d153a91baa19f42978fa9f29e38455a41a315764",
+   "entry_hash": "fc907a24a5f8077c8ef4343be2ad9f428b3bbec123c7e092ae1c2d14a1c806d0",
+   "prev_hash": "4f776651742fca0833baa9d8f539919316ce3acadad801deda8e6d90f0380cb3",
    "seq": 8
   },
   {
@@ -1512,6 +1575,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -1580,8 +1650,8 @@
      }
     ]
    },
-   "entry_hash": "f3ad9b63482029c75ff1e792a29384dd5f6983b711b63a81bfab68d6c99c391f",
-   "prev_hash": "923f96c95db0733d97625ad6fc911a0860fcbc29291f370a7a84122d5dca3a0d",
+   "entry_hash": "b9cef178566cb0b370ab07144f32f5567711c48474fe275042e72ea33c420f0a",
+   "prev_hash": "fc907a24a5f8077c8ef4343be2ad9f428b3bbec123c7e092ae1c2d14a1c806d0",
    "seq": 9
   },
   {
@@ -1699,6 +1769,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -1773,8 +1850,8 @@
      }
     ]
    },
-   "entry_hash": "fd8d70dc35e962750852288250924656090f125e84d9d13f7642e2171e1ac559",
-   "prev_hash": "f3ad9b63482029c75ff1e792a29384dd5f6983b711b63a81bfab68d6c99c391f",
+   "entry_hash": "d1a14a8ccdc918ec11802b04bfb57fa3305cc58d6723aec06cd4bc1b692a7639",
+   "prev_hash": "b9cef178566cb0b370ab07144f32f5567711c48474fe275042e72ea33c420f0a",
    "seq": 10
   },
   {
@@ -1830,6 +1907,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -1844,8 +1928,8 @@
      }
     ]
    },
-   "entry_hash": "6df233152eacf386592bda2295285da679c115a18ed76403768264460f34fa0b",
-   "prev_hash": "fd8d70dc35e962750852288250924656090f125e84d9d13f7642e2171e1ac559",
+   "entry_hash": "050a3a61915d8391e90a102aee000fbca4a73298b465791920e346bc2d759b9e",
+   "prev_hash": "d1a14a8ccdc918ec11802b04bfb57fa3305cc58d6723aec06cd4bc1b692a7639",
    "seq": 11
   },
   {
@@ -1927,6 +2011,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -1967,8 +2058,8 @@
      }
     ]
    },
-   "entry_hash": "69171edeee85a9087011539a31ea335dba9ff2c39b2d4789dbe67ff837af6eb3",
-   "prev_hash": "6df233152eacf386592bda2295285da679c115a18ed76403768264460f34fa0b",
+   "entry_hash": "5fc1c4a059b7f149fbd86c7903e41ca55b461aa3b23e73330437dfafa26cf66d",
+   "prev_hash": "050a3a61915d8391e90a102aee000fbca4a73298b465791920e346bc2d759b9e",
    "seq": 12
   },
   {
@@ -2050,6 +2141,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -2090,8 +2188,8 @@
      }
     ]
    },
-   "entry_hash": "2190232f6e6b3f9f8504e7d44276f7080458c89744447445707ff85f61277e86",
-   "prev_hash": "69171edeee85a9087011539a31ea335dba9ff2c39b2d4789dbe67ff837af6eb3",
+   "entry_hash": "d1e45a832d6ed63667ea99762c1c2a36d5e2820d30e3094430e7f7e6b26b5574",
+   "prev_hash": "5fc1c4a059b7f149fbd86c7903e41ca55b461aa3b23e73330437dfafa26cf66d",
    "seq": 13
   },
   {
@@ -2173,6 +2271,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -2213,8 +2318,8 @@
      }
     ]
    },
-   "entry_hash": "8e1e0666142b32ccff62afba66845f41a47dc20655487c40d12c9d63529b4ab6",
-   "prev_hash": "2190232f6e6b3f9f8504e7d44276f7080458c89744447445707ff85f61277e86",
+   "entry_hash": "f0179c8a83ab1d97ef8b7c3966fe4acc74ebec825f71e9e8b240ca8c9aed54c2",
+   "prev_hash": "d1e45a832d6ed63667ea99762c1c2a36d5e2820d30e3094430e7f7e6b26b5574",
    "seq": 14
   },
   {
@@ -2331,6 +2436,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -2404,8 +2516,8 @@
      }
     ]
    },
-   "entry_hash": "40cc7127959ee4c97c61ecf61eea510587a3bfc713da90b14042652404fc64cd",
-   "prev_hash": "8e1e0666142b32ccff62afba66845f41a47dc20655487c40d12c9d63529b4ab6",
+   "entry_hash": "1461ace80c9443257b421cf28a9061236d4b0e44cc4d2aca574a846ec911f239",
+   "prev_hash": "f0179c8a83ab1d97ef8b7c3966fe4acc74ebec825f71e9e8b240ca8c9aed54c2",
    "seq": 15
   },
   {
@@ -2524,6 +2636,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -2598,8 +2717,8 @@
      }
     ]
    },
-   "entry_hash": "b2ae379843c010df040fa4d2280fb32e245b678c47063a2998a64e3dd559869f",
-   "prev_hash": "40cc7127959ee4c97c61ecf61eea510587a3bfc713da90b14042652404fc64cd",
+   "entry_hash": "8ff7ee3083940854642a3a99baaed90cb5ccb81fdf07d4075096fd94270e6b82",
+   "prev_hash": "1461ace80c9443257b421cf28a9061236d4b0e44cc4d2aca574a846ec911f239",
    "seq": 16
   },
   {
@@ -2718,6 +2837,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -2792,8 +2918,8 @@
      }
     ]
    },
-   "entry_hash": "3f7036376cb15daab4be3a45a752247565a122f20a50aa320550ccebd3629bbe",
-   "prev_hash": "b2ae379843c010df040fa4d2280fb32e245b678c47063a2998a64e3dd559869f",
+   "entry_hash": "8f7ffba2e90f62a3407b0c1cff921479e6ef40aa949c3b109ac2206433d8086c",
+   "prev_hash": "8ff7ee3083940854642a3a99baaed90cb5ccb81fdf07d4075096fd94270e6b82",
    "seq": 17
   },
   {
@@ -2875,6 +3001,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -2925,8 +3058,8 @@
      }
     ]
    },
-   "entry_hash": "5272eb549e8d8fcbe9a9a88f810660d3c5e067997454b216008528ba734385ba",
-   "prev_hash": "3f7036376cb15daab4be3a45a752247565a122f20a50aa320550ccebd3629bbe",
+   "entry_hash": "c1d58541be5960abbf79b71ac050451b5336a940022166d3162dfd8cdcb830a5",
+   "prev_hash": "8f7ffba2e90f62a3407b0c1cff921479e6ef40aa949c3b109ac2206433d8086c",
    "seq": 18
   },
   {
@@ -3045,6 +3178,13 @@
      },
      {
       "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
       "ok": true,
       "stage": "agent_identity"
      },
@@ -3139,8 +3279,8 @@
      }
     ]
    },
-   "entry_hash": "da7620b36c802434620fbb3afa08f12bb3138b39c01cc53afcd51ec588b3cabe",
-   "prev_hash": "5272eb549e8d8fcbe9a9a88f810660d3c5e067997454b216008528ba734385ba",
+   "entry_hash": "58df0a5f1d464133ed275d9a62d73aed0973516de346f9f328ca6209ffe41d0c",
+   "prev_hash": "c1d58541be5960abbf79b71ac050451b5336a940022166d3162dfd8cdcb830a5",
    "seq": 19
   },
   {
@@ -3219,6 +3359,13 @@
      {
       "at": "2026-10-12T09:00:00Z",
       "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "digest": "2a82ba8724872640a5e3965dd3e8e9264c10faf7fe7570eb925a7c189fb1bd9e",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
      },
      {
       "at": "2026-10-12T09:00:00Z",
@@ -3308,8 +3455,8 @@
      }
     ]
    },
-   "entry_hash": "c8ef7872ee7db0bc14832f27e8226d271d2f133235927f37b6324aecf1eb39f8",
-   "prev_hash": "da7620b36c802434620fbb3afa08f12bb3138b39c01cc53afcd51ec588b3cabe",
+   "entry_hash": "2d3d22e97e33d00611f6a00c0e0efb3e85aa5aea9d1350476a75b9d83a05b9ba",
+   "prev_hash": "58df0a5f1d464133ed275d9a62d73aed0973516de346f9f328ca6209ffe41d0c",
    "seq": 20
   },
   {
@@ -3425,6 +3572,13 @@
      {
       "at": "2026-10-12T09:00:00Z",
       "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "digest": "a694c17eb2677a2a1e028262374098a9fb575397652c905faa9b7b6076808a13",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
      },
      {
       "at": "2026-10-12T09:00:00Z",
@@ -3585,8 +3739,8 @@
      }
     ]
    },
-   "entry_hash": "9e6811b2c86aa7d1149c98e60bc2d40b768e38fcbbf219b3ef9eff98e7e1e21f",
-   "prev_hash": "c8ef7872ee7db0bc14832f27e8226d271d2f133235927f37b6324aecf1eb39f8",
+   "entry_hash": "51dcd54ad1bcc62c2bb5a69329a044be1f4932ab49b571bace07227d3678bf0c",
+   "prev_hash": "2d3d22e97e33d00611f6a00c0e0efb3e85aa5aea9d1350476a75b9d83a05b9ba",
    "seq": 21
   },
   {
@@ -3665,6 +3819,13 @@
      {
       "at": "2026-10-12T09:00:00Z",
       "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "digest": "a694c17eb2677a2a1e028262374098a9fb575397652c905faa9b7b6076808a13",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
      },
      {
       "at": "2026-10-12T09:00:00Z",
@@ -3800,8 +3961,8 @@
      }
     ]
    },
-   "entry_hash": "f63277d998a4d2ae862cbf1f0654dd0680a3d1c27b25ef8fe0b26c86addec2ae",
-   "prev_hash": "9e6811b2c86aa7d1149c98e60bc2d40b768e38fcbbf219b3ef9eff98e7e1e21f",
+   "entry_hash": "f5663d97080246d0c572a69a7c8b20fa329ffd270115377a6493485d87a50877",
+   "prev_hash": "51dcd54ad1bcc62c2bb5a69329a044be1f4932ab49b571bace07227d3678bf0c",
    "seq": 22
   },
   {
@@ -3880,6 +4041,13 @@
      {
       "at": "2026-10-12T09:00:00Z",
       "stage": "received"
+     },
+     {
+      "at": "2026-10-12T09:00:00Z",
+      "digest": "a694c17eb2677a2a1e028262374098a9fb575397652c905faa9b7b6076808a13",
+      "in_force": true,
+      "serial": null,
+      "stage": "registry"
      },
      {
       "at": "2026-10-12T09:00:00Z",
@@ -4025,16 +4193,16 @@
      }
     ]
    },
-   "entry_hash": "ed2ec737bc5e3d21f279eede54dbf1730d29e0cfbe5c37773a42ea087ce5847f",
-   "prev_hash": "f63277d998a4d2ae862cbf1f0654dd0680a3d1c27b25ef8fe0b26c86addec2ae",
+   "entry_hash": "8d4d929e8d2eaf9631349fc9590c02ed6fb80521949d5cba0246532a657977c1",
+   "prev_hash": "f5663d97080246d0c572a69a7c8b20fa329ffd270115377a6493485d87a50877",
    "seq": 23
   }
  ],
- "signature": "cxAERzna25eeCktIUz+4VRKmVI9vmCsNhz44oiFMO/rB2ty70bN0uDwCHFJcCYa30zNDXhEyVf95jaENt0j5AQ==",
+ "signature": "xRneBm3H7eekh7FC+cTuAEYr378jC/EobtrsMN71QgdFcVvyWIej8D6CbRtOW/y30QqjsXSITRaepVnW4hg6BA==",
  "statement": {
   "entries": 24,
   "exported_at": "2026-10-12T09:00:00Z",
-  "head": "ed2ec737bc5e3d21f279eede54dbf1730d29e0cfbe5c37773a42ea087ce5847f",
+  "head": "8d4d929e8d2eaf9631349fc9590c02ed6fb80521949d5cba0246532a657977c1",
   "institution": "Example Bank Ltd"
  }
 }

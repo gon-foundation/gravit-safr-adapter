@@ -1,5 +1,6 @@
 """State of the gateway in one SQLite database: processed envelope ids, executed
-amounts, known counterparties, mandate events and the audit log.
+amounts, known counterparties, mandate events, the accepted verifier registry
+and the audit log.
 
 They share a database so that one transaction covers one decision: the envelope
 id, the amount and the log entry are written together or not at all. The write
@@ -13,7 +14,7 @@ import sqlite3
 import threading
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, Iterator, List
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS envelopes (envelope_id TEXT PRIMARY KEY);
@@ -24,6 +25,7 @@ CREATE TABLE IF NOT EXISTS mandate_events (digest TEXT PRIMARY KEY, mandate_id T
     key_id TEXT NOT NULL, heartbeat INTEGER NOT NULL, at_us INTEGER NOT NULL, event TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS events_by_mandate ON mandate_events (mandate_id, issuer);
 CREATE TABLE IF NOT EXISTS log (seq INTEGER PRIMARY KEY, entry TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS registry (one INTEGER PRIMARY KEY CHECK (one = 1), serial INTEGER, digest TEXT NOT NULL);
 """
 EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 
@@ -106,6 +108,15 @@ class Store:
         rows += self._rows(f"SELECT event, MAX(at_us) {where} AND heartbeat AND at_us <= ? GROUP BY key_id ORDER BY key_id",
                            mandate_id, issuer, micros(now))
         return [json.loads(r[0]) for r in rows]
+
+    def accepted_registry(self) -> Optional[Tuple[Optional[int], str]]:
+        """(serial, digest) of the newest registry this gateway accepted, or None."""
+        rows = self._rows("SELECT serial, digest FROM registry")
+        return (rows[0][0], rows[0][1]) if rows else None
+
+    def accept_registry(self, serial: Optional[int], digest: str) -> None:
+        """Inside the transaction of the update check (docs/registry-rollback.md of the verifier)."""
+        self.db.execute("INSERT OR REPLACE INTO registry VALUES (1, ?, ?)", (serial, digest))
 
     def add_entry(self, entry: Dict[str, Any]) -> None:
         self.db.execute("INSERT INTO log VALUES (?, ?)", (entry["seq"], json.dumps(entry, sort_keys=True, allow_nan=False)))

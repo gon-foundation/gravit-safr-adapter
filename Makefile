@@ -1,11 +1,11 @@
-VERIFIER_TAG := v0.11.0
+VERIFIER_TAG := v0.12.0
 PYTHON ?= python3
 PY := .venv/bin/python
 
 setup:
 	$(PYTHON) -m venv .venv
-	[ -d .deps/verifier ] || git -c advice.detachedHead=false clone -q --depth 1 --branch $(VERIFIER_TAG) https://github.com/gon-foundation/verifier.git .deps/verifier
-	$(PY) -m pip install -q -e .deps/verifier pytest
+	[ -d .deps/verifier-$(VERIFIER_TAG) ] || git -c advice.detachedHead=false clone -q --depth 1 --branch $(VERIFIER_TAG) https://github.com/gon-foundation/verifier.git .deps/verifier-$(VERIFIER_TAG)
+	$(PY) -m pip install -q -e .deps/verifier-$(VERIFIER_TAG) pytest
 
 run:
 	$(PY) -m scenarios.run

@@ -24,7 +24,7 @@ shows *one way* to make two of its hardest requirements independently verifiable
 ## Run
 
 ```bash
-make setup PYTHON=python3.12   # installs the Gravit Verifier at tag v0.11.0
+make setup PYTHON=python3.12   # installs the Gravit Verifier at tag v0.12.0
 make run                       # 24 scenarios + offline audit -> results/
 make test
 ```
@@ -108,10 +108,29 @@ The events and the resulting state are in the log entry, so an auditor can repea
 **When a key is revoked**, the suspensions it signed keep counting but its resumptions do not. The new
 key must sign every earlier resumption again, otherwise a suspension lifted long ago is open again.
 
+## Registry rollback
+
+A registry that the root key holders replaced, for example to revoke a compromised key, still carries
+valid root signatures. Whoever can hand the old one to the gateway would make the revoked key count
+again. The gateway therefore accepts a registry only through the verifier's update check
+(`check_registry_update`, verifier v0.12.0):
+
+- at construction and in `Gateway.update_registry`, the serial and digest of the accepted registry are
+  checked and stored in the same database transaction; a registry with a lower serial, or another
+  registry with the same serial, raises `RegistryRefused` and the one in use stays;
+- `minimum_registry_serial`, pinned next to the Trust Root, protects the first start and a lost or
+  restored database; without it, a registry without a serial is accepted until one with a serial is;
+- a registry past its `registry_expires` decides nothing: every payment is denied (`GRAVIT-REGISTRY`)
+  and its envelope stays unused, so it can be submitted again after the registry is renewed;
+- each log entry names the serial and digest of the registry it was decided with.
+
+`now`, passed to `submit`, must come from the institution's clock, not from the agent: otherwise the
+expiry protects nothing.
+
 ## Durable state
 
 `AuditLog(witness, Store("gateway.db"))` keeps envelope ids, executed amounts, known counterparties,
-mandate events and the log in one SQLite file (`Store()` alone is in memory, for tests). One decision
+mandate events, the accepted registry and the log in one SQLite file (`Store()` alone is in memory, for tests). One decision
 is one transaction: after a crash either all of it is there or nothing. Gateways that open the same file
 share one limit. A gateway refuses to decide if the witness has seen entries that its log lacks, for
 example after an old copy of the database was restored.
@@ -134,10 +153,23 @@ example after an old copy of the database was restored.
   does not stop that payment.
 - **Aggregate limit.** Counts only what was executed without a human. The same payment in a new
   envelope with new checks is a new payment.
+- **Withheld registry.** Within its validity period, a newer registry that is withheld from the gateway
+  is not detected. The registries here carry no expiry; how often the root key holders must sign a new
+  one is not decided yet.
+- **Successor check.** The gateway stores serial and digest, not the previous registry, so the checks
+  that compare keys with the previous registry (a key removed, an operator changed) are not applied.
 - **Log completeness.** Holds up to the witness checkpoint, and only if the witness is independent
   of the institution. Here it is a test key in the same process.
 
 Licence: Apache-2.0 · Gravit Open Network Foundation, Zürich.
+
+## Verifier v0.12.0
+
+26 Dec 2026: the adapter moved from verifier v0.11.0 to v0.12.0 and uses its registry update check.
+The outcomes of all 24 scenarios did not change. The result files changed only because each log
+entry now has a `registry` stage; with that stage removed, all 24 entries are identical to those
+made with v0.11.0. `make setup` now installs each verifier tag in its own directory
+(`.deps/verifier-<tag>`), so a changed tag is not silently served by an older copy.
 
 ## Verifier v0.11.0
 

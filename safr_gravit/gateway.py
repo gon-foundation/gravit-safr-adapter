@@ -18,6 +18,13 @@ What Gravit adds, at the point SAFR leaves open:
   signed by the institution's log key, so an auditor can verify integrity
   offline, without access to the platform (see audit.verify_export).
 
+A registry that was replaced, for example after a key compromise, still verifies.
+The gateway therefore accepts a registry only through the verifier's update
+check: its serial may not fall below the one stored, nor below a configured
+minimum, and an expired registry decides nothing (verifier >= v0.12.0,
+docs/registry-rollback.md). `now` passed to submit must come from the
+institution's own clock, never from the agent or the envelope.
+
 A mandate can end before its limits are used up. The issuer signs suspension,
 resumption and revocation events; the Gravit Verifier rule CANON-MND-013 decides
 the state of the mandate from them, and only an active mandate is used.
@@ -38,7 +45,7 @@ from gravit_verifier import EpistemicState, EvidenceRecord, VerificationRequest,
 from gravit_verifier.kernel import canonical_json, parse_utc_timestamp
 from gravit_verifier.loader import load_bindings_from_dir
 from gravit_verifier.mandate import EVENT_TEXT_FIELDS, MANDATE_RULE, mandate_event_digest, mandate_state
-from gravit_verifier.registry import VerifierRegistry, screen_evidence
+from gravit_verifier.registry import VerifierRegistry, check_registry_update, registry_in_force, screen_evidence
 
 from .audit import AuditLog, canonical
 from .store import parse_time
@@ -89,6 +96,10 @@ class Mandate:
     observe_new_counterparty: bool = True
 
 
+class RegistryRefused(Exception):
+    """The offered registry may not be used: it would roll back the accepted one."""
+
+
 def malformed(env: Envelope) -> Optional[str]:
     """Why the envelope cannot be evaluated at all, or None."""
     for name in ("envelope_id", "agent_id", "session_id", "mandate_id", "agent_signature"):
@@ -121,19 +132,38 @@ def valid_amount(x: Any) -> bool:
 class Gateway:
     """`control_groups` maps each registry operator to the party that ultimately
     controls it (institution's own due diligence). Operators in one group count
-    as one source; an operator that is not listed does not count."""
+    as one source; an operator that is not listed does not count.
+
+    `minimum_registry_serial` is pinned next to the Trust Root: it protects the
+    first start and a lost or restored database. None: no minimum yet, so a
+    registry without a serial is accepted until one with a serial is."""
 
     def __init__(self, agents: Dict[str, bytes], mandates: Dict[str, Mandate], registry: VerifierRegistry,
-                 bindings_dir: str, log: AuditLog, control_groups: Dict[str, str]) -> None:
+                 bindings_dir: str, log: AuditLog, control_groups: Dict[str, str],
+                 minimum_registry_serial: Optional[int] = None) -> None:
         self.agents = agents
         self.mandates = mandates
         self.log = log
-        self.registry = registry
         self.control_groups = control_groups
-        self.kernel = VerifierKernel(registry)
-        for b in load_bindings_from_dir(bindings_dir):
-            self.kernel.load_binding(b)
+        self.minimum_registry_serial = minimum_registry_serial
+        self.bindings = load_bindings_from_dir(bindings_dir)
         self.store = log.store  # one database, so that state and log entry are written together
+        self.update_registry(registry)
+
+    def update_registry(self, registry: VerifierRegistry) -> None:
+        """Use `registry` for new decisions, or raise RegistryRefused and keep the
+        one in use. Check and stored serial are one transaction."""
+        with self.store.transaction():
+            accepted = self.store.accepted_registry()
+            serial, digest = accepted if accepted else (None, None)
+            why = check_registry_update(registry, serial, digest, self.minimum_registry_serial)
+            if why:
+                raise RegistryRefused(why)
+            self.store.accept_registry(registry.serial, registry.digest)
+        kernel = VerifierKernel(registry)
+        for b in self.bindings:
+            kernel.load_binding(b)
+        self.registry, self.kernel = registry, kernel
 
     # -- components -----------------------------------------------------------
 
@@ -222,6 +252,13 @@ class Gateway:
             return self._record({"envelope": None, "envelope_repr": ascii(env)}, stages, "Deny", ["SAFR-ENVELOPE"],
                                 f"malformed envelope: {problem}", None)
         entry: Dict[str, Any] = {"envelope": env.__dict__, "envelope_sha3": sha3(env.body())}
+
+        in_force = registry_in_force(self.registry, {"evaluation_time": now}) is not None
+        stages.append({"stage": "registry", "at": now, "serial": self.registry.serial,
+                       "digest": self.registry.digest, "in_force": in_force})
+        if not in_force:
+            return self._record(entry, stages, "Deny", ["GRAVIT-REGISTRY"],
+                                "the verifier registry has expired; no check can be corroborated", None)
 
         problem = self.identity(env)
         stages.append({"stage": "agent_identity", "at": now, "ok": problem is None})
