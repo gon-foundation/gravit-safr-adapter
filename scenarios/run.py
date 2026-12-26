@@ -28,11 +28,12 @@ MANDATE = Mandate(
     allowed_agents=["treasury-agent-7"],
     allowed_actions=["payment"], currency="SGD", max_amount=100_000, escalate_above=50_000,
     aggregate_limit=100_000, aggregate_window_seconds=86_400,
-    allowed_counterparties=["SUPPLIER-0042", "SUPPLIER-0077"],
+    allowed_counterparties=["SUPPLIER-0042", "SUPPLIER-0077"], allowed_accounts=["OPS-SGD-01"],
     required_checks=["kyc_check", "sanctions_screening"])
 
 
-def envelope(eid, amount, cp, agent="treasury-agent-7", trace=None, sign_as=None, currency="SGD", checked=None):
+def envelope(eid, amount, cp, agent="treasury-agent-7", trace=None, sign_as=None, currency="SGD", checked=None,
+             account="OPS-SGD-01"):
     """`checked`: the counterparty the trace steps are about (default: the one paid)."""
     subject = checked or cp
     trace = trace if trace is not None else [
@@ -41,8 +42,8 @@ def envelope(eid, amount, cp, agent="treasury-agent-7", trace=None, sign_as=None
         {"step_id": "s3", "kind": "sanctions_screening", "subject": subject, "detail": f"screen {subject}"},
     ]
     env = Envelope(envelope_id=eid, agent_id=agent, session_id="sess-2026-10-12-01", mandate_id=MANDATE.mandate_id,
-                   action={"type": "payment", "amount": amount, "currency": currency, "counterparty": cp},
-                   action_trace=trace, context={"account": "OPS-SGD-01"})
+                   action={"type": "payment", "amount": amount, "currency": currency, "counterparty": cp, "account": account},
+                   action_trace=trace, context={})
     env.agent_signature = base64.b64encode(key(sign_as or agent).sign(canonical(env.body()))).decode()
     return env
 

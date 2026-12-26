@@ -146,6 +146,11 @@ example after an old copy of the database was restored.
   action: records signed for a request of 1 SGD corroborated one of 50,000 SGD
   (`tests/test_action_binding.py`). The operator must still compare the action with its own record
   before signing; the hash only makes its signature cover what it compared.
+- **Debit account.** The account a payment is debited from is part of the action (`action["account"]`) and must be
+  listed in the mandate (`allowed_accounts`, rule `CTRL-ACCOUNT`). Until 27 Dec 2026 it was in the envelope
+  context, outside the hash and unchecked: after the checks were confirmed, the agent could sign the same request
+  with another account and the payment was executed automatically. Integrations that put the account elsewhere
+  must move it into the action.
 - **Common ownership.** Control groups are configured by the institution. An operator that is not
   listed does not count, but a wrong or concealed ownership entry is not detected.
 - **One host.** SQLite serves gateways on one host. Several hosts need a database server with the same
