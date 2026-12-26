@@ -1,8 +1,8 @@
 {
- "signature": "9zAEnlgo8Utk+zfT3tCEnxMr8cbdIDBH6GShLppahi2fv3s12mUrAjO9Z/3WbnhES6jLoQFYp3jcRJHWrRDKBg==",
+ "signature": "npSw4Lt+tANsCP6veGqEpJc6ClqKZbCdE0OXgWsFhfrBq7ag/6cqecsztSCHQInIG0OYS0B9tW8JCeKnBuxHDw==",
  "statement": {
   "entries": 24,
-  "head": "ed2ec737bc5e3d21f279eede54dbf1730d29e0cfbe5c37773a42ea087ce5847f",
+  "head": "8d4d929e8d2eaf9631349fc9590c02ed6fb80521949d5cba0246532a657977c1",
   "log_id": "Example Bank Ltd",
   "type": "safr-log-checkpoint"
  }

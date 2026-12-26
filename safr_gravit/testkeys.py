@@ -44,8 +44,10 @@ def _doc(o) -> bytes:
     return (json.dumps(o, indent=1, sort_keys=True) + "\n").encode()
 
 
-def registry(new_keys: Optional[Dict[str, tuple]] = None, revoked: Iterable[str] = ()) -> VerifierRegistry:
-    """`new_keys`: key name -> (operator, valid_from), as added by the root key holders later."""
+def registry(new_keys: Optional[Dict[str, tuple]] = None, revoked: Iterable[str] = (),
+             serial: Optional[int] = None, expires: Optional[str] = None) -> VerifierRegistry:
+    """`new_keys`: key name -> (operator, valid_from), as added by the root key holders later.
+    `serial` and `expires`: registry_serial and registry_expires (verifier >= v0.12.0)."""
     keys = {n: (op, None) for n, op in OPERATORS.items()}
     keys.update(new_keys or {})
     roots = [f"root-{i}" for i in range(1, 6)]
@@ -54,7 +56,9 @@ def registry(new_keys: Optional[Dict[str, tuple]] = None, revoked: Iterable[str]
     reg = _doc({"registry_version": 1, "verifiers": [
         {"key_id": key_id_for(pub(n)), "public_key": base64.b64encode(pub(n)).decode(), "operator": op,
          "revoked": n in revoked, **({"valid_from": since} if since else {})}
-        for n, (op, since) in keys.items()]})
+        for n, (op, since) in keys.items()],
+        **({"registry_serial": serial} if serial is not None else {}),
+        **({"registry_expires": expires} if expires is not None else {})})
     msg = registry_signing_message(reg)
     sigs = "".join(f"{key_id_for(pub(r))} {base64.b64encode(key(r).sign(msg)).decode()}\n" for r in roots[:3])
     return VerifierRegistry.from_bytes(reg, sigs, tr)

@@ -12,12 +12,14 @@ import copy
 import json
 from pathlib import Path
 
+import gravit_verifier
+
 from safr_gravit.audit import AuditLog, Witness, signed_export, verify_export
 from safr_gravit.gateway import Envelope, Gateway, Mandate, canonical, sha3
 from safr_gravit.testkeys import CONTROL_GROUPS, OPERATORS, key, mandate_event, pub, registry, system_record
 
 ROOT = Path(__file__).resolve().parent.parent
-BINDINGS = ROOT / ".deps" / "verifier" / "bindings"
+BINDINGS = Path(gravit_verifier.__file__).resolve().parent.parent / "bindings"  # of the installed verifier tag
 NOW = "2026-10-12T09:00:00Z"
 INSTITUTION = "Example Bank Ltd"
 
