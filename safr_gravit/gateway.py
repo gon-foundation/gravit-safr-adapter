@@ -61,7 +61,7 @@ def sha3(obj: Any) -> str:
 
 def step_hash(env: "Envelope", step: Dict[str, Any]) -> str:
     """What an operator's record on a trace step must carry as integrity_hash. It covers
-    the action (type, amount, currency, counterparty), so a confirmation given for one
+    the action (type, amount, currency, counterparty, debit account), so a confirmation given for one
     payment does not count for another payment under the same envelope id."""
     return sha3({"envelope": env.envelope_id, "action": env.action, "step": step})
 
@@ -74,7 +74,7 @@ class Envelope:
     agent_id: str
     session_id: str
     mandate_id: str
-    action: Dict[str, Any]                 # type, scope, parameters
+    action: Dict[str, Any]                 # type, amount, currency, counterparty, account (debit), ...
     action_trace: List[Dict[str, Any]]     # steps: {"step_id", "kind", "subject", "detail"}
     context: Dict[str, Any] = field(default_factory=dict)
     agent_signature: str = ""              # Ed25519 by the agent over the envelope body
@@ -99,6 +99,7 @@ class Mandate:
     aggregate_limit: float                 # autonomous total under this mandate per window
     aggregate_window_seconds: int
     allowed_counterparties: List[str]
+    allowed_accounts: List[str]            # debit accounts this mandate may pay from (action["account"])
     required_checks: List[str]             # trace steps that must be independently corroborated
     observe_new_counterparty: bool = True
 
@@ -306,7 +307,10 @@ class Gateway:
             return self._record(entry, stages, "Deny", ["CTRL-MAX-AMOUNT"], f"amount {amount} exceeds mandate limit {m.max_amount}", mandate)
         if cp not in m.allowed_counterparties:
             return self._record(entry, stages, "Deny", ["CTRL-COUNTERPARTY"], f"counterparty {cp!r} not allowed by mandate", mandate)
-        rules += ["CTRL-AGENT", "CTRL-ACTION-TYPE", "CTRL-AMOUNT-VALID", "CTRL-CURRENCY", "CTRL-MAX-AMOUNT", "CTRL-COUNTERPARTY"]
+        if a.get("account") not in m.allowed_accounts:
+            return self._record(entry, stages, "Deny", ["CTRL-ACCOUNT"], f"debit account {a.get('account')!r} not allowed by mandate", mandate)
+        rules += ["CTRL-AGENT", "CTRL-ACTION-TYPE", "CTRL-AMOUNT-VALID", "CTRL-CURRENCY", "CTRL-MAX-AMOUNT", "CTRL-COUNTERPARTY",
+                  "CTRL-ACCOUNT"]
 
         checks = [s for s in env.action_trace if s["kind"] in m.required_checks]
         other_subject = [s["step_id"] for s in checks if s.get("subject") != cp]

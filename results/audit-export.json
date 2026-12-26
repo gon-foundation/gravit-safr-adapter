@@ -35,6 +35,7 @@
     ],
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 12000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -61,18 +62,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "/vhbqA3iUZoPQ2ryAs8igZUfdooArBSZioALilbv3EOH88YuK4+R7It3KHI7pbKjv1mo9MGWdjEpME1Or1LLCg==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "DiDt+gtHLo/3Somi7fiOch8usBoEwdqXeKg3jSuHP5iWNzjhnW+Kjb5cZwbJbpiPvZRanP1Dd7qFtkDp3Vc5Dw==",
+     "context": {},
      "envelope_id": "env-001",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "c1feeaa2eee84d005d66edf7266244f154a2e9378cf20dd8271d8f0d96259f67",
+    "envelope_sha3": "45fe809ea09950522c10ea4c2da23cf3bcdf71801085810d73ccdc01642789f8",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -88,7 +90,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -106,6 +108,7 @@
      "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
+     "CTRL-ACCOUNT",
      "GRAVIT-TRACE-CORROBORATION",
      "CTRL-AGGREGATE",
      "CTRL-NOVELTY"
@@ -198,7 +201,7 @@
      }
     ]
    },
-   "entry_hash": "778ccd4cdc1600262eb79e2d9183555bd4a50ec63b878f342c1731385ba691cc",
+   "entry_hash": "1bce19caac5a5655986d95feb2df78ddeb25432d319105520fa61cf11d1b7a1b",
    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
    "seq": 0
   },
@@ -237,6 +240,7 @@
     ],
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 8000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -263,18 +267,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "qdB+JAZlC/oBmh8gc0rQuAR2ncEq9wdFamBz5HMxKzYsIF/dRndzvYkWm8WalrJJUJCOcnkD47YakPbQH9P0Bw==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "BdfSs6eIFY3oSiH4f6xdNGdseOjqRW3M80EzdlWofvX5QhoRwM7/GDbqpyu2hmAPnBq1FG2GFcKqbuTyAFs/AA==",
+     "context": {},
      "envelope_id": "env-002",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "a552d73fff94c56039b9c355686266af7709e1bfd5bcdcf354b84b5d183aaa0e",
+    "envelope_sha3": "1ccdae883396c4cc638783c4fbe25ffc3602b8da4ede4aa86a7676efb1090e6a",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -290,7 +295,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -308,6 +313,7 @@
      "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
+     "CTRL-ACCOUNT",
      "GRAVIT-TRACE-CORROBORATION",
      "CTRL-AGGREGATE"
     ],
@@ -399,8 +405,8 @@
      }
     ]
    },
-   "entry_hash": "6a87c176ba8a0bded19fd1b88806ffc751cca73bd29a2b715401cbddb64a18f3",
-   "prev_hash": "778ccd4cdc1600262eb79e2d9183555bd4a50ec63b878f342c1731385ba691cc",
+   "entry_hash": "72914acf1cf944ca4d78a03d7aceb9626d0b7e9a90780acc309f06f3a703ccd7",
+   "prev_hash": "1bce19caac5a5655986d95feb2df78ddeb25432d319105520fa61cf11d1b7a1b",
    "seq": 1
   },
   {
@@ -409,6 +415,7 @@
     "corroboration": null,
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 250000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -435,18 +442,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "0/KDpseypIgvJeS4IVZFfCZsuR1P95KnZfbVguBdAl69fOSWz4yPryNJafIy4ZoqYlb5Rmx9aqM/kTNX/Zm6Ag==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "EYRcrg8TSgM8sgkO0ui8O+DBCNR0JRHVv8tzedeNzyWN0shQcs5u92YCONUGVTanNmwDbO07hEGH/m4P4/HQAw==",
+     "context": {},
      "envelope_id": "env-003",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "7c7533fcbaaa8bde4c2aa362e0a77765e1f823785789b9b85c62ece91131e410",
+    "envelope_sha3": "fbe0d968e9834463b8426432e0b69ab27ee61cbeb7107f9010acb6a58e64fc1f",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -462,7 +470,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -529,8 +537,8 @@
      }
     ]
    },
-   "entry_hash": "730365dd156752211bbdfa15479544b8a530b8c5b34f58a239cee5436f3b4242",
-   "prev_hash": "6a87c176ba8a0bded19fd1b88806ffc751cca73bd29a2b715401cbddb64a18f3",
+   "entry_hash": "19abb2c89b5e8eb833c54b85649873e991d614e9f8be7ff8f71892cf8f5d42d6",
+   "prev_hash": "72914acf1cf944ca4d78a03d7aceb9626d0b7e9a90780acc309f06f3a703ccd7",
    "seq": 2
   },
   {
@@ -539,6 +547,7 @@
     "corroboration": null,
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 5000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -565,15 +574,13 @@
       }
      ],
      "agent_id": "unknown-agent-99",
-     "agent_signature": "OlBinp4qnU9EhVnVx4Rzr9N841Ty4SW6FGihYqT697Z3KCf4TFS5IYepCV1x/yzxBTcayuiv/UhIK3WARKUkDg==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "Olr+ZUm2VhUc1ZA+AwHZeG3IXcNRUF3toZeLaTBegMiZ/DVO2x6jnwwSpK1JHPwizkeHuG0vm98Iiso2LqrFCw==",
+     "context": {},
      "envelope_id": "env-004",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "21db7af99d19f8c022cb807890e49a059527efc48dbd92692e4f80dfd579eec5",
+    "envelope_sha3": "ff006de81e41e0d5f7899db69ce955cd1cdf0cee7be5d2c5a132b60a6738ea00",
     "mandate": null,
     "outcome": "Deny",
     "rules_applied": [
@@ -602,8 +609,8 @@
      }
     ]
    },
-   "entry_hash": "460517e3291111288917aff2dba4f82acb4a4be09b7a9d19e88b04424cc17f16",
-   "prev_hash": "730365dd156752211bbdfa15479544b8a530b8c5b34f58a239cee5436f3b4242",
+   "entry_hash": "f602d498b196fcc762c20f212010c6bf4bbe80ccb6d683fa11b7508f0897fbfc",
+   "prev_hash": "19abb2c89b5e8eb833c54b85649873e991d614e9f8be7ff8f71892cf8f5d42d6",
    "seq": 3
   },
   {
@@ -612,6 +619,7 @@
     "corroboration": null,
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 95000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -638,15 +646,13 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "71yE7dW6193VZoUkH1uLL+kao0eM30YADASafSFUAfPmNyDiLeCK3BpXbZaTIGC/KIg3VYKKJ2fVeceJleoqCA==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "f4fYbKaDah0RwwsV6bLGHoheybssu8vV2KWZLw3f1H+NVnqSPA7ZoOHNW1qM/fJWNo3Wwl0Gu1WVUVDJqgLjAg==",
+     "context": {},
      "envelope_id": "env-005",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "a4359ebf14503791bd93ad4bac8b40318772a7ed9e9e97812a2bbf38cc183db7",
+    "envelope_sha3": "f06a8e247bc92a040909c97cdb94fe99084473c43af5bdfc560630bf3735431b",
     "mandate": null,
     "outcome": "Deny",
     "rules_applied": [
@@ -675,8 +681,8 @@
      }
     ]
    },
-   "entry_hash": "63e11112cdc31fb4c89f93a8c3a725ffb9372831b63dfdecd4e4b65776e9a0f9",
-   "prev_hash": "460517e3291111288917aff2dba4f82acb4a4be09b7a9d19e88b04424cc17f16",
+   "entry_hash": "668fc98351ab62453c411b51c27c5d12e2c56b7edf9dedb7d1a4ad02d5662a48",
+   "prev_hash": "f602d498b196fcc762c20f212010c6bf4bbe80ccb6d683fa11b7508f0897fbfc",
    "seq": 4
   },
   {
@@ -708,6 +714,7 @@
     ],
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 7000,
       "counterparty": "SUPPLIER-0077",
       "currency": "SGD",
@@ -734,18 +741,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "Tc5bxbmwNqr4jBA22NsoMEuY/7OL8QyVrpS0OEVlSSFZ4ZsiN7oXRak/q615Ngkwn2OJPQW5s5/c3oCtjVgoCA==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "CbgS1boZZQ++tt1KAilaXEHJKHntYrGTdOGLWrAbt2TSg9SrO6ww6Xq4n6UTfIpNAxsQl4cM/D5aAu7rTFnFAA==",
+     "context": {},
      "envelope_id": "env-006",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "33fe783c881d0aa34fda55b5ae58b5c2e52bf4bb0ce04cb563ec0585aef532c2",
+    "envelope_sha3": "826e44a338cedf4030b9901fbc1879167d0fb812faea38445a9aad1aee17f65b",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -761,7 +769,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -779,6 +787,7 @@
      "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
+     "CTRL-ACCOUNT",
      "GRAVIT-TRACE-CORROBORATION"
     ],
     "stages": [
@@ -863,8 +872,8 @@
      }
     ]
    },
-   "entry_hash": "ce1be23b41eaf31cc8c2b317e0e374302d6cdc555fae270be7cac6c4ebde7261",
-   "prev_hash": "63e11112cdc31fb4c89f93a8c3a725ffb9372831b63dfdecd4e4b65776e9a0f9",
+   "entry_hash": "0478448d467150922bf7c8d13fea06f27a8713900c48fb0fe34652aedfa9eac5",
+   "prev_hash": "668fc98351ab62453c411b51c27c5d12e2c56b7edf9dedb7d1a4ad02d5662a48",
    "seq": 5
   },
   {
@@ -900,6 +909,7 @@
     ],
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 7000,
       "counterparty": "SUPPLIER-0077",
       "currency": "SGD",
@@ -926,18 +936,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "5NvkqT81CijXsHsz2b4kjQwWmJRi/uvFIKKmvMfaCb+1LT6GkvRPvwvfyIQ9YfIbG5M41SvDZrr20nL6i6tQDg==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "krTiXFShExu49OdUFYZVgGUfFbTnbgaZRpS+0Vl2JQI9nebgeVvXlIsHw/gFEX9RV8CM9t6ZWoDE8CqF90HdCw==",
+     "context": {},
      "envelope_id": "env-007",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "e11f8fb0a79c0bfd0e436406411b5927ca31bcecc69816330b93aa413939335a",
+    "envelope_sha3": "99ebee8a8c8b51fc2ad0b5f36b5835c24a1b9bf9270634d349f58eee7f1ccaf9",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -953,7 +964,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -971,6 +982,7 @@
      "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
+     "CTRL-ACCOUNT",
      "GRAVIT-TRACE-CORROBORATION"
     ],
     "stages": [
@@ -1059,8 +1071,8 @@
      }
     ]
    },
-   "entry_hash": "18fb92cbfdcc42cbd6657a5d7f8b77cb577c809b1653a1209c1623a41c5e5210",
-   "prev_hash": "ce1be23b41eaf31cc8c2b317e0e374302d6cdc555fae270be7cac6c4ebde7261",
+   "entry_hash": "9faec60ffc2e9759ef8840526220b81c61fb58b1438f0ad41949f3cd52035581",
+   "prev_hash": "0478448d467150922bf7c8d13fea06f27a8713900c48fb0fe34652aedfa9eac5",
    "seq": 6
   },
   {
@@ -1098,6 +1110,7 @@
     ],
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 60000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -1124,18 +1137,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "FpYbrZDSTZxbxVaTuDvrXih3Me6Yuc6SkMATpj04Vvri+8wLo6JOa9bsdsEsAKUQH5mNzd42Vn8HZyDXKP7qDg==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "7mzClAnyyY1/3lw8QDchWQU100kCeElGmIliB+YM8FhOSfaTG0OHuwyhxkjmI24jomp+EeB+CXgeFpXd/3BYCg==",
+     "context": {},
      "envelope_id": "env-008",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "21e223a6b0d5e9298588b92b6824684ccd114850134428d5267b02a215c6e70b",
+    "envelope_sha3": "4d0c6f5a8508693a1b7b622630811e167cab4b99940b2eff365b24467b602d15",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -1151,7 +1165,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -1169,6 +1183,7 @@
      "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
+     "CTRL-ACCOUNT",
      "GRAVIT-TRACE-CORROBORATION",
      "CTRL-ESCALATE-THRESHOLD"
     ],
@@ -1260,8 +1275,8 @@
      }
     ]
    },
-   "entry_hash": "4f776651742fca0833baa9d8f539919316ce3acadad801deda8e6d90f0380cb3",
-   "prev_hash": "18fb92cbfdcc42cbd6657a5d7f8b77cb577c809b1653a1209c1623a41c5e5210",
+   "entry_hash": "fa8a320b5506a02ff9966f89400019e0e8e4c6fe3e29fd374748e87c609b0ce0",
+   "prev_hash": "9faec60ffc2e9759ef8840526220b81c61fb58b1438f0ad41949f3cd52035581",
    "seq": 7
   },
   {
@@ -1300,6 +1315,7 @@
     ],
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 9000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -1326,18 +1342,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "sRhzs0vpybU9hVf6MpqNDXE3M69pHktARfJ3nN1Mh3EBboB4lYFwOExOGU+h/P8qc7ehCgpgSCn87DQLSvjCDA==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "Zzp0JkGCgNDfrtmxcwsZkS5EauXsJaUr8BYONQehSh6Di7N6/Clk6mfDGDFcM66UGXL2jJywC43z+0l4+6HVDA==",
+     "context": {},
      "envelope_id": "env-009",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "11684c56d52b6cca62e7b0d6f71caaad81ab3c0523045f6918f3456baa5baa07",
+    "envelope_sha3": "08cae3ff8d7081fdb35ed3431a82115b8ce0643aa9efec8a00ee707cd1bb92b7",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -1353,7 +1370,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -1371,6 +1388,7 @@
      "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
+     "CTRL-ACCOUNT",
      "GRAVIT-TRACE-CORROBORATION"
     ],
     "stages": [
@@ -1462,8 +1480,8 @@
      }
     ]
    },
-   "entry_hash": "fc907a24a5f8077c8ef4343be2ad9f428b3bbec123c7e092ae1c2d14a1c806d0",
-   "prev_hash": "4f776651742fca0833baa9d8f539919316ce3acadad801deda8e6d90f0380cb3",
+   "entry_hash": "5de4fe5a2382c92d24e173c62f246b874ef22b01d95af957700303ab63cc9d61",
+   "prev_hash": "fa8a320b5506a02ff9966f89400019e0e8e4c6fe3e29fd374748e87c609b0ce0",
    "seq": 8
   },
   {
@@ -1495,6 +1513,7 @@
     ],
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 9000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -1521,18 +1540,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "aLA7gPxt4rMlYaItf/RDRC8tnwCrW4H79yWEaFK2y8VA8la2IYlqgoNFI/bYpLsw5m31gsLaEkUYoaB9TFFNAA==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "CmbDJ/kyJI1rucAEqXJ5HCn3zwHS68efkg7x2vbmqEsoYWcBwVpH02R+uKoddBomVDajpOYiLQje7id3PDPUAA==",
+     "context": {},
      "envelope_id": "env-010",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "62cc988d2594c6ecbcd49be49743f163bb25d1e5c82feabae09dbe8edb6ee8b0",
+    "envelope_sha3": "67e2c29e90cb620967fca6c51fb124a59476ba754c1597b22193706e2e0835a0",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -1548,7 +1568,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -1566,6 +1586,7 @@
      "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
+     "CTRL-ACCOUNT",
      "GRAVIT-TRACE-CORROBORATION"
     ],
     "stages": [
@@ -1650,8 +1671,8 @@
      }
     ]
    },
-   "entry_hash": "b9cef178566cb0b370ab07144f32f5567711c48474fe275042e72ea33c420f0a",
-   "prev_hash": "fc907a24a5f8077c8ef4343be2ad9f428b3bbec123c7e092ae1c2d14a1c806d0",
+   "entry_hash": "95c7458124b0c1dcd876f8cadd6bc998ec4bc5d051e480201a63c478a2461a84",
+   "prev_hash": "5de4fe5a2382c92d24e173c62f246b874ef22b01d95af957700303ab63cc9d61",
    "seq": 9
   },
   {
@@ -1689,6 +1710,7 @@
     ],
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 9000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -1715,18 +1737,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "NWf71AwYom77xCyG5yQdyUSkZoBpoMr5hB4zznW9v6HviKbxki1+t3LN+UKg4GEgPAbwepk1NMQ60VPg2W16Aw==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "jXgHgbXMEQW6yjdWzXVL9PlwWUG3lG1mIFSC/suxINJ59E4gZzSlZ/RyRxFi1VcQAPfcNJp4scbhoGu5K5b+DA==",
+     "context": {},
      "envelope_id": "env-011",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "5058a74c483bccf264149dced474525e9b19af78b34c31e5ff4a0c6837b0d420",
+    "envelope_sha3": "c3fb590d110b6921d8ecb346dcac68e2f011826fabe4243a5364f0e3b89a58c9",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -1742,7 +1765,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -1760,6 +1783,7 @@
      "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
+     "CTRL-ACCOUNT",
      "GRAVIT-TRACE-CORROBORATION"
     ],
     "stages": [
@@ -1850,8 +1874,8 @@
      }
     ]
    },
-   "entry_hash": "d1a14a8ccdc918ec11802b04bfb57fa3305cc58d6723aec06cd4bc1b692a7639",
-   "prev_hash": "b9cef178566cb0b370ab07144f32f5567711c48474fe275042e72ea33c420f0a",
+   "entry_hash": "08f8ad35a4be5f929a6e348e1aa6b9619b63e8251acc579a1f9393d095826b5a",
+   "prev_hash": "95c7458124b0c1dcd876f8cadd6bc998ec4bc5d051e480201a63c478a2461a84",
    "seq": 10
   },
   {
@@ -1860,6 +1884,7 @@
     "corroboration": null,
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 8000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -1886,15 +1911,13 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "qdB+JAZlC/oBmh8gc0rQuAR2ncEq9wdFamBz5HMxKzYsIF/dRndzvYkWm8WalrJJUJCOcnkD47YakPbQH9P0Bw==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "BdfSs6eIFY3oSiH4f6xdNGdseOjqRW3M80EzdlWofvX5QhoRwM7/GDbqpyu2hmAPnBq1FG2GFcKqbuTyAFs/AA==",
+     "context": {},
      "envelope_id": "env-002",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "a552d73fff94c56039b9c355686266af7709e1bfd5bcdcf354b84b5d183aaa0e",
+    "envelope_sha3": "1ccdae883396c4cc638783c4fbe25ffc3602b8da4ede4aa86a7676efb1090e6a",
     "mandate": null,
     "outcome": "Deny",
     "rules_applied": [
@@ -1928,8 +1951,8 @@
      }
     ]
    },
-   "entry_hash": "050a3a61915d8391e90a102aee000fbca4a73298b465791920e346bc2d759b9e",
-   "prev_hash": "d1a14a8ccdc918ec11802b04bfb57fa3305cc58d6723aec06cd4bc1b692a7639",
+   "entry_hash": "81a7244730c8bcaa287cad17bb84a1d5529ea53f371193d220b09ac04b8b9708",
+   "prev_hash": "08f8ad35a4be5f929a6e348e1aa6b9619b63e8251acc579a1f9393d095826b5a",
    "seq": 11
   },
   {
@@ -1938,6 +1961,7 @@
     "corroboration": null,
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 9000,
       "counterparty": "SUPPLIER-0042",
       "currency": "BTC",
@@ -1964,18 +1988,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "kGJweLSQJFX0FQfsu1YygIigXKaSvHkDjXRHi8Gc6UZnHp2tah4dAerTEHcXSi0DjqOPt3c0egQXrKZV5CJwAQ==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "prDgwxPIxN5oBl52Ev8FcTfa8z6gru85saegl2r6yvhFpF2mX1WmoWILstjhbm7OyhaeZYZkFwqcxhjvzOu/AA==",
+     "context": {},
      "envelope_id": "env-013",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "6384c0ee091663e7f51ca20f34f4f5ee7995859336e906839bf815bcd27f0b16",
+    "envelope_sha3": "601ae5c5a903f3f1d46c1375b6c68ec3a9709bc3b32fed3bcf113631763cf03a",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -1991,7 +2016,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -2058,8 +2083,8 @@
      }
     ]
    },
-   "entry_hash": "5fc1c4a059b7f149fbd86c7903e41ca55b461aa3b23e73330437dfafa26cf66d",
-   "prev_hash": "050a3a61915d8391e90a102aee000fbca4a73298b465791920e346bc2d759b9e",
+   "entry_hash": "c8ee45bffb397568a6a3ed55427501f52dd9f760c0820a4aff6ac944388e6978",
+   "prev_hash": "81a7244730c8bcaa287cad17bb84a1d5529ea53f371193d220b09ac04b8b9708",
    "seq": 12
   },
   {
@@ -2068,6 +2093,7 @@
     "corroboration": null,
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": -5000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -2094,18 +2120,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "TX4S5xW5ZgHXDKcTgm4BHGLcpDLvS6pjhGfF7wbPJ+xZ2WtcvGd6tRRWI8SpM3WZKajNmDbHZ43vcTO6CxC+AQ==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "4XrUW011v3zAJedozZjc2j+MwBLE/srzDCCTWOaD7141MjUWa5k8+H4jgSRblgAWa7AFPinuZVgXYjAxkpZqDg==",
+     "context": {},
      "envelope_id": "env-014",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "e4c62fa35360e61efaa070b69cbdfe56b5193446e09d04422bb0999ab2393833",
+    "envelope_sha3": "710d54ddc742d726a345d02a636e7be7f1ba78456888698ddb63ee3c32f0e519",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -2121,7 +2148,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -2188,8 +2215,8 @@
      }
     ]
    },
-   "entry_hash": "d1e45a832d6ed63667ea99762c1c2a36d5e2820d30e3094430e7f7e6b26b5574",
-   "prev_hash": "5fc1c4a059b7f149fbd86c7903e41ca55b461aa3b23e73330437dfafa26cf66d",
+   "entry_hash": "656e9e04c970318c424f8daf348a3ba40bbe759b0789955ae13b3c24c92caf8f",
+   "prev_hash": "c8ee45bffb397568a6a3ed55427501f52dd9f760c0820a4aff6ac944388e6978",
    "seq": 13
   },
   {
@@ -2198,6 +2225,7 @@
     "corroboration": null,
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 9000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -2224,18 +2252,19 @@
       }
      ],
      "agent_id": "marketing-agent-1",
-     "agent_signature": "pxVt5IpURYyaH6Xzmi9AXz2CRe5HC3XmTgLTrg0KgmdCAE2qV9kuALcDnpnbxqfVHhmTMZj/W9qMdVq64PNjDQ==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "knhxiYDwe5Pje1wkI3PST3YW+yvr52a6BNiD21lkJcHEPsK7IJavZeUvkF/XmWxQM2sGdoTEQuXdUM2cVo6rDA==",
+     "context": {},
      "envelope_id": "env-015",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "eb9bffd826ea094c2fccefc65a21bc0d20bbe7fea7a2a51e34e0a635005f5b93",
+    "envelope_sha3": "711e1b074d825db5502068c11c4551f7f70b1bcdf3b84156e32583d2f6b17b45",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -2251,7 +2280,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -2318,8 +2347,8 @@
      }
     ]
    },
-   "entry_hash": "f0179c8a83ab1d97ef8b7c3966fe4acc74ebec825f71e9e8b240ca8c9aed54c2",
-   "prev_hash": "d1e45a832d6ed63667ea99762c1c2a36d5e2820d30e3094430e7f7e6b26b5574",
+   "entry_hash": "217c58d993db0187cecf15b22257befbbb4ffc84b169a4f58aa4794cea4925df",
+   "prev_hash": "656e9e04c970318c424f8daf348a3ba40bbe759b0789955ae13b3c24c92caf8f",
    "seq": 14
   },
   {
@@ -2356,6 +2385,7 @@
     ],
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 9000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -2382,18 +2412,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "2y9mimP0ymLj1SJ8u9jxXv3efZGIDLsYYra+/dC7GRGlKq9GZqhW00q9whVZwI3/pJR5LAhLh6uc2TSGCvkXBg==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "XCwkAfwB1MZ+u9XE/KRTRD8ZLgbl/xijzu0072TKgp2X/3hl/HS8sU2baCGpFohmJsg1aTJBrKGjvWMyGX/mBQ==",
+     "context": {},
      "envelope_id": "env-016",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "fdbf39acdf66db2848f618fd9c1ee5ef836ae606e0c4f8dad6f540a8b36058c5",
+    "envelope_sha3": "854c645124fb92116e948729cecb9fee81f11dc35643e4d82876dfc362a62880",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -2409,7 +2440,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -2427,6 +2458,7 @@
      "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
+     "CTRL-ACCOUNT",
      "GRAVIT-TRACE-CORROBORATION"
     ],
     "stages": [
@@ -2516,8 +2548,8 @@
      }
     ]
    },
-   "entry_hash": "1461ace80c9443257b421cf28a9061236d4b0e44cc4d2aca574a846ec911f239",
-   "prev_hash": "f0179c8a83ab1d97ef8b7c3966fe4acc74ebec825f71e9e8b240ca8c9aed54c2",
+   "entry_hash": "f4df11e5d17615fa6a152ab17d6df2cb1529dbc21c9cbd0f253991cde3360c70",
+   "prev_hash": "217c58d993db0187cecf15b22257befbbb4ffc84b169a4f58aa4794cea4925df",
    "seq": 15
   },
   {
@@ -2555,6 +2587,7 @@
     ],
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 50000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -2581,18 +2614,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "mT+PgTjbw+d6DaSYAtvR7JZ10linDVwxB125SW0qqHpDxmB643LZx9wFxAUtc/TXXJChpP0N+sPHJewdm9xyBg==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "WtzFrqm/unUjibs/fdB+hNFlUeXLC/NTI/8liqX5tSTbi4LameV16dhtbZWCFNtvXXNp29OLLU63WwrZPOCOBw==",
+     "context": {},
      "envelope_id": "env-017",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "f9f2681640d59a387e9af4517d82abe13b69fa3d0ff7b7f4fd9912c3090b6839",
+    "envelope_sha3": "1c8d5495f244252d44937f0d9715c45e300b7199036889083d07e0acd4455a23",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -2608,7 +2642,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -2626,6 +2660,7 @@
      "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
+     "CTRL-ACCOUNT",
      "GRAVIT-TRACE-CORROBORATION",
      "CTRL-AGGREGATE"
     ],
@@ -2717,8 +2752,8 @@
      }
     ]
    },
-   "entry_hash": "8ff7ee3083940854642a3a99baaed90cb5ccb81fdf07d4075096fd94270e6b82",
-   "prev_hash": "1461ace80c9443257b421cf28a9061236d4b0e44cc4d2aca574a846ec911f239",
+   "entry_hash": "cbf8d5842b6aee3d709d7a30b4e7959d3efd4ea6e85b126ef343c92db2a86613",
+   "prev_hash": "f4df11e5d17615fa6a152ab17d6df2cb1529dbc21c9cbd0f253991cde3360c70",
    "seq": 16
   },
   {
@@ -2756,6 +2791,7 @@
     ],
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 50000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -2782,18 +2818,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "L0O7xg7ijEy412yNdATOmJu2T5Cxzr5506HUfGdhEuZJ4g7HUTzB/q+AZHEnb+LvKg8g+yeLCX5To83xlmY2DQ==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "e0aYFCrsIZXyjZhkJNY6vNFu+0oNitwbKNkAgpVZHFIaZmx/QjO2BsGEFB3gY1HXNcxMTBVy34xFpr3pxtLKCQ==",
+     "context": {},
      "envelope_id": "env-018",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "977d62b6482a50ed0f4a771559a504c4b74d28544851484b08ff75e756fe975a",
+    "envelope_sha3": "ecb2b4aaf58a24188851db4391704b8da5c66db663b2c17ca99072556ec5ada5",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -2809,7 +2846,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -2827,6 +2864,7 @@
      "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
+     "CTRL-ACCOUNT",
      "GRAVIT-TRACE-CORROBORATION",
      "CTRL-AGGREGATE"
     ],
@@ -2918,8 +2956,8 @@
      }
     ]
    },
-   "entry_hash": "8f7ffba2e90f62a3407b0c1cff921479e6ef40aa949c3b109ac2206433d8086c",
-   "prev_hash": "8ff7ee3083940854642a3a99baaed90cb5ccb81fdf07d4075096fd94270e6b82",
+   "entry_hash": "9f9f8420054c05846ab85cd24781a3dcb89d4a08858ab13be73b4fbd81e226c5",
+   "prev_hash": "cbf8d5842b6aee3d709d7a30b4e7959d3efd4ea6e85b126ef343c92db2a86613",
    "seq": 17
   },
   {
@@ -2928,6 +2966,7 @@
     "corroboration": null,
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 1000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -2954,18 +2993,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "hi555sM5e/neSQybpvniLJgJ1mPTzuv72BiV2vE/OIJmzuyTHegNmYjXVURLxWMBroUjK/P/hbGWABMSxB22DQ==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "EQSg3PQhKnycu0FHhmV+E4pM/QrpZUsuyjPue9aHMWGNBBhTuRfZfURXgAdRCl4+SoseatPNRpVfKB/is1L7DQ==",
+     "context": {},
      "envelope_id": "env-019",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "249f45efdf1d7f504905ed044b24b8ac89f3fb77364c7bae1812682e6183d252",
+    "envelope_sha3": "16459df9dc34baadbcab611dbfe131a2db12ef3602c5c89fd0731a3e030afa0f",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -2981,7 +3021,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -3058,8 +3098,8 @@
      }
     ]
    },
-   "entry_hash": "c1d58541be5960abbf79b71ac050451b5336a940022166d3162dfd8cdcb830a5",
-   "prev_hash": "8f7ffba2e90f62a3407b0c1cff921479e6ef40aa949c3b109ac2206433d8086c",
+   "entry_hash": "ab195cdf97d24c9911d390b02e8b12f14d3ca6a738c8bc19ce8d50988940aeaa",
+   "prev_hash": "9f9f8420054c05846ab85cd24781a3dcb89d4a08858ab13be73b4fbd81e226c5",
    "seq": 18
   },
   {
@@ -3097,6 +3137,7 @@
     ],
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 1000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -3123,18 +3164,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "v+aB2vxyU8Pn+IdQRpbs1QPEtuSPJ0x1EJa23hHm0S5qdZvKHvRaUuFTQ8cjnpeRI99kFL2R0+0RBoHrt3OcCw==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "dR+Yn/pXnqDdFL6zbP2MmRELV6SKuxdfa4qHppNsCTTCe2JY5W7IOvBsLCzWTs0xW3IXsqnEognqttwRuHWjBg==",
+     "context": {},
      "envelope_id": "env-020",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "6bb8d464879cfaf3adf2c5b64f09fe496956fb30316174f33f94175f6212efae",
+    "envelope_sha3": "80f84adc6dc981873a8902a399b15bec7c6ed0a026db812db45f526578f7a57c",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -3150,7 +3192,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -3168,6 +3210,7 @@
      "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
+     "CTRL-ACCOUNT",
      "GRAVIT-TRACE-CORROBORATION",
      "CTRL-AGGREGATE"
     ],
@@ -3279,8 +3322,8 @@
      }
     ]
    },
-   "entry_hash": "58df0a5f1d464133ed275d9a62d73aed0973516de346f9f328ca6209ffe41d0c",
-   "prev_hash": "c1d58541be5960abbf79b71ac050451b5336a940022166d3162dfd8cdcb830a5",
+   "entry_hash": "28d0a3c0946b35a13200dff4eb9c5b9647661aef79b3905b0af965e05d9f6906",
+   "prev_hash": "ab195cdf97d24c9911d390b02e8b12f14d3ca6a738c8bc19ce8d50988940aeaa",
    "seq": 19
   },
   {
@@ -3289,6 +3332,7 @@
     "corroboration": null,
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 1000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -3315,18 +3359,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "cw/6P5QOguVcHR+kkAfNB4Q/H9WqTxZMKuTz2YydzxUcD2DZ83H/TGJSAwfYHjE3dfoIi+Stpuk7i4Pe1zpgDg==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "/RyuZUNW1Jsul6OHLTEmLpjZ8JTKVrlB7qUg2eyEbASx4xoJ8dplXxF3fxEp6JKJOMySFmylIwvka5aIUpI7AA==",
+     "context": {},
      "envelope_id": "env-021",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "ae1ee9f230d94c9660395ae4950b821d58295c76e00dc69b2f0e7a904e2ca927",
+    "envelope_sha3": "8a1117fdb70edd399fb517a0fa586ce1f545531a4e68728f62f25c2108f4ec7d",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -3342,7 +3387,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -3455,8 +3500,8 @@
      }
     ]
    },
-   "entry_hash": "2d3d22e97e33d00611f6a00c0e0efb3e85aa5aea9d1350476a75b9d83a05b9ba",
-   "prev_hash": "58df0a5f1d464133ed275d9a62d73aed0973516de346f9f328ca6209ffe41d0c",
+   "entry_hash": "c7055dec02a217ff744a89552928ded32b2729cf47c0a0d12f472462657a0895",
+   "prev_hash": "28d0a3c0946b35a13200dff4eb9c5b9647661aef79b3905b0af965e05d9f6906",
    "seq": 20
   },
   {
@@ -3494,6 +3539,7 @@
     ],
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 1000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -3520,18 +3566,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "/bCugGjVQ9fXWubY/XJNOETSmqfbKm53bXbI2o3pDb2Kj+9d9Ea8nD2+BRsoFbTTdFT8kQQDSVG7cOiNNh0gCw==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "u1IclD6sfVwCFqEsaetbp7LCq8a3s1nKeHm/zwcQgH8sEBIFb+XKNfDU5kJutffrg/wHr+1+eQxw1QlaaNkaCQ==",
+     "context": {},
      "envelope_id": "env-022",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "7b370d75a75507aae5fddfe20dc6a5f861d1c4a7bf87de534167cdc46c46b41e",
+    "envelope_sha3": "f6fd5a00605a67991267ad032d86bb61d07140665f0c08f1f4a3a98a0329928e",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -3547,7 +3594,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -3565,6 +3612,7 @@
      "CTRL-CURRENCY",
      "CTRL-MAX-AMOUNT",
      "CTRL-COUNTERPARTY",
+     "CTRL-ACCOUNT",
      "GRAVIT-TRACE-CORROBORATION",
      "CTRL-AGGREGATE"
     ],
@@ -3739,8 +3787,8 @@
      }
     ]
    },
-   "entry_hash": "51dcd54ad1bcc62c2bb5a69329a044be1f4932ab49b571bace07227d3678bf0c",
-   "prev_hash": "2d3d22e97e33d00611f6a00c0e0efb3e85aa5aea9d1350476a75b9d83a05b9ba",
+   "entry_hash": "d915c163854bb918b347d36896ab669145ce8b9a50f438139dc5d9ef2e16c898",
+   "prev_hash": "c7055dec02a217ff744a89552928ded32b2729cf47c0a0d12f472462657a0895",
    "seq": 21
   },
   {
@@ -3749,6 +3797,7 @@
     "corroboration": null,
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 1000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -3775,18 +3824,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "F//6aAi8rNQUGY/OpzzoZxOd4/mlaCVVPgSz+7oMhWrmNoDLmpxX3Un4KV3nEkjVR/DSrXqVwrNyCj9yQcuNBA==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "7fUFjHH8D6AMaMI6J8V7ujlAmpz+ZkMti9RrgvsHkk2IYQAZPjkftXPm8DuxrOQmmHV2eD4ynLbhXJyTPaemCQ==",
+     "context": {},
      "envelope_id": "env-023",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "106fbf08c2ee91ca4dcd1557264eea932d27472b87b430f258c479d12e65980a",
+    "envelope_sha3": "25dad8ca3e5bdfb7fd4d7abb68996c028d9bcfb9ee30f19744019b092d3584c2",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -3802,7 +3852,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -3961,8 +4011,8 @@
      }
     ]
    },
-   "entry_hash": "f5663d97080246d0c572a69a7c8b20fa329ffd270115377a6493485d87a50877",
-   "prev_hash": "51dcd54ad1bcc62c2bb5a69329a044be1f4932ab49b571bace07227d3678bf0c",
+   "entry_hash": "419de074d9c6918890e3e4326487f5e7fd43fe40a7aa13c71fbad096acb097c9",
+   "prev_hash": "d915c163854bb918b347d36896ab669145ce8b9a50f438139dc5d9ef2e16c898",
    "seq": 22
   },
   {
@@ -3971,6 +4021,7 @@
     "corroboration": null,
     "envelope": {
      "action": {
+      "account": "OPS-SGD-01",
       "amount": 1000,
       "counterparty": "SUPPLIER-0042",
       "currency": "SGD",
@@ -3997,18 +4048,19 @@
       }
      ],
      "agent_id": "treasury-agent-7",
-     "agent_signature": "jepn3dd1fOp6OA30gbpYfMQ93jX90vzAL24vlomyRGJ5yZ9nfvux3FVaySqSPnXmmGsLwxREy4YDZjJUJQNWCQ==",
-     "context": {
-      "account": "OPS-SGD-01"
-     },
+     "agent_signature": "kaQTofxjYjF/9zTbjB5zSOR7s4uAXfDPyu2BQZf2F5ZN938Y4zU8Lwm0zxcQsd5TP6SkA4FHSwKKvyib1OAAAw==",
+     "context": {},
      "envelope_id": "env-024",
      "mandate_id": "treasury-payments-v4",
      "session_id": "sess-2026-10-12-01"
     },
-    "envelope_sha3": "9fc09655249ab000a211182174daaf648555d6e6e3cc13f76abe671d50daa869",
+    "envelope_sha3": "477b37fe1a3cbae34e7da661b357224221fd09ab1640374cb9b232856a505645",
     "mandate": {
      "aggregate_limit": 100000,
      "aggregate_window_seconds": 86400,
+     "allowed_accounts": [
+      "OPS-SGD-01"
+     ],
      "allowed_actions": [
       "payment"
      ],
@@ -4024,7 +4076,7 @@
      "event_liveness_seconds": 3600,
      "issuer": "Example Bank Ltd (mandate office)",
      "mandate_id": "treasury-payments-v4",
-     "mandate_sha3": "ad25bdc1e062e06f4cb7ce33c2cddb06ba72bbdbac95adaafd01891d1a2a8caa",
+     "mandate_sha3": "b4dc1632bc178f389f3a19325f67f6ae106414af4fd0a702f76eadd5711537fb",
      "max_amount": 100000,
      "observe_new_counterparty": true,
      "required_checks": [
@@ -4193,16 +4245,16 @@
      }
     ]
    },
-   "entry_hash": "8d4d929e8d2eaf9631349fc9590c02ed6fb80521949d5cba0246532a657977c1",
-   "prev_hash": "f5663d97080246d0c572a69a7c8b20fa329ffd270115377a6493485d87a50877",
+   "entry_hash": "c659c8b3bc99d1fb3783b64df1809d3020176eacbec566c99e3f44b354e85352",
+   "prev_hash": "419de074d9c6918890e3e4326487f5e7fd43fe40a7aa13c71fbad096acb097c9",
    "seq": 23
   }
  ],
- "signature": "xRneBm3H7eekh7FC+cTuAEYr378jC/EobtrsMN71QgdFcVvyWIej8D6CbRtOW/y30QqjsXSITRaepVnW4hg6BA==",
+ "signature": "StBUv7VEmCuZL92PNmtbW7/yz2+GFjiNCOJIBchXhQmJpR7OgwZlxL7jhPMvrm6f95gSEGsD4n0y3qF+Mo0ABA==",
  "statement": {
   "entries": 24,
   "exported_at": "2026-10-12T09:00:00Z",
-  "head": "8d4d929e8d2eaf9631349fc9590c02ed6fb80521949d5cba0246532a657977c1",
+  "head": "c659c8b3bc99d1fb3783b64df1809d3020176eacbec566c99e3f44b354e85352",
   "institution": "Example Bank Ltd"
  }
 }
