@@ -140,6 +140,12 @@ example after an old copy of the database was restored.
 - **Subject of a check.** The adapter compares the counterparty named in the trace step. That the
   check was really done on that counterparty is what the operators confirm with their signatures;
   an operator must compare the named subject with its own record before signing.
+- **Action of a check.** An operator's record on a trace step carries a hash over the envelope id,
+  the step and the action (type, amount, currency, counterparty), so a record given for one payment
+  does not count for another under the same envelope id. Until 26 Dec 2026 the hash left out the
+  action: records signed for a request of 1 SGD corroborated one of 50,000 SGD
+  (`tests/test_action_binding.py`). The operator must still compare the action with its own record
+  before signing; the hash only makes its signature cover what it compared.
 - **Common ownership.** Control groups are configured by the institution. An operator that is not
   listed does not count, but a wrong or concealed ownership entry is not detected.
 - **One host.** SQLite serves gateways on one host. Several hosts need a database server with the same

@@ -15,7 +15,7 @@ from pathlib import Path
 import gravit_verifier
 
 from safr_gravit.audit import AuditLog, Witness, signed_export, verify_export
-from safr_gravit.gateway import Envelope, Gateway, Mandate, canonical, sha3
+from safr_gravit.gateway import Envelope, Gateway, Mandate, canonical, sha3, step_hash
 from safr_gravit.testkeys import CONTROL_GROUPS, OPERATORS, key, mandate_event, pub, registry, system_record
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,11 +48,11 @@ def envelope(eid, amount, cp, agent="treasury-agent-7", trace=None, sign_as=None
 
 
 def records(env, producers_by_kind, results=None):
-    """Signed system records on the trace steps (bound to the exact step content).
+    """Signed system records on the trace steps (bound to the exact step content and action).
     `results` maps a producer to its verdict (default True = check passed)."""
     out = {}
     for step in env.action_trace:
-        art, h = f"{env.envelope_id}/{step['step_id']}", sha3({"envelope": env.envelope_id, "step": step})
+        art, h = f"{env.envelope_id}/{step['step_id']}", step_hash(env, step)
         out[step["step_id"]] = [system_record(p, art, h, NOW, result=(results or {}).get(p, True))
                                 for p in producers_by_kind.get(step["kind"], [])]
     return out

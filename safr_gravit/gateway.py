@@ -59,6 +59,13 @@ def sha3(obj: Any) -> str:
     return hashlib.sha3_256(canonical(obj)).hexdigest()
 
 
+def step_hash(env: "Envelope", step: Dict[str, Any]) -> str:
+    """What an operator's record on a trace step must carry as integrity_hash. It covers
+    the action (type, amount, currency, counterparty), so a confirmation given for one
+    payment does not count for another payment under the same envelope id."""
+    return sha3({"envelope": env.envelope_id, "action": env.action, "step": step})
+
+
 @dataclass
 class Envelope:
     """SAFR Governance Envelope: action, action trace, context metadata (p. 9)."""
@@ -196,8 +203,8 @@ class Gateway:
                     mandate_context: Dict[str, Any]) -> Dict[str, Any]:
         """Is this agent-declared step confirmed by independent, signed system records?"""
         artifact = f"{env.envelope_id}/{step['step_id']}"
-        step_hash = sha3({"envelope": env.envelope_id, "step": step})
-        bound = [r for r in records if r.integrity_hash == step_hash]
+        h = step_hash(env, step)
+        bound = [r for r in records if r.integrity_hash == h]
         d = self.kernel.verify(VerificationRequest(
             artifact_id=artifact, claimed_state=EpistemicState.VERIFIED_FACT, evidence=bound,
             context={**mandate_context, "evaluation_time": now, "freshness_max_age_seconds": 300, "high_impact": True}))
